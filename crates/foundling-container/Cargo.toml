@@ -19,7 +19,7 @@ bzip2 = "0.6.1"
 # DMG ULFO.
 lzfse_rust = "0.2.1"
 # DMG ULMO (XZ-framed LZMA2).
-lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz"] }
+lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "xz"] }
 # QCOW2 compression type 1.
 ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
 # The `blkx` tables inside a DMG's XML property list.
