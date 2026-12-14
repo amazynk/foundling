@@ -1,0 +1,21 @@
+[package]
+name = "foundling-sys"
+description = "Platform layer for Foundling: devices, same-device checks, and protecting the source from TRIM"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

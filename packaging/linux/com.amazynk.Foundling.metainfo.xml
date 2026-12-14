@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AppStream metadata: what software centres (GNOME Software, KDE Discover,
+  Flathub) show. Installed to share/metainfo/ by install.sh and the Flatpak.
+
+  Screenshot URLs must be absolute https:// links to the images in
+  docs/screenshots on the default branch.
+
+  Check with appstreamcli validate (no-net option) and desktop-file-validate.
+-->
+<component type="desktop-application">
+  <id>com.amazynk.Foundling</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Foundling</name>
+  <summary>Get back deleted photos and files</summary>
+  <developer id="com.amazynk">
+    <name>Foundling contributors</name>
+  </developer>
+
+  <description>
+    <p>
+      Foundling recovers deleted or lost photos, videos and documents from memory cards,
+      USB sticks and drives. It asks what happened in plain words, picks the right kind of
+      search, and never writes to the drive it is rescuing.
+    </p>
+    <p>Foundling can:</p>
+    <ul>
+      <li>Find files that were deleted, or lost when a card or stick was formatted</li>
+      <li>Read FAT, exFAT, NTFS, ext4, Btrfs, XFS, Mac (HFS+ and APFS) drives, and find files by their content when the folders are gone</li>
+      <li>Protect the drive while it searches, and copy a failing drive once before working on the copy</li>
+      <li>Show photo previews, so you can choose what to save</li>
+      <li>Open BitLocker and LUKS encrypted drives when you have the key</li>
+    </ul>
+    <p>
+      Reading a whole drive needs administrator rights: Foundling asks for them with your
+      system's own password prompt, and only to read.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">com.amazynk.Foundling.desktop</launchable>
+  <icon type="stock">com.amazynk.Foundling</icon>
+
+  <url type="homepage">https://amazynk.com/foundling/</url>
+  <url type="bugtracker">https://github.com/amazynk/foundling/issues</url>
+  <url type="vcs-browser">https://github.com/amazynk/foundling</url>
+
+  <categories>
+    <category>Utility</category>
+    <category>FileTools</category>
+  </categories>
+  <keywords>
+    <keyword>recover</keyword>
+    <keyword>recovery</keyword>
+    <keyword>undelete</keyword>
+    <keyword>deleted photos</keyword>
+    <keyword>SD card</keyword>
+    <keyword>memory card</keyword>
+    <keyword>USB stick</keyword>
+    <keyword>formatted</keyword>
+  </keywords>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Choose what to save from the files Foundling found</caption>
+      <image>https://raw.githubusercontent.com/amazynk/foundling/main/docs/screenshots/06-results-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Say what happened, one question at a time</caption>
+      <image>https://raw.githubusercontent.com/amazynk/foundling/main/docs/screenshots/01-what-happened-1-what-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Pick the card, stick or drive</caption>
+      <image>https://raw.githubusercontent.com/amazynk/foundling/main/docs/screenshots/02-drive-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The search, with the drive protected</caption>
+      <image>https://raw.githubusercontent.com/amazynk/foundling/main/docs/screenshots/05-search-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Dark style follows your system</caption>
+      <image>https://raw.githubusercontent.com/amazynk/foundling/main/docs/screenshots/06-results-dark.png</image>
+    </screenshot>
+  </screenshots>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#DCE6F6</color>
+    <color type="primary" scheme_preference="dark">#1A2A4A</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <provides>
+    <binary>foundling</binary>
+    <binary>foundling-gui</binary>
+  </provides>
+
+  <releases>
+    <release version="0.1.0" type="development" date="2026-12-14"/>
+  </releases>
+</component>

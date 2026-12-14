@@ -1,0 +1,19 @@
+[package]
+name = "foundling-helper"
+description = "Foundling's privileged helper: protects and reads drives for the window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+log.workspace = true
+foundling-api.workspace = true
+foundling-ipc.workspace = true
+foundling-session.workspace = true
+foundling-sys.workspace = true
+
+[lints]
+workspace = true

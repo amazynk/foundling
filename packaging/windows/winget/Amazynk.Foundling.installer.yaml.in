@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: Amazynk.Foundling
+PackageVersion: @VERSION@
+InstallerLocale: en-US
+Platform:
+  - Windows.Desktop
+MinimumOSVersion: 10.0.17763.0
+InstallerType: inno
+ProductCode: '{B24E728D-6D33-4694-B1B8-28AABFB7D2A8}_is1'
+Scope: machine
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+UpgradeBehavior: install
+Commands:
+  - foundling
+FileExtensions:
+  - img
+  - raw
+  - dd
+  - iso
+  - vhd
+  - vhdx
+  - vmdk
+  - qcow2
+  - vdi
+  - dmg
+  - e01
+  - ex01
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/amazynk/foundling/releases/download/v@VERSION@/Foundling-@VERSION@-windows-x64-setup.exe
+    InstallerSha256: @SHA256@
+ManifestType: installer
+ManifestVersion: 1.6.0

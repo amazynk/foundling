@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Foundling.app/Contents/Info.plist. packaging/macos/build-app.sh replaces
+  @VERSION@ with the workspace version. The bundle identifier is the app
+  id (docs/packaging.md); once a release has shipped, changing it makes
+  macOS treat the app as a different one.
+-->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>de</string>
+    <string>fr</string>
+    <string>es</string>
+    <string>nl</string>
+  </array>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>Disk Image</string>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>LSHandlerRank</key>
+      <string>Alternate</string>
+      <key>CFBundleTypeExtensions</key>
+      <array>
+        <string>img</string>
+        <string>raw</string>
+        <string>dd</string>
+        <string>dmg</string>
+        <string>vhd</string>
+        <string>vhdx</string>
+        <string>vmdk</string>
+        <string>qcow2</string>
+        <string>vdi</string>
+        <string>e01</string>
+        <string>ex01</string>
+        <string>aff</string>
+        <string>aff4</string>
+        <string>sparseimage</string>
+        <string>sparsebundle</string>
+      </array>
+    </dict>
+  </array>
+  <key>CFBundleDisplayName</key>
+  <string>Foundling</string>
+  <key>CFBundleName</key>
+  <string>Foundling</string>
+  <key>CFBundleExecutable</key>
+  <string>foundling-gui</string>
+  <key>CFBundleIconFile</key>
+  <string>Foundling</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.amazynk.Foundling</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>@VERSION@</string>
+  <key>CFBundleVersion</key>
+  <string>@VERSION@</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.utilities</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>11.0</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSSupportsAutomaticGraphicsSwitching</key>
+  <true/>
+  <key>NSRequiresAquaSystemAppearance</key>
+  <false/>
+  <key>NSHumanReadableCopyright</key>
+  <string>Foundling contributors. GPL-3.0-or-later.</string>
+  <!-- What macOS shows when Foundling first saves into or opens these places. -->
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Foundling saves the files it recovers where you choose, and can open disk images from there.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Foundling saves the files it recovers where you choose, and can open disk images from there.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Foundling saves the files it recovers where you choose, and can open disk images from there.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>Foundling can save recovered files to another card, stick or drive that you choose.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>Foundling can save recovered files to a network drive that you choose.</string>
+</dict>
+</plist>

@@ -1,0 +1,61 @@
+[package]
+name = "foundling-gui"
+description = "Foundling's desktop app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "foundling-gui"
+path = "src/main.rs"
+
+[features]
+default = []
+# Ask once a day whether a newer Foundling is out (HTTPS with rustls, see
+# crates/foundling-update). Off by default: distribution packages and the
+# Flatpak are updated by their package manager. The Windows and macOS
+# downloads turn it on (packaging/windows/build.ps1, packaging/macos/build-app.sh).
+update-check = ["foundling-update/https"]
+
+[dependencies]
+log.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+foundling-api.workspace = true
+foundling-crypt.workspace = true
+foundling-ipc.workspace = true
+foundling-session.workspace = true
+foundling-sys.workspace = true
+foundling-update.workspace = true
+slint = { workspace = true, features = ["unstable-winit-030"] }
+sys-locale.workspace = true
+
+[dev-dependencies]
+# Match the Slint version in Cargo.lock. Used only by the offscreen tour.
+i-slint-backend-testing = { version = "=1.18.1", features = ["renderer-software"] }
+rspolib.workspace = true
+foundling-testkit.workspace = true
+tempfile.workspace = true
+
+[build-dependencies]
+rspolib.workspace = true
+slint-build.workspace = true
+
+# The workspace lints, except `unsafe_code` is `deny` rather than `forbid`:
+# the Rust that Slint generates from the .slint files says
+# `#[allow(unsafe_code)]`, which `forbid` rejects. Our own code stays
+# unsafe-free (deny still errors on any `unsafe` we write).
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+single_range_in_vec_init = "allow"

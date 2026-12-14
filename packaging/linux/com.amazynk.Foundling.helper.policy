@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!--
+  Foundling's privileged helper, started by the window with `pkexec`.
+
+  Install to /usr/share/polkit-1/actions/ (packaging/linux/install.sh does).
+  The exec.path annotation must be the installed helper's absolute path, the
+  same path the window finds: the app (`foundling-gui`) and
+  `foundling-helper` live in /usr/libexec/foundling/, and /usr/bin/foundling-gui
+  links to the app. The window looks for the helper next to the app's
+  resolved path, then in PREFIX/libexec/foundling/. install.sh rewrites the
+  path below to match PREFIX.
+
+  Without this file pkexec still works, but shows its generic
+  "Authentication is needed to run … as the super user" message.
+
+  The helper only reads drives. It changes nothing on them; it only marks
+  them read-only, stops automatic mounting and blocks TRIM, and undoes that
+  when the window closes.
+-->
+<policyconfig>
+  <vendor>Foundling</vendor>
+  <vendor_url>https://amazynk.com/foundling/</vendor_url>
+  <icon_name>com.amazynk.Foundling</icon_name>
+
+  <action id="com.amazynk.Foundling.helper">
+    <description>Recover files with Foundling</description>
+    <message>Foundling needs permission to protect the drive and read it. Nothing is written to it.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/foundling/foundling-helper</annotate>
+  </action>
+</policyconfig>

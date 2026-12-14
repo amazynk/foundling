@@ -1,0 +1,118 @@
+# Build, lint and test on all three systems Foundling ships for.
+# The macOS and Windows drive layers can only really be checked here.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: "1"
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Installs the pinned nightly from rust-toolchain.toml.
+      - run: rustup toolchain install
+      - run: cargo fmt --all --check
+
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages (Slint's window backends, test tools)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libwayland-dev libx11-xcb-dev exfatprogs dosfstools mtools ntfs-3g smartmontools xvfb \
+            e2fsprogs gdisk qemu-utils cryptsetup-bin ffmpeg imagemagick
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Clippy (update check with its network code)
+        run: cargo clippy -p foundling-update --all-targets --features https -- -D warnings
+      - name: Tests
+        # Doctests need an executable temp dir (some Linux /tmp mounts are noexec).
+        shell: bash
+        run: |
+          mkdir -p target/tmp
+          export TMPDIR="$PWD/target/tmp"
+          cargo test --locked --workspace
+          cargo test -p foundling-update --features https
+      - name: Drive listing smoke test (no admin rights)
+        # Lists this machine's drives through the real platform layer: the
+        # parsers are unit-tested on sample output, this checks the real one.
+        run: cargo run -p foundling-cli -- devices
+      - name: App screenshots (demo mode)
+        if: runner.os == 'Linux'
+        run: sh crates/foundling-gui/tools/screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: screenshots
+          path: docs/screenshots
+
+  fuzz:
+    name: Parser regressions and available fuzz targets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Replay saved crashes
+        run: cargo test --locked -p foundling-carve --test fuzzed
+      - name: Check the standalone harness when present
+        run: |
+          if [ ! -d fuzz ]; then
+            echo "::notice::Standalone fuzz harness absent. Only saved crashes were replayed."
+            exit 0
+          fi
+          cd fuzz
+          cargo fmt --check
+          cargo clippy --bins -- -D warnings
+          cargo install cargo-fuzz --locked
+          cargo fuzz build
+
+  packaging:
+    # The package definitions, checked without building packages.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y desktop-file-utils appstream libxml2-utils shellcheck python3-yaml
+      - name: Desktop entry and AppStream metadata
+        run: |
+          desktop-file-validate packaging/linux/com.amazynk.Foundling.desktop
+          appstreamcli validate --no-net packaging/linux/com.amazynk.Foundling.metainfo.xml
+      - name: XML (polkit policy, Info.plist, icon)
+        run: |
+          xmllint --noout packaging/linux/com.amazynk.Foundling.helper.policy packaging/macos/Info.plist \
+            packaging/icons/com.amazynk.Foundling.svg
+      - name: Shell scripts
+        run: |
+          shellcheck packaging/linux/*.sh packaging/flatpak/host-pkexec.sh packaging/macos/*.sh
+      - name: Release checksums and package templates
+        run: python3 -m unittest discover -s packaging
+      - name: Public benchmark scoring
+        run: python3 -m unittest discover -s tools/compare
+      - name: Flatpak manifest parses
+        run: python3 -c "import yaml; yaml.safe_load(open('packaging/flatpak/com.amazynk.Foundling.yml'))"

@@ -1,0 +1,20 @@
+[package]
+name = "foundling-vss"
+description = "Reads Windows Volume Shadow Copies (the earlier copies System Restore and Windows Backup keep) as read-only volumes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+log.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+foundling-testkit.workspace = true
+
+[lints]
+workspace = true

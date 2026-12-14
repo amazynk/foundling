@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: Amazynk.Foundling
+PackageVersion: @VERSION@
+PackageLocale: en-US
+Publisher: Amazynk
+PublisherUrl: https://amazynk.com
+PublisherSupportUrl: https://amazynk.com/discord/
+PackageName: Foundling
+PackageUrl: https://amazynk.com/foundling/
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/amazynk/foundling/blob/main/LICENSE
+Copyright: Foundling Contributors
+ShortDescription: Read-only data recovery app for everyday users (desktop app & CLI)
+Description: |-
+  Foundling recovers deleted files and files from formatted, damaged, or
+  BitLocker/LUKS-encrypted drives, memory cards, USB sticks, NAS RAID/LVM
+  disks, and VM disk images. Runs unprivileged until drive access is needed
+  and never writes to the drive being recovered.
+Moniker: foundling
+Tags:
+  - data-recovery
+  - undelete
+  - forensics
+  - carving
+  - bitlocker
+  - luks
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

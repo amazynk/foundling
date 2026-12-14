@@ -1,0 +1,17 @@
+[package]
+name = "foundling-part"
+description = "Tolerant MBR/GPT partition table parsing for Foundling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+crc32fast.workspace = true
+foundling-block.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

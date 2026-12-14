@@ -1,0 +1,57 @@
+/target
+*.img
+*.img.map
+/out
+# Generated from Cargo.lock for Flatpak builds (docs/packaging.md)
+/packaging/flatpak/cargo-sources.json
+/.flatpak-builder
+# Fuzzing (docs/fuzzing.md): build output, crashes and the working corpora.
+# Only fuzz/seeds/ (small, written by `cargo run --bin seeds`) is kept.
+/fuzz/target
+/fuzz/artifacts
+/fuzz/corpus
+/fuzz/coverage
+/fuzz/logs
+
+# Private recovery inputs, captures and local package output
+*.dd
+*.raw
+*.E01
+*.e01
+*.vmdk
+*.vhd
+*.vhdx
+*.qcow2
+*.dmg
+*.iso
+*.sparsebundle/
+*.sparseimage
+*.img.*
+# Required compressed test fixtures for the ext and HFS readers
+!/crates/foundling-ext/tests/data/ext[34]-kernel.img.gz
+!/crates/foundling-testkit/fixtures/hfs*-8m.img.zz
+/recovered/
+/dist/
+/docs/media/*.mp4
+/docs/research/
+__pycache__/
+*.pyc
+
+# Local settings, credentials and signing material
+.env
+.env.*
+*.p8
+*.p12
+*.pfx
+*.key
+*.pem
+.DS_Store
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.codex/
+
+# Captures made with live drive listings stay local.
+/docs/screenshots/*real-drive*.png
+/docs/screenshots/*real-help*.png

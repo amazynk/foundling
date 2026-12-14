@@ -1,0 +1,162 @@
+// The unlock dialog: an encrypted drive (BitLocker or LUKS) was found during
+// the search, and the search waits for its key. The key goes to Rust on
+// "Unlock" and the field is cleared straight away (see src/unlock.rs).
+
+import { Theme } from "theme.slint";
+import { Btn, Label, Hint, Banner } from "widgets.slint";
+
+export global Unlock {
+    in property <bool> open;
+    // BitLocker (recovery key or password) rather than LUKS (passphrase).
+    in property <bool> bitlocker: true;
+    in property <string> title;
+    in property <string> reason;
+    // Why the last try didn't work, or a typo found before trying.
+    in property <string> problem;
+    // Checking the key: it takes a second or two.
+    in property <bool> trying;
+    // Hide what's typed (passwords). Recovery keys are shown, to check them.
+    in-out property <bool> hidden;
+    callback submit(string);
+    callback skip();
+}
+
+export component UnlockSheet inherits Rectangle {
+    background: Theme.scrim;
+    // Swallow clicks behind the sheet; it closes only by its buttons, or
+    // Escape, which is "Search without it".
+    TouchArea { }
+
+    FocusScope {
+        focus-on-tab-navigation: false;
+        key-pressed(e) => {
+            if e.text == Key.Escape && !Unlock.trying {
+                Unlock.skip();
+                return accept;
+            }
+            return reject;
+        }
+        card := Rectangle {
+            width: min(540px, parent.width - 32px);
+            // Wrapped text reports its height for its unwrapped width, so the
+            // card's height is set for its 540 px width, with room for languages
+            // that take a few more lines than English (German, French).
+            property <length> want: (Unlock.bitlocker ? 520px : 360px) + (Unlock.problem != "" ? 58px : 0px) + (Unlock.trying ? 30px : 0px);
+            height: min(self.want, parent.height - 32px);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            clip: true;
+            background: Theme.window;
+            border-radius: 14px;
+            border-width: 1px;
+            border-color: Theme.line;
+            drop-shadow-blur: 30px;
+            drop-shadow-color: #00000040;
+            accessible-role: groupbox;
+            accessible-label: Unlock.title;
+            TouchArea { }
+            lay := VerticalLayout {
+                padding: 22px;
+                spacing: 12px;
+                Text { text: Unlock.title; font-size: 18px; font-weight: 700; color: Theme.ink; wrap: word-wrap; }
+                Label { text: Unlock.reason; color: Theme.muted; font-size: 14px; }
+
+                if Unlock.bitlocker: VerticalLayout {
+                    spacing: 6px;
+                    Text { text: @tr("Where to find the recovery key"); font-size: 15px; font-weight: 700; color: Theme.ink; }
+                    Hint { text: @tr("• Your Microsoft account: go to aka.ms/myrecoverykey on another device and sign in with the account used on that computer."); }
+                    Hint { text: @tr("• A printout, or a file named \"BitLocker Recovery Key\" saved on a USB stick or another computer."); }
+                    Hint { text: @tr("• A work or school computer: ask your IT department; they keep the keys."); }
+                    Hint { text: @tr("It's 48 digits in 8 groups of 6. Dashes are optional. If the drive has its own password instead, type that."); }
+                }
+                if !Unlock.bitlocker: Hint {
+                    text: @tr("Type the password you use for this disk: the one asked for when the computer starts, or when the drive is plugged in.");
+                }
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        height: 40px;
+                        border-radius: 8px;
+                        border-width: field.has-focus ? 2px : 1px;
+                        border-color: field.has-focus ? Theme.accent : Theme.line;
+                        background: Theme.surface;
+                        field := TextInput {
+                            x: 12px;
+                            width: parent.width - 24px;
+                            height: parent.height;
+                            vertical-alignment: center;
+                            single-line: true;
+                            enabled: !Unlock.trying;
+                            input-type: Unlock.hidden ? InputType.password : InputType.text;
+                            font-size: 15px;
+                            color: Theme.ink;
+                            selection-background-color: Theme.accent-soft;
+                            selection-foreground-color: Theme.ink;
+                            accessible-role: text-input;
+                            accessible-label: Unlock.bitlocker ? @tr("Recovery key or password") : @tr("Password");
+                            init => { self.focus(); }
+                            accepted => {
+                                if !Unlock.trying && self.text != "" {
+                                    Unlock.submit(self.text);
+                                    self.text = "";
+                                }
+                            }
+                        }
+                        if field.text == "": Text {
+                            x: 12px;
+                            width: parent.width - 24px;
+                            height: parent.height;
+                            vertical-alignment: center;
+                            text: Unlock.bitlocker ? "123456-123456-123456-123456-123456-123456-123456-123456" : @tr("Password");
+                            font-size: 15px;
+                            color: Theme.muted;
+                            overflow: elide;
+                            accessible-role: none;
+                        }
+                    }
+                    Btn {
+                        in-sheet: true;
+                        text: Unlock.hidden ? @tr("Show") : @tr("Hide");
+                        compact: true;
+                        kind: 0;
+                        clicked => { Unlock.hidden = !Unlock.hidden; }
+                    }
+                }
+                if Unlock.problem != "": Banner {
+                    kind: 3;
+                    height: problem-lay.preferred-height;
+                    problem-lay := HorizontalLayout {
+                        padding: 10px;
+                        Label { text: Unlock.problem; color: Theme.ink; font-size: 14px; }
+                    }
+                }
+                if Unlock.trying: Hint { text: @tr("Checking the key…"); }
+                Hint {
+                    text: @tr("Foundling uses the key only to read this drive, never writes it down, and forgets it when you close Foundling.");
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    Btn {
+                        in-sheet: true;
+                        text: @tr("Search without it");
+                        enabled: !Unlock.trying;
+                        clicked => { Unlock.skip(); }
+                    }
+                    Btn {
+                        in-sheet: true;
+                        text: @tr("Unlock");
+                        kind: 2;
+                        enabled: !Unlock.trying && field.text != "";
+                        clicked => {
+                            Unlock.submit(field.text);
+                            field.text = "";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

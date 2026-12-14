@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement or describe a missing recovery scenario
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use a made-up example. Keep private file names, disk contents and logs out of public issues.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Mention the operating system, file system or file type if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would make that easier?
+    validations:
+      required: true

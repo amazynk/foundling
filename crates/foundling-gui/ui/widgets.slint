@@ -1,0 +1,764 @@
+// Small building blocks. Each one is keyboard-reachable (Tab, then Space or
+// Enter), shows a focus ring only for keyboard focus, and tells assistive
+// technology what it is.
+
+import { Theme } from "theme.slint";
+
+// A sheet or dialog is open. Controls behind it leave the Tab order (and
+// can't be clicked through the scrim), so Tab and Shift+Tab stay inside
+// the sheet. Controls in a sheet say `in-sheet: true`.
+export global Modal {
+    in-out property <bool> open;
+}
+
+// Where the control with keyboard focus is, and the scrolling area on
+// screen, in window coordinates. Nothing in the window reads it: the
+// keyboard tour (`FOUNDLING_TOUR_ONLY=keys`, src/tour.rs) checks with it
+// that Tab scrolls the focused control into view.
+export global FocusProbe {
+    in-out property <length> x;
+    in-out property <length> width;
+    in-out property <length> view-x;
+    in-out property <length> view-width;
+    in-out property <length> y;
+    in-out property <length> height;
+    in-out property <length> view-y;
+    in-out property <length> view-height;
+}
+
+
+// Invisible: makes its parent clickable and focusable.
+export component Clickable {
+    in property <bool> enabled: true;
+    // Part of a sheet: stays reachable while the sheet is open.
+    in property <bool> in-sheet;
+    property <bool> reachable: root.enabled && (root.in-sheet || !Modal.open);
+    in property <length> radius: 9px;
+    in property <length> ring-offset: 3px;
+    out property <bool> hover: ta.has-hover;
+    out property <bool> pressed: ta.pressed;
+    out property <bool> kbd-focus: fs.has-focus && keyboard;
+    out property <bool> has-focus: fs.has-focus;
+    // Whether the last click came from the pointer (not a key).
+    out property <bool> by-pointer;
+    // Reachable with Tab. A radio group has one stop: its chosen answer.
+    in property <bool> tab-stop: true;
+    // Enter clicks; when false it is left to the screen (e.g. Continue).
+    in property <bool> enter-is-click: true;
+    property <bool> keyboard;
+    property <bool> quiet;
+    callback clicked();
+    // Focus came here with Tab or Shift+Tab.
+    callback key-focused();
+    // Space on a card selects; Enter opens. Others treat both as click.
+    callback space-pressed();
+    in property <bool> space-is-click: true;
+    in property <bool> arrow-nav: false;
+    callback arrow-prev();
+    callback arrow-next();
+    width: 100%;
+    height: 100%;
+
+    public function focus-me() {
+        fs.focus();
+    }
+
+    public function focus-kbd() {
+        root.keyboard = true;
+        fs.focus();
+    }
+
+    // Take focus without a ring, e.g. when a new question appears. The
+    // ring shows as soon as a key is used.
+    public function focus-quietly() {
+        if fs.has-focus {
+            root.keyboard = false;
+        } else {
+            root.quiet = true;
+            fs.focus();
+            root.quiet = false;
+        }
+    }
+
+    property <bool> settle;
+    Timer {
+        interval: 1ms;
+        running: root.settle;
+        triggered => {
+            root.settle = false;
+            if fs.has-focus {
+                root.key-focused();
+            }
+        }
+    }
+
+    // Only tracked while focused, so other controls cost nothing.
+    property <Point> probe: fs.has-focus ? root.absolute-position : { x: -1px, y: -1px };
+    changed probe => {
+        if fs.has-focus {
+            FocusProbe.x = root.probe.x;
+            FocusProbe.y = root.probe.y;
+            FocusProbe.width = root.width;
+            FocusProbe.height = root.height;
+        }
+    }
+
+    fs := FocusScope {
+        enabled: root.reachable;
+        focus-on-click: false;
+        focus-on-tab-navigation: root.tab-stop;
+        focus-gained(reason) => {
+            root.keyboard = !root.quiet && (reason == FocusReason.tab-navigation || reason == FocusReason.programmatic);
+            if reason == FocusReason.tab-navigation {
+                root.key-focused();
+                // Slint's own scrolling to the focused control runs after
+                // this, and in a ListView it can overshoot: say it again
+                // once things have settled.
+                root.settle = true;
+            }
+        }
+        key-pressed(e) => {
+            if e.text == " " {
+                root.keyboard = true;
+                root.by-pointer = false;
+                if root.space-is-click { root.clicked(); } else { root.space-pressed(); }
+                return accept;
+            }
+            if e.text == Key.Return && root.enter-is-click {
+                root.keyboard = true;
+                root.by-pointer = false;
+                root.clicked();
+                return accept;
+            }
+            if root.arrow-nav && (e.text == Key.LeftArrow || e.text == Key.UpArrow) {
+                root.keyboard = true;
+                root.by-pointer = false;
+                root.arrow-prev();
+                return accept;
+            }
+            if root.arrow-nav && (e.text == Key.RightArrow || e.text == Key.DownArrow) {
+                root.keyboard = true;
+                root.by-pointer = false;
+                root.arrow-next();
+                return accept;
+            }
+            return reject;
+        }
+    }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? MouseCursor.pointer : MouseCursor.default;
+        clicked => {
+            root.keyboard = false;
+            root.by-pointer = true;
+            root.clicked();
+        }
+    }
+
+    // A ring drawn around a control focused from the keyboard.
+    Rectangle {
+        x: -root.ring-offset;
+        y: -root.ring-offset;
+        width: root.width + 2 * root.ring-offset;
+        height: root.height + 2 * root.ring-offset;
+        border-radius: root.radius + root.ring-offset;
+        border-width: root.kbd-focus ? 2px : 0px;
+        border-color: Theme.accent;
+    }
+}
+
+export component Label inherits Text {
+    color: Theme.ink;
+    font-size: Theme.body;
+    font-family: Theme.font;
+    wrap: word-wrap;
+    vertical-alignment: center;
+}
+
+export component Hint inherits Text {
+    color: Theme.muted;
+    font-size: Theme.small;
+    font-family: Theme.font;
+    wrap: word-wrap;
+    vertical-alignment: center;
+}
+
+export component Eyebrow inherits Text {
+    color: Theme.muted;
+    font-size: Theme.tiny;
+    font-family: Theme.font;
+    letter-spacing: 1px;
+}
+
+export component Heading inherits Text {
+    color: Theme.ink;
+    font-size: Theme.h1;
+    font-weight: 700;
+    font-family: Theme.font;
+    wrap: word-wrap;
+    accessible-role: AccessibleRole.text;
+}
+
+export component SubHeading inherits Text {
+    color: Theme.ink;
+    font-size: Theme.h3;
+    font-weight: 700;
+    font-family: Theme.font;
+    wrap: word-wrap;
+}
+
+// Screen header: optional eyebrow, a title and a sentence.
+export component Header inherits VerticalLayout {
+    in property <string> eyebrow;
+    in property <string> title;
+    in property <string> text;
+    spacing: 6px;
+    if eyebrow != "": Eyebrow { text: eyebrow; }
+    Heading { text: title; }
+    if text != "": Label { text: text; color: Theme.muted; }
+}
+
+// 0 quiet, 1 normal, 2 primary.
+export component Btn inherits Rectangle {
+    in property <string> text;
+    in property <int> kind: 1;
+    in property <bool> enabled: true;
+    in property <bool> compact;
+    in property <bool> in-sheet;
+    in property <bool> shield;
+    in property <image> app-icon;
+    in property <bool> forward;
+    callback clicked();
+    min-height: compact ? 32px : 40px;
+    horizontal-stretch: 0;
+    property <bool> primary: enabled && kind == 2;
+    property <color> foreground: primary ? Theme.accent-ink : !enabled || (kind == 0 && !c.hover) ? Theme.muted : Theme.ink;
+    border-radius: Theme.radius;
+    border-width: primary || (kind == 0 && !Theme.high-contrast) ? 0px : 1px;
+    border-color: c.hover && enabled ? Theme.accent : Theme.line;
+    background: primary ? (c.pressed ? Theme.accent.darker(8%) : c.hover ? Theme.accent.brighter(8%) : Theme.accent)
+        : c.pressed && enabled ? Theme.desk : (c.hover && enabled) || (!enabled && kind != 0) ? Theme.surface
+        : kind == 0 ? transparent : Theme.window;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-enabled: enabled;
+    accessible-action-default => {
+        if enabled {
+            clicked();
+        }
+    }
+    HorizontalLayout {
+        padding-left: compact ? 12px : 18px;
+        padding-right: compact ? 12px : 18px;
+        spacing: 8px;
+        if root.app-icon.width > 0: VerticalLayout {
+            alignment: center;
+            Image { source: root.app-icon; width: 18px; height: 18px; accessible-role: none; }
+        }
+        if shield: VerticalLayout {
+            alignment: center;
+            Image {
+                source: @image-url("icons/shield.svg");
+                width: compact ? 14px : 16px;
+                height: compact ? 14px : 16px;
+                colorize: root.foreground;
+            }
+        }
+        Text {
+            text: root.text;
+            color: root.foreground;
+            font-weight: kind == 0 ? 400 : 700;
+            font-size: compact ? Theme.small : Theme.body;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+        }
+        if forward: VerticalLayout {
+            alignment: center;
+            Path {
+                width: 16px;
+                height: 16px;
+                viewbox-width: 16;
+                viewbox-height: 16;
+                commands: "M2 8h12m-5-5 5 5-5 5";
+                stroke: root.foreground;
+                stroke-width: 1.6px;
+                stroke-line-cap: round;
+                stroke-line-join: round;
+            }
+        }
+    }
+    c := Clickable {
+        radius: Theme.radius;
+        enabled: root.enabled;
+        in-sheet: root.in-sheet;
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+// Links are underlined on focus and hover, and always in high contrast.
+export component Link inherits Rectangle {
+    in property <string> text;
+    in property <length> font-size: Theme.small;
+    in property <bool> in-sheet;
+    in property <bool> enabled: true;
+    callback clicked();
+    callback key-focused();
+    horizontal-stretch: 0;
+    opacity: enabled ? 1 : 0.45;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-enabled: enabled;
+    accessible-action-default => {
+        if enabled {
+            clicked();
+        }
+    }
+    HorizontalLayout {
+        t := Text {
+            text: root.text;
+            color: Theme.accent;
+            font-size: root.font-size;
+            vertical-alignment: center;
+        }
+    }
+    Rectangle {
+        visible: c.hover || c.kbd-focus || Theme.high-contrast;
+        y: t.y + (t.height + t.preferred-height) / 2 - 1px;
+        x: t.x;
+        width: t.width;
+        height: 1px;
+        background: Theme.accent;
+    }
+    c := Clickable {
+        enabled: root.enabled;
+        radius: 4px;
+        in-sheet: root.in-sheet;
+        key-focused => { root.key-focused(); }
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+// A big choice with a title and a line under it.
+export component Choice inherits Rectangle {
+    in property <string> title;
+    in property <string> sub;
+    in property <bool> selected;
+    callback clicked();
+    border-radius: Theme.radius;
+    border-width: 1.5px;
+    border-color: selected || c.hover ? Theme.accent : Theme.line;
+    background: selected ? Theme.accent-soft : Theme.window;
+    accessible-role: radio-button;
+    accessible-label: title;
+    accessible-description: sub;
+    accessible-checkable: true;
+    accessible-checked: selected;
+    accessible-action-default => {
+        clicked();
+    }
+    VerticalLayout {
+        padding: 12px;
+        padding-left: 14px;
+        spacing: 2px;
+        alignment: start;
+        Text {
+            text: title;
+            color: Theme.ink;
+            font-weight: 700;
+            font-size: Theme.body;
+            wrap: word-wrap;
+        }
+        Text {
+            text: sub;
+            color: Theme.muted;
+            font-size: Theme.small;
+            wrap: word-wrap;
+        }
+    }
+    c := Clickable {
+        radius: Theme.radius;
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+export component Pill inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    in property <bool> radio: true;
+    callback clicked();
+    horizontal-stretch: 0;
+    min-height: 36px;
+    border-radius: self.height / 2;
+    border-width: 1.5px;
+    border-color: selected || c.hover ? Theme.accent : Theme.line;
+    background: selected ? Theme.accent-soft : Theme.window;
+    accessible-role: checkbox;
+    accessible-label: text;
+    accessible-checkable: true;
+    accessible-checked: selected;
+    accessible-action-default => {
+        clicked();
+    }
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        Text {
+            text: root.text;
+            color: Theme.ink;
+            font-size: Theme.body;
+            vertical-alignment: center;
+        }
+    }
+    c := Clickable {
+        radius: 18px;
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+export component Tag inherits Rectangle {
+    in property <string> text;
+    in property <int> tone;
+    horizontal-stretch: 0;
+    vertical-stretch: 0;
+    border-radius: 4px;
+    background: Theme.tone-bg(tone);
+    HorizontalLayout {
+        padding-left: 9px;
+        padding-right: 9px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+        Text {
+            text: root.text;
+            color: Theme.tone-fg(tone);
+            font-size: Theme.tiny;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// A tick box with a label.
+export component Check inherits Rectangle {
+    in property <string> text;
+    in property <bool> checked;
+    in property <bool> enabled: true;
+    in property <bool> in-sheet;
+    callback toggled();
+    horizontal-stretch: 0;
+    min-height: 28px;
+    opacity: enabled ? 1 : 0.5;
+    accessible-role: checkbox;
+    accessible-label: text;
+    accessible-checkable: true;
+    accessible-checked: checked;
+    accessible-enabled: enabled;
+    accessible-action-default => {
+        if enabled {
+            toggled();
+        }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        VerticalLayout {
+          alignment: center;
+          Rectangle {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            border-width: 1.5px;
+            border-color: checked ? Theme.accent : Theme.muted;
+            background: checked ? Theme.accent : Theme.window;
+            if checked: Path {
+                width: 14px;
+                height: 14px;
+                viewbox-width: 14;
+                viewbox-height: 14;
+                commands: "M 3 7.5 L 6 10.5 L 11.5 4";
+                stroke: Theme.accent-ink;
+                stroke-width: 2px;
+                fill: transparent;
+            }
+          }
+        }
+        if text != "": Text {
+            text: root.text;
+            color: Theme.ink;
+            font-size: Theme.small;
+            vertical-alignment: center;
+        }
+    }
+    c := Clickable {
+        enabled: root.enabled;
+        in-sheet: root.in-sheet;
+        radius: 5px;
+        clicked => {
+            root.toggled();
+        }
+    }
+}
+
+export component Bar inherits Rectangle {
+    in property <float> value;
+    height: 9px;
+    border-radius: 5px;
+    background: Theme.desk;
+    border-width: Theme.high-contrast ? 1px : 0px;
+    border-color: Theme.line;
+    clip: true;
+    accessible-role: progress-indicator;
+    accessible-value: @tr("{}%", round(value * 100));
+    accessible-value-minimum: 0;
+    accessible-value-maximum: 100;
+    Rectangle {
+        x: 0;
+        width: parent.width * clamp(value, 0, 1);
+        height: parent.height;
+        border-radius: 6px;
+        background: Theme.accent;
+    }
+}
+
+// Light boxes for messages: 0 info, 1 warning, 2 bordered, 3 error.
+export component Banner inherits Rectangle {
+    in property <int> kind;
+    border-radius: Theme.radius;
+    background: kind == 1 ? Theme.found-soft : kind == 3 ? Theme.bad-soft : Theme.surface;
+    border-width: (kind == 2 || Theme.high-contrast) ? 1px : 0px;
+    border-color: Theme.line;
+    accessible-role: groupbox;
+}
+
+export component Panel inherits Rectangle {
+    border-radius: Theme.radius;
+    border-width: 1px;
+    border-color: Theme.line;
+}
+
+// Drive pictures: 0 card, 1 stick, 2 SSD, 3 hard drive, 4 computer, 5 image.
+export component DriveIcon inherits Image {
+    in property <int> icon;
+    width: 56px;
+    height: 40px;
+    colorize: Theme.muted;
+    accessible-role: none;
+    source: icon == 0 ? @image-url("icons/sd.svg")
+        : icon == 1 ? @image-url("icons/usb.svg")
+        : icon == 2 ? @image-url("icons/ssd.svg")
+        : icon == 4 ? @image-url("icons/internal.svg")
+        : icon == 5 ? @image-url("icons/image.svg")
+        : @image-url("icons/hdd.svg");
+}
+
+// A picture of a found file, or a stand-in for its kind.
+export component Thumb inherits Rectangle {
+    in property <image> img;
+    in property <bool> has-img;
+    in property <int> kind;
+    // The first lines of a document, shown on a page when there's no picture.
+    in property <string> snippet;
+    // A video's length or a document's pages, in the corner.
+    in property <string> caption;
+    // The preview panel: more room for the text.
+    in property <bool> big;
+    border-radius: 6px;
+    clip: true;
+    background: Theme.surface;
+    accessible-role: none;
+    if has-img: Image {
+        width: parent.width;
+        height: parent.height;
+        source: img;
+        image-fit: cover;
+    }
+    if has-img && kind == 1: Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 96;
+        viewbox-height: 72;
+        commands: "M 43 26 L 43 46 L 58 36 Z";
+        fill: #ffffffe6;
+        stroke-width: 0px;
+    }
+    // A page with the document's first lines.
+    if !has-img && snippet != "": Rectangle {
+        x: parent.width * 0.08;
+        y: parent.height * 0.08;
+        width: parent.width * 0.84;
+        height: parent.height * 0.92;
+        background: Theme.window;
+        border-width: 1px;
+        border-color: Theme.line;
+        border-radius: 3px;
+        clip: true;
+        Text {
+            x: big ? 12px : 7px;
+            y: big ? 10px : 6px;
+            width: parent.width - (big ? 24px : 14px);
+            height: parent.height - (big ? 10px : 6px);
+            text: snippet;
+            font-size: big ? 11px : 7.5px;
+            color: Theme.ink;
+            wrap: word-wrap;
+            overflow: elide;
+            vertical-alignment: top;
+        }
+    }
+    if !has-img && snippet == "" && kind >= 2: Rectangle {
+        width: parent.width * 0.42;
+        height: parent.height * 0.78;
+        background: Theme.window;
+        border-width: 1px;
+        border-color: Theme.line;
+        border-radius: 3px;
+        VerticalLayout {
+            padding: parent.width * 0.14;
+            spacing: 4px;
+            alignment: start;
+            for i in 6: Rectangle {
+                height: 3px;
+                border-radius: 2px;
+                background: Theme.line;
+            }
+        }
+    }
+    if !has-img && snippet == "" && kind < 2: Rectangle {
+        width: parent.width;
+        height: parent.height;
+        background: Theme.surface;
+    }
+    // A video without a picture: a film frame with a play mark.
+    if !has-img && kind == 1: Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 96;
+        viewbox-height: 72;
+        commands: "M 30 22 L 66 22 L 66 50 L 30 50 Z M 44 29 L 44 43 L 55 36 Z";
+        fill: Theme.line;
+        stroke: Theme.muted;
+        stroke-width: 1px;
+    }
+    if caption != "": Rectangle {
+        x: parent.width - self.width - 6px;
+        y: parent.height - self.height - 6px;
+        width: cap.preferred-width + 10px;
+        height: cap.preferred-height + 4px;
+        border-radius: 4px;
+        background: #000000a8;
+        cap := Text {
+            text: caption;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+    }
+}
+
+// The outlook gauge: a half ring, filled to `path`.
+export component Gauge inherits Rectangle {
+    in property <string> path;
+    in property <int> outlook;
+    width: 84px;
+    height: 48px;
+    accessible-role: none;
+    Path {
+        width: 84px;
+        height: 48px;
+        viewbox-width: 84;
+        viewbox-height: 48;
+        commands: "M 10 44 A 32 32 0 0 1 74 44";
+        stroke: Theme.line;
+        stroke-width: 8px;
+        stroke-line-cap: round;
+        fill: transparent;
+    }
+    Path {
+        width: 84px;
+        height: 48px;
+        viewbox-width: 84;
+        viewbox-height: 48;
+        commands: path;
+        stroke: outlook == 0 ? Theme.ok : outlook == 1 ? Theme.found : Theme.bad;
+        stroke-width: 8px;
+        stroke-line-cap: round;
+        fill: transparent;
+    }
+}
+
+// Two-state segmented control button.
+export component Seg inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    in property <bool> tab-stop: true;
+    in property <bool> arrow-nav: false;
+    in property <bool> in-sheet: false;
+    callback clicked();
+    callback move-prev();
+    callback move-next();
+    horizontal-stretch: 0;
+    border-radius: 5px;
+    background: selected ? (Theme.high-contrast ? Theme.accent : Theme.accent-soft) : c.hover ? Theme.surface : transparent;
+    accessible-role: radio-button;
+    accessible-label: text;
+    accessible-checkable: true;
+    accessible-checked: selected;
+    accessible-action-default => {
+        clicked();
+    }
+    public function focus-me() {
+        c.focus-kbd();
+    }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        Text {
+            text: root.text;
+            font-size: Theme.small;
+            font-weight: selected ? 700 : 400;
+            color: selected ? (Theme.high-contrast ? Theme.accent-ink : Theme.accent) : Theme.muted;
+            vertical-alignment: center;
+        }
+    }
+    c := Clickable {
+        radius: 7px;
+        in-sheet: root.in-sheet;
+        tab-stop: root.tab-stop;
+        arrow-nav: root.arrow-nav;
+        arrow-prev => {
+            root.move-prev();
+        }
+        arrow-next => {
+            root.move-next();
+        }
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+// A labelled big number.
+export component Count inherits VerticalLayout {
+    in property <string> value;
+    in property <string> label;
+    spacing: 0px;
+    Text {
+        text: value;
+        font-size: 28px;
+        font-weight: 700;
+        color: Theme.ink;
+    }
+    Text {
+        text: label;
+        font-size: Theme.small;
+        color: Theme.muted;
+    }
+}

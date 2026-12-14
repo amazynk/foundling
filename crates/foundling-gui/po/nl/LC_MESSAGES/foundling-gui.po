@@ -1,0 +1,5447 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: foundling-gui\n"
+"PO-Revision-Date: 2026-11-12 00:00+0000\n"
+"Last-Translator: Foundling contributors\n"
+"Language-Team: Foundling contributors\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:24 ui/app.slint:30
+msgid "Foundling {} is out"
+msgstr "Foundling {} is verschenen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:38 ui/app.slint:801
+msgid "See what's new"
+msgstr "Bekijk wat er nieuw is"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:48
+msgid "Hide this notice"
+msgstr "Deze melding verbergen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:124
+msgid "File"
+msgstr "Archief"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:126 ui/intake.slint:586
+msgid "Open a disk image…"
+msgstr "Een schijfkopie openen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:132 ui/intake.slint:592
+msgid "Open a NAS image folder…"
+msgstr "NAS-kopiemap openen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:138 ui/save.slint:163 ui/search.slint:22 ui/search.slint:230
+msgid "Start over"
+msgstr "Opnieuw beginnen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:144
+msgid "Tools"
+msgstr "Hulpmiddelen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:146 ui/sidebar.slint:210
+msgid "Repair a video file…"
+msgstr "Videobestand repareren…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:151 ui/sidebar.slint:217
+msgid "Copy a drive to an image…"
+msgstr "Schijf kopiëren naar een schijfkopie…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:156 ui/sidebar.slint:224
+msgid "Undo leftover protections"
+msgstr "Overgebleven beveiliging opheffen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:162 ui/results.slint:572
+msgid "View"
+msgstr "Weergave"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:164 ui/app.slint:921
+msgid "Zoom in"
+msgstr "Zoom in"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:168 ui/app.slint:905
+msgid "Zoom out"
+msgstr "Zoom uit"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:172
+msgid "Actual size"
+msgstr "Werkelijke grootte"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:177
+msgid "Help"
+msgstr "Help"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:179 ui/app.slint:363 ui/search.slint:23 ui/sidebar.slint:239
+msgid "Get help"
+msgstr "Hulp vragen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:184 ui/app.slint:348
+msgid "Foundling community"
+msgstr "Foundling-community"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:189 ui/app.slint:332 ui/sidebar.slint:118
+msgid "More from Amazynk"
+msgstr "Meer van Amazynk"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:195 ui/app.slint:607
+msgid "About Foundling"
+msgstr "Over Foundling"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:340
+msgid "Share saved files with Zynk"
+msgstr "Opgeslagen bestanden delen met Zynk"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:341
+msgid ""
+"You choose which saved copies to open in Zynk. Review them there before "
+"sending or creating a link."
+msgstr ""
+"Kies welke opgeslagen kopieën je in Zynk wilt openen. Controleer ze daar "
+"voordat je ze verstuurt of een link maakt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:349
+msgid ""
+"Ask questions, share what worked, and help others get their files back. The "
+"community lives on Discord."
+msgstr ""
+"Stel vragen, deel wat werkte en help anderen hun bestanden terug te krijgen. "
+"De community zit op Discord."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:350
+msgid ""
+"The invite link is coming soon. Until then, Get help gives you a summary you "
+"can share wherever you ask."
+msgstr ""
+"De uitnodigingslink komt binnenkort. Tot dan geeft Hulp vragen je een "
+"samenvatting die je overal kunt delen waar je om hulp vraagt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:354 ui/app.slint:464 ui/app.slint:597 ui/app.slint:599
+#: ui/app.slint:806 ui/app.slint:935 ui/app.slint:1127 ui/apps.slint:99
+#: ui/apps.slint:122
+msgid "Close"
+msgstr "Sluiten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:355
+msgid "Open Discord"
+msgstr "Discord openen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:364
+msgid ""
+"Copy this summary into the community chat. It describes your situation "
+"without any file names or personal details."
+msgstr ""
+"Kopieer deze samenvatting naar de communitychat. Ze beschrijft je situatie "
+"zonder bestandsnamen of persoonlijke gegevens."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:384
+msgid "Summary"
+msgstr "Samenvatting"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:391
+msgid "Community"
+msgstr "Community"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:394
+msgid "Copy summary"
+msgstr "Samenvatting kopiëren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:405
+msgid "Full log"
+msgstr "Volledig logboek"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:407
+msgid ""
+"Everything Foundling did this time, with the details someone needs to find "
+"out what went wrong. It contains file and folder names and drive details "
+"such as serial numbers, so read it before you share it."
+msgstr ""
+"Alles wat Foundling deze keer deed, met de details die iemand nodig heeft om "
+"uit te zoeken wat er misging. Het bevat bestands- en mapnamen en "
+"schijfgegevens zoals serienummers, dus lees het voordat je het deelt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:438
+msgid "Log"
+msgstr "Logboek"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:445
+msgid "Saved a copy as {}"
+msgstr "Kopie opgeslagen als {}"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:446 ui/app.slint:595 ui/app.slint:1124 ui/save.slint:150
+msgid "Open folder"
+msgstr "Map openen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:450
+msgid "Open log folder"
+msgstr "Logboekmap openen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:454
+msgid "Copy log"
+msgstr "Logboek kopiëren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:463
+msgid "Save log…"
+msgstr "Logboek opslaan…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:471
+msgid "Asking for permission…"
+msgstr "Toestemming vragen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:472
+msgid ""
+"Your computer is showing its own password window. Foundling uses the "
+"permission only to lock the drive and read it. Nothing is written to it."
+msgstr ""
+"Je computer toont zijn eigen wachtwoordvenster. Foundling gebruikt de "
+"toestemming alleen om de schijf te vergrendelen en te lezen. Er wordt niets "
+"naar geschreven."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:481
+msgid ""
+"On a Mac, Foundling may also need Full Disk Access in System Settings → "
+"Privacy & Security before macOS lets it read a drive."
+msgstr ""
+"Op een Mac heeft Foundling mogelijk ook Volledige schijftoegang nodig onder "
+"Systeeminstellingen → Privacy en beveiliging voordat macOS een schijf laat "
+"lezen."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:486 src/view.rs:1500
+msgid "Open System Settings"
+msgstr "Systeeminstellingen openen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:487
+msgid "Go back"
+msgstr "Ga terug"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:488 ui/search.slint:231
+msgid "Search anyway"
+msgstr "Toch zoeken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:500
+msgid "Start a new search"
+msgstr "Nieuwe zoekopdracht starten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:501
+msgid "Carry on"
+msgstr "Verdergaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:502
+msgid "Forget that search"
+msgstr "Die zoekopdracht vergeten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:510
+msgid ""
+"Phones can't be searched for deleted files from a computer. These usually "
+"work instead:"
+msgstr ""
+"Telefoons kunnen niet vanaf een computer worden doorzocht op verwijderde "
+"bestanden. Dit werkt meestal wel:"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:518
+msgid "Got it"
+msgstr "Begrepen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:540 ui/app.slint:1097
+msgid "Repairing"
+msgstr "Repareren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:577
+msgid "Path of the video that plays"
+msgstr "Pad van de video die wel afspeelt"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:582
+msgid "Use this video"
+msgstr "Deze video gebruiken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:587 ui/app.slint:1116
+msgid "Cancel"
+msgstr "Annuleren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:588
+msgid "Choose a video…"
+msgstr "Video kiezen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:591 ui/app.slint:1120 ui/save.slint:117
+msgid "Stopping…"
+msgstr "Stoppen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:591 ui/app.slint:1120 ui/search.slint:148
+msgid "Stop"
+msgstr "Stoppen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:596 ui/app.slint:1126
+msgid "Done"
+msgstr "Klaar"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:598
+msgid "Choose another video…"
+msgstr "Andere video kiezen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:608
+msgid ""
+"Version {}. Free software that helps you get deleted and lost files back, "
+"without ever writing to the drive you're recovering."
+msgstr ""
+"Versie {}. Vrije software die je helpt verwijderde en verloren bestanden "
+"terug te krijgen, zonder ooit te schrijven naar de schijf die je herstelt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:609
+msgid ""
+"You can use, share and change it under the GNU General Public License, "
+"version 3 or later."
+msgstr ""
+"Je mag het gebruiken, delen en aanpassen onder de GNU General Public "
+"License, versie 3 of later."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:613 ui/app.slint:620
+msgid "Appearance"
+msgstr "Weergave"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:625 ui/app.slint:670 ui/app.slint:721
+msgid "System"
+msgstr "Systeem"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:635
+msgid "Light"
+msgstr "Licht"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:645
+msgid "Dark"
+msgstr "Donker"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:658 ui/app.slint:665
+msgid "Contrast"
+msgstr "Contrast"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:680
+msgid "Standard"
+msgstr "Standaard"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:690
+msgid "High"
+msgstr "Hoog"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:706 ui/app.slint:714
+msgid "Language"
+msgstr "Taal"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:787
+msgid "Play a sound when a long job finishes or needs you"
+msgstr "Een geluid afspelen wanneer een lange taak klaar is of je nodig heeft"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:793
+msgid "Check once a day whether a newer Foundling is out"
+msgstr "Eén keer per dag kijken of er een nieuwere Foundling is"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:797
+msgid ""
+"Foundling only asks which version is the newest. Nothing about you or your "
+"files is sent."
+msgstr ""
+"Foundling vraagt alleen welke versie de nieuwste is. Er wordt niets over jou "
+"of je bestanden verstuurd."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:800
+msgid "Foundling {} is out."
+msgstr "Foundling {} is verschenen."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:818
+msgid "Stop and close"
+msgstr "Stoppen en sluiten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:819 ui/search.slint:71
+msgid "Keep going"
+msgstr "Doorgaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:833 ui/app.slint:879
+msgid "Loading full resolution…"
+msgstr "Volledige resolutie laden…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:879
+msgid "No larger preview is available for this file."
+msgstr "Er is geen grotere voorvertoning beschikbaar voor dit bestand."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:890
+msgid "Previous"
+msgstr "Vorige"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:897
+msgid "Next"
+msgstr "Volgende"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:913
+msgid "Reset zoom to fit"
+msgstr "Zoom terugzetten naar passend"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:961
+msgid "Broken video"
+msgstr "Beschadigde video"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:963 ui/app.slint:981
+msgid "Not chosen yet"
+msgstr "Nog niet gekozen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:970 ui/app.slint:988 ui/app.slint:1006
+msgid "Choose…"
+msgstr "Kiezen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:979
+msgid "Working video from the same camera"
+msgstr "Werkende video van dezelfde camera"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:997
+msgid "Save repaired copy in"
+msgstr "Gerepareerde kopie opslaan in"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:999
+msgid "Default folder"
+msgstr "Standaardmap"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1013 ui/intake.slint:559 ui/intake.slint:600
+#: ui/intake.slint:670 ui/intake.slint:858 ui/save.slint:69 ui/unlock.slint:121
+msgid "Hide"
+msgstr "Verbergen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1013
+msgid "Type paths instead"
+msgstr "Paden in plaats daarvan typen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1019 ui/app.slint:1038
+msgid "Broken video path"
+msgstr "Pad van de beschadigde video"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1043 ui/app.slint:1062
+msgid "Reference video path"
+msgstr "Pad van de referentievideo"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1066 ui/app.slint:1085
+msgid "Destination folder path"
+msgstr "Pad van de doelmap"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1091
+msgid "Use these paths"
+msgstr "Deze paden gebruiken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1117
+msgid "Repair video"
+msgstr "Video repareren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1125
+msgid "Repair another"
+msgstr "Nog een repareren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1128 ui/intake.slint:749
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:1146 ui/app.slint:1148
+msgid "Drop a disk image, NAS folder, or broken video here"
+msgstr "Sleep een schijfkopie, NAS-map of beschadigde video hierheen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:59
+msgid "Send files to a device or share a download link."
+msgstr "Stuur bestanden naar een apparaat of deel een downloadlink."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:66
+msgid "View photos, camera RAW files and videos."
+msgstr "Bekijk foto’s, RAW-bestanden en video’s."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:72
+msgid "Pack files into an archive or unpack one."
+msgstr "Pak bestanden in of uit."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:78
+msgid "Read, edit and sign PDFs."
+msgstr "Lees, bewerk en onderteken pdf’s."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:84
+msgid "Manage downloads and resume interrupted transfers."
+msgstr "Beheer downloads en hervat onderbroken overdrachten."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:90
+msgid "Pause background apps on Linux."
+msgstr "Pauzeer achtergrondapps op Linux."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:107
+msgid "Send to a device or contact…"
+msgstr "Naar een apparaat of contact sturen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:114
+msgid "Share a download link…"
+msgstr "Een downloadlink delen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/apps.slint:120
+msgid "Get Zynk"
+msgstr "Zynk downloaden"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:299
+msgid "What happened to the files?"
+msgstr "Wat is er met de bestanden gebeurd?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:300
+msgid "Has anything been saved to it since?"
+msgstr "Is er sindsdien iets op opgeslagen?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:301
+msgid "When did it happen?"
+msgstr "Wanneer is het gebeurd?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:302
+msgid "What matters most?"
+msgstr "Wat is het belangrijkst?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:303
+msgid ""
+"Your answer helps Foundling decide where to look first. The scan hasn’t "
+"started yet."
+msgstr ""
+"Zo weet Foundling waar het eerst moet zoeken. Het zoeken is nog niet "
+"begonnen."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:304
+msgid ""
+"New files can land exactly where the lost ones were, so this changes how "
+"Foundling searches."
+msgstr ""
+"Nieuwe bestanden kunnen precies daar terechtkomen waar de verloren bestanden "
+"stonden. Dit verandert dus hoe Foundling zoekt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:305
+msgid ""
+"Roughly is fine. It helps judge the chances, more so if you're not sure what "
+"was saved since."
+msgstr ""
+"Ongeveer is goed. Het helpt om de kansen in te schatten, vooral als je niet "
+"zeker weet wat er sindsdien is opgeslagen."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:306
+msgid ""
+"Pick any. Foundling searches for these and selects them for saving. Not "
+"sure? Pick Everything."
+msgstr ""
+"Kies wat je wilt. Foundling zoekt hiernaar en selecteert ze om op te slaan. "
+"Twijfel je? Kies Alles."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:342
+msgid "Question {} of {}"
+msgstr "Vraag {} van {}"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:363
+msgid "I deleted files"
+msgstr "Ik heb bestanden verwijderd"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:363
+msgid "I formatted a drive or card"
+msgstr "Ik heb een schijf of kaart geformatteerd"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:363
+msgid "The drive won’t open"
+msgstr "De schijf gaat niet open"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:363
+msgid "I'm not sure"
+msgstr "Ik weet het niet zeker"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:364
+msgid "No"
+msgstr "Nee"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:364
+msgid "A little"
+msgstr "Een beetje"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:364
+msgid "A lot"
+msgstr "Veel"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:364
+msgid "Not sure"
+msgstr "Weet ik niet"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:365
+msgid "Today"
+msgstr "Vandaag"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:365
+msgid "This week"
+msgstr "Deze week"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:365
+msgid "This month"
+msgstr "Deze maand"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:365
+msgid "Longer ago"
+msgstr "Langer geleden"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:366
+msgid "I deleted them by mistake or emptied the trash"
+msgstr "Ik heb ze per ongeluk verwijderd of de prullenbak geleegd"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:366
+msgid "This includes formatting it on a camera or phone"
+msgstr "Ook als dat op een camera of telefoon was"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:366
+msgid "It looks empty or asks me to format it"
+msgstr "Hij lijkt leeg of ik moet hem formatteren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:366
+msgid "I don’t know why the files are missing"
+msgstr "Ik weet niet waarom de bestanden weg zijn"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:367
+msgid "Nothing new went on it"
+msgstr "Er is niets nieuws op gezet"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:367
+msgid "A few new photos or files"
+msgstr "Een paar nieuwe foto's of bestanden"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:367
+msgid "Kept using it as normal"
+msgstr "Gewoon verder gebruikt"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:367
+msgid "That's fine, we'll go by when it happened"
+msgstr "Geen probleem, we gaan uit van wanneer het gebeurde"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:379 src/format.rs:371
+msgid "Photos"
+msgstr "Foto's"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:379 src/app.rs:1593 src/app.rs:1643 src/format.rs:372
+msgid "Videos"
+msgstr "Video's"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:379 src/format.rs:374
+msgid "Documents"
+msgstr "Documenten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:379
+msgid "Everything"
+msgstr "Alles"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:390 ui/intake.slint:405
+msgid "The files were on a phone or tablet"
+msgstr "De bestanden stonden op een telefoon of tablet"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:417 ui/intake.slint:682 ui/intake.slint:934
+#: ui/save.slint:115
+msgid "Back"
+msgstr "Terug"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:422 ui/intake.slint:683
+msgid "Continue"
+msgstr "Doorgaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:426
+msgid "Pick an answer to continue."
+msgstr "Kies een antwoord om door te gaan."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:512
+msgid "Which drive do you want to copy?"
+msgstr "Welke schijf wil je kopiëren?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:512
+msgid "Which drive were the files on?"
+msgstr "Op welke schijf stonden de bestanden?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:514
+msgid ""
+"Foundling will read it once into a disk image file on another drive, without "
+"changing the original."
+msgstr ""
+"Foundling leest de schijf eenmaal in naar een schijfkopiebestand op een "
+"andere schijf, zonder het origineel te wijzigen."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:515
+msgid "Plug it in if you haven't yet. It shows up here by itself."
+msgstr ""
+"Sluit hem aan als je dat nog niet hebt gedaan. Hij verschijnt hier vanzelf."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:520
+msgid "Drives"
+msgstr "Schijven"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:539
+msgid "{}, not available"
+msgstr "{}, niet beschikbaar"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:559
+msgid "What can I do?"
+msgstr "Wat kan ik doen?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:565
+msgid ""
+"Shut it down now. Then connect the drive to another computer, or boot this "
+"one from a Linux live USB and run Foundling from there."
+msgstr ""
+"Zet de computer nu uit. Sluit de schijf daarna aan op een andere computer, "
+"of start deze computer op vanaf een Linux-live-USB-stick en gebruik "
+"Foundling vanaf daar."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:574
+msgid "Looking for drives…"
+msgstr "Schijven zoeken…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:574
+msgid "No other drives yet"
+msgstr "Nog geen andere schijven"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:575
+msgid ""
+"Plug in the card or drive the files were on. A memory card needs a card "
+"reader. If it doesn't show up, try another port or reader."
+msgstr ""
+"Sluit de kaart of schijf aan waar de bestanden op stonden. Voor een "
+"geheugenkaart heb je een kaartlezer nodig. Verschijnt hij niet, probeer dan "
+"een andere poort of lezer."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:586
+msgid "Opening…"
+msgstr "Openen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:600
+msgid "Type its path instead"
+msgstr "Typ in plaats daarvan het pad"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:605
+msgid ""
+"A copy of a drive made earlier, a multi-disk NAS folder, or a virtual "
+"machine's disk: raw images, VHD, VHDX, VMDK, QCOW2, VDI, E01, DMG, split "
+".001 files and more."
+msgstr ""
+"Een eerder gemaakte kopie van een schijf, een NAS-map met meerdere schijven "
+"of de schijf van een virtuele machine: raw-kopieën, VHD, VHDX, VMDK, QCOW2, "
+"VDI, E01, DMG, gesplitste .001-bestanden en meer."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:627
+msgid "Path of the disk image"
+msgstr "Pad van de schijfkopie"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:638
+msgid "For example /home/you/Old laptop.vhdx"
+msgstr "Bijvoorbeeld /home/jij/Oude laptop.vhdx"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:645
+msgid "Open"
+msgstr "Openen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:670
+msgid "Why, and what to try instead"
+msgstr "Waarom, en wat je in plaats daarvan kunt proberen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:722
+msgid "RECOMMENDED"
+msgstr "AANBEVOLEN"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:734
+msgid "Here's the plan"
+msgstr "Dit is het plan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:739
+msgid ""
+"Looking at the drive… This only reads a few spots to find out how it's "
+"organised."
+msgstr ""
+"De schijf bekijken… Er worden maar een paar plekken gelezen om te zien hoe "
+"hij is ingedeeld."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:801
+msgid "Less"
+msgstr "Minder"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:801
+msgid "What this does"
+msgstr "Wat dit doet"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:821
+msgid "Copy first"
+msgstr "Eerst kopiëren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:821
+msgid "Copy first (no drive with enough room is plugged in)"
+msgstr "Eerst kopiëren (er is geen schijf met genoeg ruimte aangesloten)"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:851 ui/save.slint:62
+msgid "Choose another folder…"
+msgstr "Andere map kiezen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:858 ui/save.slint:69
+msgid "Type folder path instead"
+msgstr "Typ in plaats daarvan het mappad"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:884
+msgid "Folder path to save the drive copy into"
+msgstr "Mappad om de schijfkopie in op te slaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:891 ui/save.slint:101
+msgid "Use this folder"
+msgstr "Deze map gebruiken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:913
+msgid "Fewer options"
+msgstr "Minder opties"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:913
+msgid "More options"
+msgstr "Meer opties"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:920
+msgid "Also list files that weren't deleted"
+msgstr "Ook bestanden tonen die niet waren verwijderd"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:925
+msgid "Also list overwritten entries (names only, cannot be recovered)"
+msgstr "Ook overschreven vermeldingen tonen (alleen namen, niet te herstellen)"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:936
+msgid "Start copy"
+msgstr "Kopiëren starten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:936
+msgid "Start"
+msgstr "Starten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/page.slint:62
+msgid "Dismiss"
+msgstr "Negeren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:281 ui/results.slint:283
+msgid "Group by"
+msgstr "Groeperen op"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:285
+msgid "By folder"
+msgstr "Per map"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:294
+msgid "By date taken"
+msgstr "Op opnamedatum"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:303 ui/results.slint:369 src/results.rs:206
+msgid "All"
+msgstr "Alle"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:321 ui/results.slint:323
+msgid "Sort by"
+msgstr "Sorteren op"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:325
+msgid "Newest"
+msgstr "Nieuwste"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:334
+msgid "Oldest"
+msgstr "Oudste"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:343
+msgid "Largest"
+msgstr "Grootste"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:352 ui/results.slint:610
+msgid "Name"
+msgstr "Naam"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:365 ui/results.slint:367 ui/unlock.slint:121
+msgid "Show"
+msgstr "Tonen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:382
+msgid "Complete"
+msgstr "Compleet"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:397
+msgid "Earlier"
+msgstr "Eerdere"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:411
+msgid "Repairable"
+msgstr "Herstelbaar"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:470
+msgid "Search found files"
+msgstr "Gevonden bestanden doorzoeken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:487
+msgid "Search files… (⌘F)"
+msgstr "Bestanden zoeken… (⌘F)"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:487
+msgid "Search files… (Ctrl+F)"
+msgstr "Bestanden zoeken… (Ctrl+F)"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:498 ui/results.slint:825
+msgid "Clear"
+msgstr "Leegmaken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:539 ui/results.slint:557
+msgid "Filter and sort"
+msgstr "Filteren en sorteren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:574
+msgid "Grid"
+msgstr "Raster"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:583
+msgid "List"
+msgstr "Lijst"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:611
+msgid "Folder"
+msgstr "Map"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:612 src/view.rs:888
+msgid "Size"
+msgstr "Grootte"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:613 src/text.rs:413 src/view.rs:889
+msgid "Date"
+msgstr "Datum"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:614
+msgid "Status"
+msgstr "Status"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:624 ui/sidebar.slint:185
+msgid "Found files"
+msgstr "Gevonden bestanden"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:658
+msgid "Expand {}"
+msgstr "{} uitklappen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:658
+msgid "Collapse {}"
+msgstr "{} inklappen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:675
+msgid "Deselect all"
+msgstr "Alles deselecteren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:675
+msgid "Select all"
+msgstr "Alles selecteren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:676
+msgid "Deselect all in {}"
+msgstr "Alles in {} deselecteren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:676
+msgid "Select all in {}"
+msgstr "Alles in {} selecteren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:708
+msgid "No files match this filter."
+msgstr "Geen bestanden komen overeen met dit filter."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:709
+msgid "Clear filter"
+msgstr "Filter wissen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:719
+msgid "Preview"
+msgstr "Voorbeeld"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:726
+msgid "Nothing of this kind to show."
+msgstr "Niets van deze soort om te tonen."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:726
+msgid "Click a file to preview it here before saving. Space selects it."
+msgstr ""
+"Klik op een bestand om het hier te bekijken voordat je het opslaat. Met de "
+"spatiebalk selecteer je het."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:743
+msgid "Inspect larger"
+msgstr "Groter bekijken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:770 ui/results.slint:777
+msgid "Inspect larger…"
+msgstr "Groter bekijken…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:781
+msgid "Repair…"
+msgstr "Repareren…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:783
+msgid "Rebuild this video with the help of a video that plays"
+msgstr "Deze video herstellen met hulp van een video die wel afspeelt"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:801
+msgid "Selection"
+msgstr "Selectie"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:818
+msgid "Repair all videos…"
+msgstr "Alle video's repareren…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:823
+msgid "Select complete"
+msgstr "Volledige selecteren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:824
+msgid "Export list…"
+msgstr "Lijst exporteren…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:828
+msgid "Save…"
+msgstr "Opslaan…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:40
+msgid "Where to save"
+msgstr "Waar opslaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:55
+msgid ""
+"Looking for places to save… Plug in another drive or USB stick if you have "
+"one."
+msgstr ""
+"Plekken zoeken om op te slaan… Sluit een andere schijf of USB-stick aan als "
+"je die hebt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:95
+msgid "Folder path to save recovered files into"
+msgstr "Mappad om herstelde bestanden in op te slaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:111
+msgid "Saving"
+msgstr "Bezig met opslaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:116 ui/sidebar.slint:186
+msgid "Save files"
+msgstr "Bestanden opslaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:117
+msgid "Stop saving"
+msgstr "Opslaan stoppen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:118
+msgid "Files already saved are kept."
+msgstr "Bestanden die al zijn opgeslagen, blijven bewaard."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:151
+msgid "Open copy to search it"
+msgstr "Kopie openen om te doorzoeken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:152
+msgid "Save more files"
+msgstr "Meer bestanden opslaan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:156
+msgid "Share with Zynk…"
+msgstr "Delen met Zynk…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:162
+msgid "Export report…"
+msgstr "Rapport exporteren…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:179
+msgid "Ejecting…"
+msgstr "Uitwerpen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:179
+msgid "Eject safely"
+msgstr "Veilig uitwerpen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:193
+msgid "Questions, or something didn't come back?"
+msgstr "Vragen, of is er iets niet teruggekomen?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:194
+msgid "People in the Foundling community help each other with tricky cases."
+msgstr "Mensen in de Foundling-community helpen elkaar bij lastige gevallen."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/save.slint:197
+msgid "Join the community"
+msgstr "Word lid van de community"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:70
+msgid "Stop and copy it first"
+msgstr "Stoppen en eerst kopiëren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:89
+msgid "Paused. The drive stays protected. Press Resume to carry on from here."
+msgstr ""
+"Gepauzeerd. De schijf blijft beschermd. Druk op Hervatten om hier verder te "
+"gaan."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:100
+msgid "Stop searching?"
+msgstr "Stoppen met zoeken?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:106
+msgid "Keep searching"
+msgstr "Verder zoeken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:107
+msgid "Stop and show files"
+msgstr "Stoppen en bestanden tonen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:132
+msgid "Most recently found"
+msgstr "Laatst gevonden"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:146
+msgid "See what we found"
+msgstr "Bekijk wat we vonden"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:147
+msgid "Resume"
+msgstr "Hervatten"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:147
+msgid "Pause"
+msgstr "Pauzeren"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:149
+msgid "Hide details"
+msgstr "Details verbergen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:149
+msgid "Details"
+msgstr "Details"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:150
+msgid "The computer stays awake until this is done."
+msgstr "De computer blijft wakker totdat dit klaar is."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:189
+msgid "This SSD has already erased its deleted files"
+msgstr "Deze SSD heeft de verwijderde bestanden al gewist"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:190
+msgid ""
+"Foundling looked at 512 spots in the free space. Almost all of them were "
+"blank, which is what an SSD does to deleted files to keep itself fast."
+msgstr ""
+"Foundling heeft 512 plekken in de vrije ruimte bekeken. Bijna allemaal waren "
+"ze leeg. Dat doet een SSD met verwijderde bestanden om snel te blijven."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:198
+msgid "of the free space is blank. A searchable drive usually shows 20–60%."
+msgstr ""
+"van de vrije ruimte is leeg. Op een schijf die nog te doorzoeken is, is dat "
+"meestal 20–60 %."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:204
+msgid "What this means"
+msgstr "Wat dit betekent"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:206
+msgid ""
+"Files deleted before today can't be brought back from this drive, by "
+"Foundling or anyone."
+msgstr ""
+"Bestanden die vóór vandaag zijn verwijderd, kunnen niet meer van deze schijf "
+"worden teruggehaald, door Foundling of door wie dan ook."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:207
+msgid "It isn't something you did wrong. SSDs do this automatically."
+msgstr "Je hebt niets verkeerd gedaan. SSD's doen dit automatisch."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:208
+msgid "Files that are still on the drive are fine."
+msgstr "Bestanden die nog op de schijf staan, zijn in orde."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:215
+msgid "Where else to look"
+msgstr "Waar je nog meer kunt kijken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:217
+msgid "Cloud backups: Google Photos, iCloud, OneDrive, Dropbox"
+msgstr "Back-ups in de cloud: Google Photos, iCloud, OneDrive, Dropbox"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:218
+msgid "The original camera or phone, or its memory card"
+msgstr "De oorspronkelijke camera of telefoon, of de geheugenkaart ervan"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:219
+msgid "Email attachments and chats where you shared them"
+msgstr "E-mailbijlagen en chats waarin je ze hebt gedeeld"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:220
+msgid "Time Machine, File History or other backups"
+msgstr "Time Machine, Bestandsgeschiedenis of andere back-ups"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:224
+msgid "Be careful"
+msgstr "Pas op"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:225
+msgid ""
+"Recovery labs can't undo this either. Be wary of anyone who promises "
+"otherwise and asks for money first."
+msgstr ""
+"Ook herstelbedrijven kunnen dit niet ongedaan maken. Wees voorzichtig met "
+"iemand die iets anders belooft en eerst geld vraagt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:125
+msgid "Join the Foundling community on Discord"
+msgstr "Word lid van de Foundling-community op Discord"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:177
+msgid "Steps"
+msgstr "Stappen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:179
+msgid "File recovery"
+msgstr "Bestanden herstellen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:181
+msgid "What happened"
+msgstr "Wat er gebeurde"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:182
+msgid "Choose drive"
+msgstr "Schijf kiezen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:183
+msgid "Review plan"
+msgstr "Plan bekijken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:184
+msgid "Search"
+msgstr "Zoeken"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:195
+msgid "Step {}: {}, current step"
+msgstr "Stap {}: {}, huidige stap"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:196
+msgid "Step {}: {}, done"
+msgstr "Stap {}: {}, klaar"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:197
+msgid "Step {}: {}"
+msgstr "Stap {}: {}"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:205
+msgid "Other tools"
+msgstr "Andere hulpmiddelen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:209
+msgid "Repair a video…"
+msgstr "Video repareren…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:216
+msgid "Create disk image…"
+msgstr "Schijfkopie maken…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:223
+msgid "Undoing protections…"
+msgstr "Beveiliging opheffen…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:223
+msgid "Undo protection"
+msgstr "Beveiliging opheffen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:241
+msgid ""
+"A summary to share, without file names or personal details, and the full log "
+"of this run"
+msgstr ""
+"Een samenvatting om te delen, zonder bestandsnamen of persoonlijke gegevens, "
+"en het volledige logboek van deze keer"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:246
+msgid "About"
+msgstr "Over"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:248
+msgid "Which version this is, its licence, and checking for updates"
+msgstr "Welke versie dit is, de licentie, en controleren op updates"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:66
+msgid "Where to find the recovery key"
+msgstr "Waar je de herstelsleutel vindt"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:67
+msgid ""
+"• Your Microsoft account: go to aka.ms/myrecoverykey on another device and "
+"sign in with the account used on that computer."
+msgstr ""
+"• Je Microsoft-account: ga op een ander apparaat naar aka.ms/myrecoverykey "
+"en meld je aan met het account dat op die computer werd gebruikt."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:68
+msgid ""
+"• A printout, or a file named \"BitLocker Recovery Key\" saved on a USB "
+"stick or another computer."
+msgstr ""
+"• Een afdruk, of een bestand met de naam \"BitLocker-herstelsleutel\" (of "
+"\"BitLocker Recovery Key\") op een USB-stick of een andere computer."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:69
+msgid ""
+"• A work or school computer: ask your IT department; they keep the keys."
+msgstr ""
+"• Een computer van werk of school: vraag het je IT-afdeling; die bewaart de "
+"sleutels."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:70
+msgid ""
+"It's 48 digits in 8 groups of 6. Dashes are optional. If the drive has its "
+"own password instead, type that."
+msgstr ""
+"Hij bestaat uit 48 cijfers in 8 groepen van 6. Streepjes zijn niet nodig. "
+"Heeft de schijf in plaats daarvan een eigen wachtwoord, typ dat dan."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:73
+msgid ""
+"Type the password you use for this disk: the one asked for when the computer "
+"starts, or when the drive is plugged in."
+msgstr ""
+"Typ het wachtwoord dat je voor deze schijf gebruikt: het wachtwoord dat "
+"wordt gevraagd als de computer opstart of als de schijf wordt aangesloten."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:98
+msgid "Recovery key or password"
+msgstr "Herstelsleutel of wachtwoord"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:98 ui/unlock.slint:112
+msgid "Password"
+msgstr "Wachtwoord"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:135
+msgid "Checking the key…"
+msgstr "Sleutel controleren…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:137
+msgid ""
+"Foundling uses the key only to read this drive, never writes it down, and "
+"forgets it when you close Foundling."
+msgstr ""
+"Foundling gebruikt de sleutel alleen om deze schijf te lezen, schrijft hem "
+"nergens op en vergeet hem als je Foundling sluit."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:144
+msgid "Search without it"
+msgstr "Zoeken zonder sleutel"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/unlock.slint:150
+msgid "Unlock"
+msgstr "Ontgrendelen"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/widgets.slint:517
+msgid "{}%"
+msgstr "{} %"
+
+#: src/app.rs:442
+msgid "Finish or stop the current step before opening something else."
+msgstr ""
+"Maak de huidige stap eerst af of stop deze voordat je iets anders opent."
+
+#: src/app.rs:464
+msgid "Drop a disk image, NAS folder, or video file."
+msgstr "Sleep een schijfkopie, NAS-map of videobestand hierheen."
+
+#: src/app.rs:500
+#, rust-format
+msgid "{percent} — Foundling"
+msgstr "{percent} — Foundling"
+
+#: src/app.rs:809 src/app.rs:816 src/app.rs:900 src/app.rs:1128 src/app.rs:1134
+msgid "In the demo there is no real folder to open."
+msgstr "In de demo is er geen echte map om te openen."
+
+#: src/app.rs:979
+msgid "Copied. Paste it into the community chat."
+msgstr "Gekopieerd. Plak het in de communitychat."
+
+#: src/app.rs:989 src/app.rs:996
+msgid "In the demo, system settings aren't opened."
+msgstr "In de demo worden de systeeminstellingen niet geopend."
+
+#: src/app.rs:1306
+msgid "The demo has no saved files to share."
+msgstr "In de demo zijn er geen opgeslagen bestanden om te delen."
+
+#: src/app.rs:1309
+msgid ""
+"The file picker is unavailable. Open the saved folder and choose your files "
+"in Zynk."
+msgstr ""
+"Je kunt hier geen bestanden kiezen. Open de doelmap en kies je bestanden in "
+"Zynk."
+
+#: src/app.rs:1318
+msgid "Choose saved copies for Zynk"
+msgstr "Kies opgeslagen kopieën voor Zynk"
+
+#: src/app.rs:1341
+msgid "Opening Zynk…"
+msgstr "Zynk wordt geopend…"
+
+#: src/app.rs:1376
+msgid "Choose files inside the saved folder. Nothing was passed to Zynk."
+msgstr "Kies bestanden in de doelmap. Er is niets aan Zynk doorgegeven."
+
+#: src/app.rs:1378
+msgid ""
+"Zynk was not found. Install the desktop app and open it once, then try again."
+msgstr ""
+"Zynk is niet gevonden. Installeer de desktopapp en open deze een keer. "
+"Probeer het daarna opnieuw."
+
+#: src/app.rs:1380
+msgid "Couldn’t open those files in Zynk. Open Zynk and try again."
+msgstr ""
+"Deze bestanden konden niet in Zynk worden geopend. Open Zynk en probeer het "
+"opnieuw."
+
+#: src/app.rs:1403
+msgid "No file window could be shown here. Type the disk image's path instead."
+msgstr ""
+"Er kon hier geen bestandsvenster worden getoond. Typ in plaats daarvan het "
+"pad van de schijfkopie."
+
+#: src/app.rs:1412
+msgid "Open a disk image"
+msgstr "Een schijfkopie openen"
+
+#: src/app.rs:1413
+msgid "Disk images"
+msgstr "Schijfkopieën"
+
+#: src/app.rs:1414 src/app.rs:1594 src/app.rs:1644
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: src/app.rs:1449
+msgid "Open a NAS image folder"
+msgstr "NAS-kopiemap openen"
+
+#: src/app.rs:1499
+msgid "Administrator permission is needed to undo drive protections."
+msgstr "Beheerdersrechten zijn nodig om schijfbeveiligingen op te heffen."
+
+#: src/app.rs:1525
+msgid "Choose the broken video"
+msgstr "Kies de beschadigde video"
+
+#: src/app.rs:1541
+msgid "Choose a working video from the same camera"
+msgstr "Kies een werkende video van dezelfde camera"
+
+#: src/app.rs:1557
+msgid "Choose where to save the repaired video"
+msgstr "Kies waar de gerepareerde video wordt opgeslagen"
+
+#: src/app.rs:1561 src/app.rs:1809 src/app.rs:1838
+msgid "That folder does not exist."
+msgstr "Die map bestaat niet."
+
+#: src/app.rs:1581 src/app.rs:1630
+msgid "No file window could be shown here. Type the video's path instead."
+msgstr ""
+"Er kon hier geen bestandsvenster worden getoond. Typ in plaats daarvan het "
+"pad van de video."
+
+#: src/app.rs:1642
+msgid "Choose a video that plays"
+msgstr "Kies een video die wel afspeelt"
+
+#: src/app.rs:1689 src/app.rs:1702
+msgid "In the demo there are only the pretend save targets."
+msgstr "In de demo zijn alleen de gesimuleerde opslaglocaties beschikbaar."
+
+#: src/app.rs:1693
+msgid "Choose where to save recovered files"
+msgstr "Kies waar herstelde bestanden worden opgeslagen"
+
+#: src/app.rs:1706
+msgid "Choose where to save the drive copy"
+msgstr "Kies waar de schijfkopie wordt opgeslagen"
+
+#: src/app.rs:1723
+msgid "No file window could be shown here. Type the folder's path instead."
+msgstr ""
+"Er kon hier geen bestandsvenster worden getoond. Typ in plaats daarvan het "
+"pad van de map."
+
+#: src/app.rs:1817 src/app.rs:1846
+msgid ""
+"That folder is on the drive being recovered, so saving there could overwrite "
+"your files."
+msgstr ""
+"Die map staat op de schijf die wordt hersteld; daar opslaan kan je bestanden "
+"overschrijven."
+
+#: src/app.rs:1823
+msgid "That folder does not have enough free space for the selected files."
+msgstr ""
+"Die map heeft niet genoeg vrije ruimte voor de geselecteerde bestanden."
+
+#: src/app.rs:1851
+msgid "That folder does not have enough free space for a copy of this drive."
+msgstr "Die map heeft niet genoeg vrije ruimte voor een kopie van deze schijf."
+
+#: src/app.rs:1868
+msgid "Could not find a folder to save the report."
+msgstr "Kon geen map vinden om het rapport in op te slaan."
+
+#: src/app.rs:1881
+msgid "Export list of found files"
+msgstr "Lijst met gevonden bestanden exporteren"
+
+#: src/app.rs:1883
+msgid "CSV spreadsheet"
+msgstr "CSV-tabel"
+
+#: src/app.rs:1884
+msgid "JSON report"
+msgstr "JSON-rapport"
+
+#: src/app.rs:1911
+msgid "Report saved."
+msgstr "Rapport opgeslagen."
+
+#: src/app.rs:1915
+msgid "Couldn't write the report there."
+msgstr "Kon het rapport daar niet opslaan."
+
+#: src/app.rs:1920
+msgid "Couldn't build the report."
+msgstr "Kon het rapport niet opstellen."
+
+#: src/app.rs:2005
+#, rust-format
+msgid "Zoom {percent}"
+msgstr "Zoom {percent}"
+
+#: src/app.rs:2255
+msgid ""
+"Foundling won't search this drive from here. The plan above says what to do "
+"instead."
+msgstr ""
+"Foundling doorzoekt deze schijf niet vanaf hier. Het plan hierboven zegt wat "
+"je in plaats daarvan kunt doen."
+
+#: src/app.rs:2364 src/app.rs:2483
+msgid "Deselect"
+msgstr "Deselecteren"
+
+#: src/app.rs:2364 src/app.rs:2483
+msgid "Select"
+msgstr "Selecteren"
+
+#: src/app.rs:2375
+#, rust-format
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} bestand"
+msgstr[1] "{n} bestanden"
+
+#: src/app.rs:2377
+#, rust-format
+msgid "selected · {size}"
+msgid_plural "selected · {size}"
+msgstr[0] "geselecteerd · {size}"
+msgstr[1] "geselecteerd · {size}"
+
+#: src/app.rs:2450
+#, rust-format
+msgid "{current} of {total}"
+msgstr "{current} van {total}"
+
+#: src/app.rs:2479
+msgid "Fit"
+msgstr "Passend"
+
+#: src/format.rs:10
+msgid "TB"
+msgstr "TB"
+
+#: src/format.rs:10
+msgid "GB"
+msgstr "GB"
+
+#: src/format.rs:10
+msgid "MB"
+msgstr "MB"
+
+#: src/format.rs:10 src/format.rs:24
+msgid "KB"
+msgstr "KB"
+
+#: src/format.rs:45
+msgid "less than a minute"
+msgstr "minder dan een minuut"
+
+#: src/format.rs:47
+#, rust-format
+msgid "about {n} min"
+msgid_plural "about {n} min"
+msgstr[0] "ongeveer {n} min"
+msgstr[1] "ongeveer {n} min"
+
+#: src/format.rs:50
+#, rust-format
+msgid "about {n} hour"
+msgid_plural "about {n} hours"
+msgstr[0] "ongeveer {n} uur"
+msgstr[1] "ongeveer {n} uur"
+
+#: src/format.rs:59
+#, rust-format
+msgid "{h} h {m} min"
+msgstr "{h} u {m} min"
+
+#: src/format.rs:61
+#, rust-format
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: src/format.rs:63
+#, rust-format
+msgid "{s} s"
+msgstr "{s} s"
+
+#: src/format.rs:81
+msgid "Jan"
+msgstr "jan"
+
+#: src/format.rs:82
+msgid "Feb"
+msgstr "feb"
+
+#: src/format.rs:83
+msgid "Mar"
+msgstr "mrt"
+
+#: src/format.rs:84
+msgid "Apr"
+msgstr "apr"
+
+#: src/format.rs:85
+msgid "May"
+msgstr "mei"
+
+#: src/format.rs:86
+msgid "Jun"
+msgstr "jun"
+
+#: src/format.rs:87
+msgid "Jul"
+msgstr "jul"
+
+#: src/format.rs:88
+msgid "Aug"
+msgstr "aug"
+
+#: src/format.rs:89
+msgid "Sep"
+msgstr "sep"
+
+#: src/format.rs:90
+msgid "Oct"
+msgstr "okt"
+
+#: src/format.rs:91
+msgid "Nov"
+msgstr "nov"
+
+#: src/format.rs:92
+msgid "Dec"
+msgstr "dec"
+
+#: src/format.rs:99
+msgid "Mon"
+msgstr "ma"
+
+#: src/format.rs:100
+msgid "Tue"
+msgstr "di"
+
+#: src/format.rs:101
+msgid "Wed"
+msgstr "wo"
+
+#: src/format.rs:102
+msgid "Thu"
+msgstr "do"
+
+#: src/format.rs:103
+msgid "Fri"
+msgstr "vr"
+
+#: src/format.rs:104
+msgid "Sat"
+msgstr "za"
+
+#: src/format.rs:105
+msgid "Sun"
+msgstr "zo"
+
+#: src/format.rs:159
+#, rust-format
+msgid "{weekday} {day} {month} {year}"
+msgstr "{weekday} {day} {month} {year}"
+
+#: src/format.rs:178 src/results.rs:273 src/view.rs:895
+msgid "Date unknown"
+msgstr "Datum onbekend"
+
+#: src/format.rs:180
+#, rust-format
+msgid "{date}, {time}"
+msgstr "{date}, {time}"
+
+#: src/format.rs:218
+msgid "SD card"
+msgstr "SD-kaart"
+
+#: src/format.rs:219
+msgid "USB stick"
+msgstr "USB-stick"
+
+#: src/format.rs:220
+msgid "SSD · USB"
+msgstr "SSD · USB"
+
+#: src/format.rs:221
+msgid "hard drive · USB"
+msgstr "harde schijf · USB"
+
+#: src/format.rs:222
+msgid "internal SSD"
+msgstr "interne SSD"
+
+#: src/format.rs:223
+msgid "internal hard drive"
+msgstr "interne harde schijf"
+
+#: src/format.rs:224
+msgid "disk image"
+msgstr "schijfkopie"
+
+#: src/format.rs:225
+msgid "drive"
+msgstr "schijf"
+
+#: src/format.rs:233 src/format.rs:304
+#, rust-format
+msgid "{size} {kind}"
+msgstr "{size} {kind}"
+
+#: src/format.rs:243
+msgid "NAS storage"
+msgstr "NAS-opslag"
+
+#: src/format.rs:244
+msgid "Linux storage (LVM)"
+msgstr "Linux-opslag (LVM)"
+
+#: src/format.rs:245
+msgid "Linux storage (Btrfs)"
+msgstr "Linux-opslag (Btrfs)"
+
+#: src/format.rs:246
+msgid "RAID storage"
+msgstr "RAID-opslag"
+
+#: src/format.rs:247
+msgid "Linux storage (XFS)"
+msgstr "Linux-opslag (XFS)"
+
+#: src/format.rs:258
+#, rust-format
+msgid "{n} disk found"
+msgid_plural "{n} disks found"
+msgstr[0] "{n} schijf gevonden"
+msgstr[1] "{n} schijven gevonden"
+
+#: src/format.rs:260
+#, rust-format
+msgid "{size} · Btrfs on {n} disk"
+msgid_plural "{size} · Btrfs on {n} disks"
+msgstr[0] "{size} · Btrfs op {n} schijf"
+msgstr[1] "{size} · Btrfs op {n} schijven"
+
+#: src/format.rs:263
+#, rust-format
+msgid "{size} · XFS on {n} disk"
+msgid_plural "{size} · XFS on {n} disks"
+msgstr[0] "{size} · XFS op {n} schijf"
+msgstr[1] "{size} · XFS op {n} schijven"
+
+#: src/format.rs:264
+#, rust-format
+msgid "{size} · Btrfs, {found} of {n} disk — partly readable"
+msgid_plural "{size} · Btrfs, {found} of {n} disks — partly readable"
+msgstr[0] "{size} · Btrfs, {found} van {n} schijf — deels leesbaar"
+msgstr[1] "{size} · Btrfs, {found} van {n} schijven — deels leesbaar"
+
+#: src/format.rs:270
+#, rust-format
+msgid "{size} · RAID {level}, {found} of {n} disk"
+msgid_plural "{size} · RAID {level}, {found} of {n} disks"
+msgstr[0] "{size} · RAID {level}, {found} van {n} schijf"
+msgstr[1] "{size} · RAID {level}, {found} van {n} schijven"
+
+#: src/format.rs:276
+#, rust-format
+msgid ""
+"{size} · RAID {level}, {found} of {total} disks, one missing — still readable"
+msgid_plural ""
+"{size} · RAID {level}, {found} of {total} disks, {n} missing — still readable"
+msgstr[0] ""
+"{size} · RAID {level}, {found} van {total} schijven, één ontbreekt — toch "
+"leesbaar"
+msgstr[1] ""
+"{size} · RAID {level}, {found} van {total} schijven, {n} ontbreken — toch "
+"leesbaar"
+
+#: src/format.rs:282
+#, rust-format
+msgid "{size} · LVM on {n} disk"
+msgid_plural "{size} · LVM on {n} disks"
+msgstr[0] "{size} · LVM op {n} schijf"
+msgstr[1] "{size} · LVM op {n} schijven"
+
+#: src/format.rs:283
+#, rust-format
+msgid "{size} · LVM, {found} of {n} disk — partly readable"
+msgid_plural "{size} · LVM, {found} of {n} disks — partly readable"
+msgstr[0] "{size} · LVM, {found} van {n} schijf — deels leesbaar"
+msgstr[1] "{size} · LVM, {found} van {n} schijven — deels leesbaar"
+
+#: src/format.rs:291
+#, rust-format
+msgid "{line} · {n} out-of-date disk left out"
+msgid_plural "{line} · {n} out-of-date disks left out"
+msgstr[0] "{line} · {n} verouderde schijf weggelaten"
+msgstr[1] "{line} · {n} verouderde schijven weggelaten"
+
+#: src/format.rs:325
+msgid "Your home folder"
+msgstr "Je persoonlijke map"
+
+#: src/format.rs:342
+#, rust-format
+msgid "{drive} · one of the disks of NAS storage"
+msgstr "{drive} · een van de schijven van NAS-opslag"
+
+#: src/format.rs:343
+#, rust-format
+msgid "{drive} · one disk of NAS storage: connect its other disks too"
+msgstr "{drive} · een schijf van NAS-opslag: sluit ook de andere schijven aan"
+
+#: src/format.rs:344
+#, rust-format
+msgid "{drive} · one of the disks of Linux storage (LVM)"
+msgstr "{drive} · een van de schijven van Linux-opslag (LVM)"
+
+#: src/format.rs:346
+#, rust-format
+msgid "{drive} · one disk of Linux storage (LVM): connect its other disks too"
+msgstr ""
+"{drive} · een schijf van Linux-opslag (LVM): sluit ook de andere schijven aan"
+
+#: src/format.rs:348
+#, rust-format
+msgid "{drive} · one of the disks of Linux storage (Btrfs)"
+msgstr "{drive} · een van de schijven van Linux-opslag (Btrfs)"
+
+#: src/format.rs:350
+#, rust-format
+msgid ""
+"{drive} · one disk of Linux storage (Btrfs): connect its other disks too"
+msgstr ""
+"{drive} · een schijf van Linux-opslag (Btrfs): sluit ook de andere schijven "
+"aan"
+
+#: src/format.rs:352
+#, rust-format
+msgid "{drive} · one of the disks of RAID storage"
+msgstr "{drive} · een van de schijven van RAID-opslag"
+
+#: src/format.rs:353
+#, rust-format
+msgid "{drive} · one disk of RAID storage: connect its other disks too"
+msgstr "{drive} · een schijf van RAID-opslag: sluit ook de andere schijven aan"
+
+#: src/format.rs:354
+#, rust-format
+msgid "{drive} · one of the disks of Linux storage (XFS)"
+msgstr "{drive} · een van de schijven van Linux-opslag (XFS)"
+
+#: src/format.rs:356
+#, rust-format
+msgid "{drive} · one disk of Linux storage (XFS): connect its other disks too"
+msgstr ""
+"{drive} · een schijf van Linux-opslag (XFS): sluit ook de andere schijven aan"
+
+#: src/format.rs:363
+#, rust-format
+msgid "{drive} · named “{name}”"
+msgstr "{drive} · met de naam “{name}”"
+
+#: src/format.rs:371
+msgid "Photo"
+msgstr "Foto"
+
+#: src/format.rs:372 src/text.rs:419
+msgid "Video"
+msgstr "Video"
+
+#: src/format.rs:373
+msgid "Sound"
+msgstr "Geluid"
+
+#: src/format.rs:373
+msgid "Sounds"
+msgstr "Geluiden"
+
+#: src/format.rs:374
+msgid "Document"
+msgstr "Document"
+
+#: src/format.rs:375
+msgid "Archive"
+msgstr "Archief"
+
+#: src/format.rs:375
+msgid "Archives"
+msgstr "Archieven"
+
+#: src/format.rs:376
+msgid "Other file"
+msgstr "Ander bestand"
+
+#: src/format.rs:376
+msgid "Other files"
+msgstr "Andere bestanden"
+
+#: src/format.rs:383
+msgid "photos"
+msgstr "foto's"
+
+#: src/format.rs:384
+msgid "videos"
+msgstr "video's"
+
+#: src/format.rs:385
+msgid "sounds"
+msgstr "geluiden"
+
+#: src/format.rs:386
+msgid "documents"
+msgstr "documenten"
+
+#: src/format.rs:387
+msgid "archives"
+msgstr "archieven"
+
+#: src/format.rs:388
+msgid "other files"
+msgstr "andere bestanden"
+
+#: src/format.rs:396
+msgid "files"
+msgstr "bestanden"
+
+#: src/format.rs:398 src/view.rs:1434
+msgid ", "
+msgstr ", "
+
+#: src/format.rs:398
+#, rust-format
+msgid "{list} and {last}"
+msgstr "{list} en {last}"
+
+#: src/helplog.rs:42
+#, rust-format
+msgid "Showing the last {shown} of {n} line."
+msgid_plural "Showing the last {shown} of {n} lines."
+msgstr[0] "Laatste {shown} van {n} regel getoond."
+msgstr[1] "Laatste {shown} van {n} regels getoond."
+
+#: src/helplog.rs:49
+#, rust-format
+msgid "{n} line."
+msgid_plural "{n} lines."
+msgstr[0] "{n} regel."
+msgstr[1] "{n} regels."
+
+#: src/helplog.rs:52
+#, rust-format
+msgid "{count} Foundling keeps it in {path}, with the log of its last run."
+msgid_plural ""
+"{count} Foundling keeps it in {path}, with the logs of its last {n} runs."
+msgstr[0] ""
+"{count} Foundling bewaart het in {path}, met het logboek van de laatste keer "
+"dat het werd gebruikt."
+msgstr[1] ""
+"{count} Foundling bewaart het in {path}, met de logboeken van de laatste {n} "
+"keer dat het werd gebruikt."
+
+#: src/helplog.rs:58
+#, rust-format
+msgid ""
+"{count} It couldn't be saved as it went ({error}), so use Save log… to keep "
+"it."
+msgstr ""
+"{count} Het kon onderweg niet worden opgeslagen ({error}), dus gebruik "
+"Logboek opslaan… om het te bewaren."
+
+#: src/helplog.rs:122
+msgid "there's no Downloads, Desktop or home folder"
+msgstr "er is geen map Downloads, Bureaublad of thuismap"
+
+#: src/helplog.rs:137 src/helplog.rs:165
+msgid "Log saved"
+msgstr "Logboek opgeslagen"
+
+#: src/helplog.rs:141
+#, rust-format
+msgid "Couldn't save the log: {error}"
+msgstr "Kon het logboek niet opslaan: {error}"
+
+#: src/helplog.rs:150
+msgid "Save Foundling's log"
+msgstr "Logboek van Foundling opslaan"
+
+#: src/helplog.rs:152
+msgid "Text"
+msgstr "Tekst"
+
+#: src/helplog.rs:169
+#, rust-format
+msgid "Couldn't save the log there: {error}"
+msgstr "Kon het logboek daar niet opslaan: {error}"
+
+#: src/helplog.rs:317
+#, rust-format
+msgid "Copied the last {n} line. Save log… keeps all of them."
+msgid_plural "Copied the last {n} lines. Save log… keeps all of them."
+msgstr[0] ""
+"De laatste {n} regel is gekopieerd. Logboek opslaan… bewaart ze allemaal."
+msgstr[1] ""
+"De laatste {n} regels zijn gekopieerd. Logboek opslaan… bewaart ze allemaal."
+
+#: src/helplog.rs:324
+msgid "Log copied"
+msgstr "Logboek gekopieerd"
+
+#: src/helplog.rs:334
+msgid "There is no log folder on this computer."
+msgstr "Er is geen logboekmap op deze computer."
+
+#: src/launch.rs:62
+#, rust-format
+msgid ""
+"Foundling's command-line program (foundling) isn't installed next to this "
+"one (looked for: {places}). Please reinstall Foundling."
+msgstr ""
+"Het opdrachtregelprogramma van Foundling (foundling) is niet naast dit "
+"programma geïnstalleerd (gezocht: {places}). Installeer Foundling opnieuw."
+
+#: src/launch.rs:77
+#, rust-format
+msgid "Foundling's command-line program couldn't be started ({path}): {error}"
+msgstr ""
+"Het opdrachtregelprogramma van Foundling kon niet worden gestart ({path}): "
+"{error}"
+
+#: src/main.rs:204
+msgid "Foundling is already open"
+msgstr "Foundling is al geopend"
+
+#: src/main.rs:205
+msgid "Switch to the open Foundling window to carry on."
+msgstr "Ga naar het openstaande venster van Foundling om verder te gaan."
+
+#: src/results.rs:225
+msgid "Top folder"
+msgstr "Bovenste map"
+
+#: src/results.rs:236
+msgid "Found by content"
+msgstr "Gevonden op inhoud"
+
+#: src/results.rs:237
+msgid "names lost"
+msgstr "namen verloren"
+
+#: src/results.rs:320
+msgid "We didn't find any files"
+msgstr "We hebben geen bestanden gevonden"
+
+#: src/results.rs:322
+#, rust-format
+msgid "We found {n} file"
+msgid_plural "We found {n} files"
+msgstr[0] "We hebben {n} bestand gevonden"
+msgstr[1] "We hebben {n} bestanden gevonden"
+
+#: src/results.rs:325
+msgid ""
+"Nothing that could be brought back turned up on this drive. Try the other "
+"places listed under Get help, or ask the community."
+msgstr ""
+"Op deze schijf is niets gevonden dat kon worden teruggehaald. Probeer de "
+"andere plekken die bij Hulp vragen staan, of vraag het de community."
+
+#: src/results.rs:332
+#, rust-format
+msgid "{n} still has its name and folder."
+msgid_plural "{n} still have their names and folders."
+msgstr[0] "{n} heeft nog zijn naam en map."
+msgstr[1] "{n} hebben nog hun naam en map."
+
+#: src/results.rs:335
+#, rust-format
+msgid ""
+"{n} has a name Foundling matched to it by where it was stored. Check it "
+"before relying on it."
+msgid_plural ""
+"{n} have names Foundling matched to them by where they were stored. Check "
+"them before relying on them."
+msgstr[0] ""
+"{n} heeft een naam die Foundling eraan heeft gekoppeld op basis van waar het "
+"stond. Controleer die voordat je erop vertrouwt."
+msgstr[1] ""
+"{n} hebben namen die Foundling eraan heeft gekoppeld op basis van waar ze "
+"stonden. Controleer die voordat je erop vertrouwt."
+
+#: src/results.rs:343
+#, rust-format
+msgid "{n} was found by content, so its name is lost."
+msgid_plural "{n} were found by content, so their names are lost."
+msgstr[0] "{n} is gevonden op inhoud, dus de naam is verloren."
+msgstr[1] "{n} zijn gevonden op inhoud, dus de namen zijn verloren."
+
+#: src/results.rs:354
+#, rust-format
+msgid "{what} are already selected, since you said those matter most."
+msgstr ""
+"{what} zijn al geselecteerd, omdat je zei dat die het belangrijkst zijn."
+
+#: src/results.rs:371
+msgid "Tiny preview image"
+msgstr "Klein voorbeeldplaatje"
+
+#: src/results.rs:373
+msgid "Overwritten"
+msgstr "Overschreven"
+
+#: src/results.rs:376
+msgid "Unverified"
+msgstr "Niet gecontroleerd"
+
+#: src/results.rs:377
+msgid "May be damaged"
+msgstr "Mogelijk beschadigd"
+
+#: src/results.rs:378
+msgid "Name lost"
+msgstr "Naam verloren"
+
+#: src/results.rs:380
+msgid "Name is a guess"
+msgstr "Naam is een gok"
+
+#: src/results.rs:382
+msgid "Earlier version"
+msgstr "Eerdere versie"
+
+#: src/results.rs:383
+msgid "Looks complete"
+msgstr "Lijkt volledig"
+
+#: src/results.rs:393
+#, rust-format
+msgid ""
+"{state} It was stored in {pieces} pieces; Foundling found them all and put "
+"them back together."
+msgstr ""
+"{state} Het was in {pieces} delen opgeslagen; Foundling heeft ze allemaal "
+"gevonden en weer samengevoegd."
+
+#: src/results.rs:398
+#, rust-format
+msgid ""
+"{state} It was stored in two pieces; Foundling found both and put them back "
+"together."
+msgstr ""
+"{state} Het was in twee delen opgeslagen; Foundling heeft beide gevonden en "
+"weer samengevoegd."
+
+#: src/results.rs:408
+#, rust-format
+msgid ""
+"{state} It's the version from {date}, from an earlier copy Windows kept."
+msgstr ""
+"{state} Dit is de versie van {date}, uit een eerdere kopie die Windows heeft "
+"bewaard."
+
+#: src/results.rs:412
+#, rust-format
+msgid "{state} It's an earlier version, from a copy Windows kept."
+msgstr ""
+"{state} Dit is een eerdere versie, uit een kopie die Windows heeft bewaard."
+
+#: src/results.rs:416
+#, rust-format
+msgid ""
+"{state} Its name was matched to it by where it was stored, so check the name "
+"before relying on it."
+msgstr ""
+"{state} De naam is eraan gekoppeld op basis van waar het stond, dus "
+"controleer de naam voordat je erop vertrouwt."
+
+#: src/results.rs:426
+msgid "A small preview image a camera or app made. Usually not worth saving."
+msgstr ""
+"Een klein voorbeeldplaatje dat een camera of app heeft gemaakt. Meestal niet "
+"de moeite waard om op te slaan."
+
+#: src/results.rs:429
+msgid ""
+"Only its name and folder entry remain. Its file data was overwritten and "
+"cannot be recovered."
+msgstr ""
+"Alleen de naam en mapvermelding bestaan nog. De bestandsgegevens zijn "
+"overschreven en kunnen niet worden hersteld."
+
+#: src/results.rs:433
+msgid ""
+"This video won't play as it is: the part that tells players where its "
+"pictures and sound are is missing or damaged. Foundling can try to repair it."
+msgstr ""
+"Deze video speelt zo niet af: het deel dat spelers vertelt waar beeld en "
+"geluid staan, ontbreekt of is beschadigd. Foundling kan proberen hem te "
+"repareren."
+
+#: src/results.rs:437
+msgid ""
+"Foundling could not check all the contents. Save a copy and open it before "
+"relying on it."
+msgstr ""
+"Foundling kon de inhoud niet volledig controleren. Sla een kopie op en open "
+"die ter controle."
+
+#: src/results.rs:438
+msgid ""
+"Part of this file was overwritten or couldn't be read. The grey area at the "
+"bottom is missing. The rest is fine, so it's still worth saving."
+msgstr ""
+"Een deel van dit bestand is overschreven of kon niet worden gelezen. Het "
+"grijze deel onderaan ontbreekt. De rest is in orde, dus het is nog steeds de "
+"moeite waard om op te slaan."
+
+#: src/results.rs:442
+msgid ""
+"Part of this file was overwritten or couldn't be read. The rest is fine, so "
+"it's still worth saving."
+msgstr ""
+"Een deel van dit bestand is overschreven of kon niet worden gelezen. De rest "
+"is in orde, dus het is nog steeds de moeite waard om op te slaan."
+
+#: src/results.rs:448
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the card, and the date comes from inside the photo."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de kaart is gevonden, en de datum komt uit de foto zelf."
+
+#: src/results.rs:449
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the stick, and the date comes from inside the photo."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de stick is gevonden, en de datum komt uit de foto zelf."
+
+#: src/results.rs:450
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the drive, and the date comes from inside the photo."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de schijf is gevonden, en de datum komt uit de foto zelf."
+
+#: src/results.rs:455
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the card, and the date comes from inside the file."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de kaart is gevonden, en de datum komt uit het bestand zelf."
+
+#: src/results.rs:456
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the stick, and the date comes from inside the file."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de stick is gevonden, en de datum komt uit het bestand zelf."
+
+#: src/results.rs:457
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the drive, and the date comes from inside the file."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de schijf is gevonden, en de datum komt uit het bestand "
+"zelf."
+
+#: src/results.rs:462
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the card."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de kaart is gevonden."
+
+#: src/results.rs:463
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the stick."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de stick is gevonden."
+
+#: src/results.rs:464
+msgid ""
+"Its original name was lost. Foundling named it after where it was found on "
+"the drive."
+msgstr ""
+"De oorspronkelijke naam is verloren. Foundling heeft het genoemd naar de "
+"plek waar het op de schijf is gevonden."
+
+#: src/results.rs:467
+msgid ""
+"The contents look complete. The record linking its name to it was erased, so "
+"Foundling matched the name to this file by where it was stored. Check it "
+"before relying on it."
+msgstr ""
+"De inhoud lijkt compleet. Het record dat de naam aan het bestand koppelde is "
+"gewist, dus Foundling heeft de naam gekoppeld op basis van waar het bestand "
+"stond. Controleer de naam voordat je erop vertrouwt."
+
+#: src/results.rs:471
+msgid "The file looks complete. Open the saved copy to check its contents."
+msgstr ""
+"Het bestand lijkt volledig. Open de opgeslagen kopie om de inhoud te "
+"controleren."
+
+#: src/state.rs:1753
+msgid "Videos couldn't be repaired"
+msgstr "Video's konden niet worden gerepareerd"
+
+#: src/state.rs:1770 src/view.rs:1247
+#, rust-format
+msgid "Repaired {n} of {total} video"
+msgid_plural "Repaired {n} of {total} videos"
+msgstr[0] "{n} van {total} video gerepareerd"
+msgstr[1] "{n} van {total} video's gerepareerd"
+
+#: src/state.rs:1776 src/view.rs:1253
+#, rust-format
+msgid "{n} couldn't be repaired"
+msgid_plural "{n} couldn't be repaired"
+msgstr[0] "{n} kon niet worden gerepareerd"
+msgstr[1] "{n} konden niet worden gerepareerd"
+
+#: src/state.rs:1777 src/state.rs:2343 src/view.rs:1254
+#, rust-format
+msgid "{done} ({failed})."
+msgstr "{done} ({failed})."
+
+#: src/state.rs:1779
+#, rust-format
+msgid "Repaired {n} video. Ready in the save folder."
+msgid_plural "Repaired {n} videos. Ready in the save folder."
+msgstr[0] "{n} video gerepareerd. Staat klaar in de doelmap."
+msgstr[1] "{n} video's gerepareerd. Staan klaar in de doelmap."
+
+#: src/state.rs:1787 src/view.rs:1245
+msgid "Videos repaired"
+msgstr "Video's gerepareerd"
+
+#: src/state.rs:1868
+#, rust-format
+msgid "Opened disk image “{name}”"
+msgstr "Schijfkopie “{name}” geopend"
+
+#: src/state.rs:1993 src/state.rs:2023
+msgid "Trouble reading this card"
+msgstr "Problemen bij het lezen van deze kaart"
+
+#: src/state.rs:1994 src/state.rs:2024
+msgid "Trouble reading this stick"
+msgstr "Problemen bij het lezen van deze stick"
+
+#: src/state.rs:1995 src/state.rs:2025
+msgid "Trouble reading this drive"
+msgstr "Problemen bij het lezen van deze schijf"
+
+#: src/state.rs:2001 src/state.rs:2031
+msgid "Foundling recommends stopping and copying this card first."
+msgstr "Foundling raadt aan te stoppen en deze kaart eerst te kopiëren."
+
+#: src/state.rs:2002 src/state.rs:2032
+msgid "Foundling recommends stopping and copying this stick first."
+msgstr "Foundling raadt aan te stoppen en deze stick eerst te kopiëren."
+
+#: src/state.rs:2003 src/state.rs:2033
+msgid "Foundling recommends stopping and copying this drive first."
+msgstr "Foundling raadt aan te stoppen en deze schijf eerst te kopiëren."
+
+#: src/state.rs:2055
+msgid "Card disconnected"
+msgstr "Kaart losgekoppeld"
+
+#: src/state.rs:2055
+msgid "Stick disconnected"
+msgstr "Stick losgekoppeld"
+
+#: src/state.rs:2055
+msgid "Drive disconnected"
+msgstr "Schijf losgekoppeld"
+
+#: src/state.rs:2060
+msgid "Plug the card back in to carry on."
+msgstr "Sluit de kaart opnieuw aan om verder te gaan."
+
+#: src/state.rs:2061
+msgid "Plug the stick back in to carry on."
+msgstr "Sluit de stick opnieuw aan om verder te gaan."
+
+#: src/state.rs:2062
+msgid "Plug the drive back in to carry on."
+msgstr "Sluit de schijf opnieuw aan om verder te gaan."
+
+#: src/state.rs:2072
+msgid "The card is back. Carrying on from where it stopped."
+msgstr "De kaart is terug. Het gaat verder waar het stopte."
+
+#: src/state.rs:2073
+msgid "The stick is back. Carrying on from where it stopped."
+msgstr "De stick is terug. Het gaat verder waar het stopte."
+
+#: src/state.rs:2074
+msgid "The drive is back. Carrying on from where it stopped."
+msgstr "De schijf is terug. Het gaat verder waar het stopte."
+
+#: src/state.rs:2116
+msgid "Drive copy finished"
+msgstr "Schijfkopie gereed"
+
+#: src/state.rs:2117
+msgid "Your drive copy is ready."
+msgstr "Je schijfkopie is klaar."
+
+#: src/state.rs:2123
+msgid "Drive copy stopped. Start again whenever you're ready to carry on."
+msgstr ""
+"Kopiëren van de schijf gestopt. Start opnieuw wanneer je verder wilt gaan."
+
+#: src/state.rs:2142
+msgid "This SSD's free space is already blank."
+msgstr "De vrije ruimte van deze SSD is al leeg."
+
+#: src/state.rs:2144
+msgid "No lost files were found."
+msgstr "Er zijn geen verloren bestanden gevonden."
+
+#: src/state.rs:2146
+#, rust-format
+msgid "Found {n} file ready to look through."
+msgid_plural "Found {n} files ready to look through."
+msgstr[0] "{n} bestand gevonden, klaar om te bekijken."
+msgstr[1] "{n} bestanden gevonden, klaar om te bekijken."
+
+#: src/state.rs:2153 src/view.rs:570 src/view.rs:686
+msgid "Search finished"
+msgstr "Zoeken klaar"
+
+#: src/state.rs:2186
+#, rust-format
+msgid "Saved {n} file. Some files couldn't be saved."
+msgid_plural "Saved {n} files. Some files couldn't be saved."
+msgstr[0] ""
+"{n} bestand opgeslagen. Sommige bestanden konden niet worden opgeslagen."
+msgstr[1] ""
+"{n} bestanden opgeslagen. Sommige bestanden konden niet worden opgeslagen."
+
+#: src/state.rs:2193
+#, rust-format
+msgid "Saved {n} file."
+msgid_plural "Saved {n} files."
+msgstr[0] "{n} bestand opgeslagen."
+msgstr[1] "{n} bestanden opgeslagen."
+
+#: src/state.rs:2195
+msgid "Saving finished"
+msgstr "Opslaan klaar"
+
+#: src/state.rs:2232 src/state.rs:2259 src/view.rs:1122 src/view.rs:1236
+msgid "Video repaired"
+msgstr "Video gerepareerd"
+
+#: src/state.rs:2233
+msgid "Your repaired copy is ready."
+msgstr "Je gerepareerde kopie is klaar."
+
+#: src/state.rs:2260
+msgid "Your repaired copy is ready in the save folder."
+msgstr "Je gerepareerde kopie staat klaar in de doelmap."
+
+#: src/state.rs:2278 src/state.rs:2310
+msgid "Video couldn't be repaired"
+msgstr "Video kon niet worden gerepareerd"
+
+#: src/state.rs:2325
+msgid "Card ejected safely."
+msgstr "Kaart veilig uitgeworpen."
+
+#: src/state.rs:2326
+msgid "Stick ejected safely."
+msgstr "Stick veilig uitgeworpen."
+
+#: src/state.rs:2327
+msgid "Drive ejected safely."
+msgstr "Schijf veilig uitgeworpen."
+
+#: src/state.rs:2341
+#, rust-format
+msgid "Undid {n} leftover protection"
+msgid_plural "Undid {n} leftover protections"
+msgstr[0] "{n} overgebleven beveiliging opgeheven"
+msgstr[1] "{n} overgebleven beveiligingen opgeheven"
+
+#: src/state.rs:2342
+#, rust-format
+msgid "{n} couldn't be undone"
+msgid_plural "{n} couldn't be undone"
+msgstr[0] "{n} kon niet worden opgeheven"
+msgstr[1] "{n} konden niet worden opgeheven"
+
+#: src/state.rs:2345
+#, rust-format
+msgid "Undid {n} leftover protection."
+msgid_plural "Undid {n} leftover protections."
+msgstr[0] "{n} overgebleven beveiliging opgeheven."
+msgstr[1] "{n} overgebleven beveiligingen opgeheven."
+
+#: src/state.rs:2347
+msgid "No leftover drive protections were found."
+msgstr "Er is geen overgebleven schijfbeveiliging gevonden."
+
+#: src/state.rs:2359
+msgid "Unlock key needed"
+msgstr "Ontgrendelsleutel nodig"
+
+#: src/state.rs:2360
+msgid "Foundling paused the search until you enter the key or skip it."
+msgstr ""
+"Foundling heeft het zoeken gepauzeerd totdat je de sleutel invult of dit "
+"overslaat."
+
+#: src/state.rs:2382 src/state.rs:2404 src/state.rs:2420 src/state.rs:2430
+msgid "Foundling stopped"
+msgstr "Foundling is gestopt"
+
+#: src/text.rs:27
+msgid "Better not to search this drive"
+msgstr "Deze schijf kun je beter niet doorzoeken"
+
+#: src/text.rs:29
+#, rust-format
+msgid "A good chance of getting your {what} back"
+msgstr "Een goede kans om je {what} terug te krijgen"
+
+#: src/text.rs:32
+#, rust-format
+msgid "A fair chance of getting your {what} back"
+msgstr "Een redelijke kans om je {what} terug te krijgen"
+
+#: src/text.rs:34
+msgid "Chances are low, but it's worth a try"
+msgstr "De kans is klein, maar het is het proberen waard"
+
+#: src/text.rs:36
+msgid "A phone's built-in storage can't be scanned from a computer."
+msgstr ""
+"De ingebouwde opslag van een telefoon kan niet vanaf een computer worden "
+"doorzocht."
+
+#: src/text.rs:37
+msgid "Turn it off now: those noises usually mean a mechanical failure."
+msgstr "Zet hem nu uit: die geluiden betekenen meestal een mechanisch defect."
+
+#: src/text.rs:38
+msgid "Foundling can only work with a drive the computer can see."
+msgstr "Foundling kan alleen werken met een schijf die de computer ziet."
+
+#: src/text.rs:39
+msgid "The drive is struggling, so copy it once and recover from the copy."
+msgstr ""
+"De schijf heeft het zwaar. Kopieer hem daarom één keer en herstel vanaf de "
+"kopie."
+
+#: src/text.rs:40
+msgid ""
+"Good chances: deleted files usually stay intact until something new is saved."
+msgstr ""
+"Goede kansen: verwijderde bestanden blijven meestal intact totdat er iets "
+"nieuws wordt opgeslagen."
+
+#: src/text.rs:41
+msgid ""
+"Fair chances: some deleted files may have been overwritten by the new ones."
+msgstr ""
+"Redelijke kansen: sommige verwijderde bestanden zijn misschien overschreven "
+"door de nieuwe."
+
+#: src/text.rs:42
+msgid ""
+"Some files will have been overwritten, but many can usually still be found."
+msgstr ""
+"Sommige bestanden zijn vast overschreven, maar veel bestanden kunnen meestal "
+"nog worden gevonden."
+
+#: src/text.rs:43
+msgid "A full format usually overwrites the whole drive, so chances are low."
+msgstr ""
+"Een volledige formattering overschrijft meestal de hele schijf, dus de kans "
+"is klein."
+
+#: src/text.rs:44
+msgid "Good chances: a quick format leaves the files themselves in place."
+msgstr "Goede kansen: een snelle formattering laat de bestanden zelf staan."
+
+#: src/text.rs:45
+msgid ""
+"Using it after the format overwrote the old folder records, so most files "
+"will be found by content, without their names."
+msgstr ""
+"Door het gebruik na het formatteren zijn de oude mapgegevens overschreven. "
+"De meeste bestanden worden daarom op inhoud gevonden, zonder hun naam."
+
+#: src/text.rs:48
+msgid ""
+"The file system's index is damaged, but the files are usually still there."
+msgstr ""
+"De index van het bestandssysteem is beschadigd, maar de bestanden zijn er "
+"meestal nog."
+
+#: src/text.rs:49
+msgid ""
+"Foundling will look everywhere: the file system, lost folders and file "
+"contents."
+msgstr ""
+"Foundling kijkt overal: in het bestandssysteem, in verloren mappen en in de "
+"inhoud van bestanden."
+
+#: src/text.rs:51
+msgid ""
+"Your computer is running from this drive, so it keeps writing to it (and, on "
+"an SSD, erasing)."
+msgstr ""
+"Je computer draait van deze schijf en blijft er dus naar schrijven (en op "
+"een SSD ook wissen)."
+
+#: src/text.rs:53
+msgid ""
+"Foundling couldn't find a file system it can read, so it will look for files "
+"by their content. They come back without their names."
+msgstr ""
+"Foundling kon geen bestandssysteem vinden dat het kan lezen. Het zoekt "
+"bestanden daarom op inhoud. Ze komen terug zonder hun naam."
+
+#: src/text.rs:57
+msgid ""
+"Modern phones encrypt their storage and only share files through a media "
+"connection (MTP), not as a disk."
+msgstr ""
+"Moderne telefoons versleutelen hun opslag en delen bestanden alleen via een "
+"mediaverbinding (MTP), niet als schijf."
+
+#: src/text.rs:60
+msgid ""
+"Check the phone's “Recently deleted” album and your cloud backup (Google "
+"Photos, iCloud, OneDrive) first."
+msgstr ""
+"Kijk eerst in het album “Recent verwijderd” op de telefoon en in je back-up "
+"in de cloud (Google Photos, iCloud, OneDrive)."
+
+#: src/text.rs:63
+msgid ""
+"If the phone has a memory card, take the card out and search that instead."
+msgstr ""
+"Heeft de telefoon een geheugenkaart, haal de kaart er dan uit en doorzoek "
+"die in plaats daarvan."
+
+#: src/text.rs:64
+msgid "Every minute it runs can scratch the platters and destroy more data."
+msgstr ""
+"Elke minuut dat hij draait, kan de schijfplaten bekrassen en meer gegevens "
+"vernietigen."
+
+#: src/text.rs:66
+msgid ""
+"Software can't fix this. A professional recovery lab can often save the data "
+"if you stop now."
+msgstr ""
+"Software kan dit niet oplossen. Een professioneel herstelbedrijf kan de "
+"gegevens vaak redden als je nu stopt."
+
+#: src/text.rs:68
+msgid ""
+"For an external drive that beeps, first try a different cable and power "
+"supply. A weak USB port is a common cause."
+msgstr ""
+"Piept een externe schijf, probeer dan eerst een andere kabel en voeding. Een "
+"zwakke USB-poort is een veelvoorkomende oorzaak."
+
+#: src/text.rs:71
+msgid "Try another USB port, cable, card reader or computer."
+msgstr "Probeer een andere USB-poort, kabel, kaartlezer of computer."
+
+#: src/text.rs:72
+msgid ""
+"If it still doesn't appear, the electronics or controller have probably "
+"failed. That needs a recovery lab."
+msgstr ""
+"Verschijnt hij dan nog steeds niet, dan zijn de elektronica of de controller "
+"waarschijnlijk kapot. Daarvoor is een herstelbedrijf nodig."
+
+#: src/text.rs:76
+msgid ""
+"Each read stresses a failing drive. Make a copy first and do everything else "
+"on the copy."
+msgstr ""
+"Elke keer lezen belast een schijf die het begeeft. Maak eerst een kopie en "
+"doe al het andere met de kopie."
+
+#: src/text.rs:78
+msgid ""
+"Since Windows Vista, a full format writes zeros everywhere. Camera “low-"
+"level” formats often do the same. A deep search will tell for sure."
+msgstr ""
+"Sinds Windows Vista schrijft een volledige formattering overal nullen. Een "
+"“low-level”-formattering in een camera doet vaak hetzelfde. Een grondige "
+"zoekopdracht geeft zekerheid."
+
+#: src/text.rs:81
+msgid ""
+"Folders below the top level usually come back with their names. Files that "
+"sat at the very top level lose their names and are found by content."
+msgstr ""
+"Mappen onder het hoogste niveau komen meestal terug met hun naam. Bestanden "
+"die helemaal bovenaan stonden, verliezen hun naam en worden op inhoud "
+"gevonden."
+
+#: src/text.rs:84
+msgid ""
+"Don't click “Format” or let a repair tool “fix” it. That can make things "
+"much worse."
+msgstr ""
+"Klik niet op “Formatteren” en laat geen reparatieprogramma hem “repareren”. "
+"Dat kan het veel erger maken."
+
+#: src/text.rs:85
+msgid ""
+"This is an SSD with TRIM. It usually erases deleted data by itself within "
+"minutes, so recovery is often impossible. Check backups and the Trash first."
+msgstr ""
+"Dit is een SSD met TRIM. Die wist verwijderde gegevens meestal binnen een "
+"paar minuten vanzelf, dus herstel is vaak onmogelijk. Kijk eerst in je back-"
+"ups en de Prullenbak."
+
+#: src/text.rs:88
+msgid ""
+"Shut the computer down now, then search this drive from another computer, or "
+"start this one from a Linux live USB stick and run Foundling from there."
+msgstr ""
+"Zet de computer nu uit. Doorzoek de schijf daarna vanaf een andere computer, "
+"of start deze computer op vanaf een Linux-live-USB-stick en gebruik "
+"Foundling vanaf daar."
+
+#: src/text.rs:91
+msgid ""
+"Copy it first and recover from the copy: once it's copied, nothing can erase "
+"what's left. Blank areas don't take up space in the copy."
+msgstr ""
+"Kopieer hem eerst en herstel vanaf de kopie: zodra hij gekopieerd is, kan "
+"niets meer wissen wat er nog over is. Lege delen nemen in de kopie geen "
+"ruimte in."
+
+#: src/text.rs:95
+msgid ""
+"Recover to a different drive (a USB stick or external disk), never to this "
+"computer's own disk."
+msgstr ""
+"Herstel naar een andere schijf (een USB-stick of externe schijf), nooit naar "
+"de eigen schijf van deze computer."
+
+#: src/text.rs:97
+msgid "Stop using it until recovery is done, and recover to a different drive."
+msgstr ""
+"Gebruik hem niet meer totdat het herstel klaar is, en herstel naar een "
+"andere schijf."
+
+#: src/text.rs:98
+msgid ""
+"This drive is locked with BitLocker. When the search starts, Foundling asks "
+"for its 48-digit recovery key (or its password). Without it, nothing on the "
+"drive can be found."
+msgstr ""
+"Deze schijf is vergrendeld met BitLocker. Als het zoeken begint, vraagt "
+"Foundling om de herstelsleutel van 48 cijfers (of het wachtwoord). Zonder "
+"sleutel of wachtwoord kan er niets op de schijf worden gevonden."
+
+#: src/text.rs:101
+msgid ""
+"This drive is encrypted (LUKS). When the search starts, Foundling asks for "
+"its password. Without it, nothing on the drive can be found."
+msgstr ""
+"Deze schijf is versleuteld (LUKS). Als het zoeken begint, vraagt Foundling "
+"om het wachtwoord. Zonder wachtwoord kan er niets op de schijf worden "
+"gevonden."
+
+#: src/text.rs:107
+#, rust-format
+msgid "{headline}. {advice}"
+msgstr "{headline}. {advice}"
+
+#: src/text.rs:108
+#, rust-format
+msgid "{headline}."
+msgstr "{headline}."
+
+#: src/text.rs:112
+msgid "Foundling can check this drive's health once it has permission"
+msgstr ""
+"Foundling kan de gezondheid van deze schijf controleren zodra het "
+"toestemming heeft"
+
+#: src/text.rs:113
+msgid "This drive's health can't be checked on this computer"
+msgstr ""
+"De gezondheid van deze schijf kan op deze computer niet worden gecontroleerd"
+
+#: src/text.rs:114
+msgid "Installing smartmontools lets Foundling ask drives how they are."
+msgstr ""
+"Als je smartmontools installeert, kan Foundling schijven vragen hoe het met "
+"ze gaat."
+
+#: src/text.rs:116
+msgid "Memory cards can't report their health"
+msgstr "Geheugenkaarten kunnen niet melden hoe gezond ze zijn"
+
+#: src/text.rs:117
+msgid "USB sticks can't report their health"
+msgstr "USB-sticks kunnen niet melden hoe gezond ze zijn"
+
+#: src/text.rs:118
+msgid "This drive doesn't report its health"
+msgstr "Deze schijf meldt niet hoe gezond hij is"
+
+#: src/text.rs:120
+msgid "This drive reports that it is failing"
+msgstr "Deze schijf meldt dat hij het begeeft"
+
+#: src/text.rs:121
+msgid ""
+"Copy it first, so it only has to be read once, and don't use it for anything "
+"else. Replace it once your files are safe."
+msgstr ""
+"Kopieer hem eerst, zodat hij maar één keer hoeft te worden gelezen, en "
+"gebruik hem nergens anders voor. Vervang hem zodra je bestanden veilig zijn."
+
+#: src/text.rs:124
+msgid "This drive is showing signs of wear"
+msgstr "Deze schijf vertoont tekenen van slijtage"
+
+#: src/text.rs:125
+msgid ""
+"Copying it first is the gentlest way to recover from it. Plan to replace it."
+msgstr ""
+"Eerst kopiëren is de zachtste manier om ervan te herstellen. Houd er "
+"rekening mee dat je hem moet vervangen."
+
+#: src/text.rs:126
+msgid "The drive reports no problems"
+msgstr "De schijf meldt geen problemen"
+
+#: src/text.rs:127
+msgid "If reading is slow, try another cable or port."
+msgstr "Gaat het lezen traag, probeer dan een andere kabel of poort."
+
+#: src/text.rs:128
+msgid "The drive's own check says it is failing."
+msgstr "Volgens de eigen controle van de schijf begeeft hij het."
+
+#: src/text.rs:130
+#, rust-format
+msgid "{n} small area couldn't be read and is waiting to be replaced."
+msgid_plural "{n} small areas couldn't be read and are waiting to be replaced."
+msgstr[0] ""
+"{n} kleine plek kon niet worden gelezen en wacht erop om te worden vervangen."
+msgstr[1] ""
+"{n} kleine plekken konden niet worden gelezen en wachten erop om te worden "
+"vervangen."
+
+#: src/text.rs:138
+#, rust-format
+msgid "The drive found {n} small area it can't read."
+msgid_plural "The drive found {n} small areas it can't read."
+msgstr[0] "De schijf heeft {n} kleine plek gevonden die hij niet kan lezen."
+msgstr[1] "De schijf heeft {n} kleine plekken gevonden die hij niet kan lezen."
+
+#: src/text.rs:146
+#, rust-format
+msgid "The drive has had {n} error reading or writing its memory."
+msgid_plural "The drive has had {n} errors reading or writing its memory."
+msgstr[0] ""
+"De schijf heeft {n} fout gehad bij het lezen of schrijven van zijn geheugen."
+msgstr[1] ""
+"De schijf heeft {n} fouten gehad bij het lezen of schrijven van zijn "
+"geheugen."
+
+#: src/text.rs:153
+msgid "The drive reports that its reliability is degraded."
+msgstr "De schijf meldt dat hij minder betrouwbaar is geworden."
+
+#: src/text.rs:154
+msgid "The drive has switched itself to read-only to protect your data."
+msgstr ""
+"De schijf heeft zichzelf op alleen-lezen gezet om je gegevens te beschermen."
+
+#: src/text.rs:155
+msgid "The drive is running too hot."
+msgstr "De schijf wordt te heet."
+
+#: src/text.rs:157
+#, rust-format
+msgid "The drive has reported {n} error it couldn't correct."
+msgid_plural "The drive has reported {n} errors it couldn't correct."
+msgstr[0] "De schijf heeft {n} fout gemeld die hij niet kon corrigeren."
+msgstr[1] "De schijf heeft {n} fouten gemeld die hij niet kon corrigeren."
+
+#: src/text.rs:165
+#, rust-format
+msgid "{n} small area had to be replaced with a spare."
+msgid_plural "{n} small areas had to be replaced with spares."
+msgstr[0] "{n} kleine plek moest worden vervangen door een reserveplek."
+msgstr[1] "{n} kleine plekken moesten worden vervangen door reserveplekken."
+
+#: src/text.rs:172
+msgid "The drive has almost run out of spare space for worn-out areas."
+msgstr "De schijf heeft bijna geen reserveruimte meer voor versleten plekken."
+
+#: src/text.rs:174
+#, rust-format
+msgid "The drive has used {percent}% of its rated life."
+msgstr "De schijf heeft {percent} % van zijn verwachte levensduur gebruikt."
+
+#: src/text.rs:177
+#, rust-format
+msgid ""
+"There has been {n} error on the connection. A different cable or port may "
+"help; the drive itself may be fine."
+msgid_plural ""
+"There have been {n} errors on the connection. A different cable or port may "
+"help; the drive itself may be fine."
+msgstr[0] ""
+"Er is {n} fout opgetreden in de verbinding. Een andere kabel of poort kan "
+"helpen; de schijf zelf is misschien in orde."
+msgstr[1] ""
+"Er zijn {n} fouten opgetreden in de verbinding. Een andere kabel of poort "
+"kan helpen; de schijf zelf is misschien in orde."
+
+#: src/text.rs:185
+msgid ""
+"This drive is having real trouble: many parts can't be read, or reading them "
+"is very slow. Each extra read can make a failing drive worse. Stop now and "
+"copy it first, so it only has to be read once."
+msgstr ""
+"Deze schijf heeft echt problemen: veel delen kunnen niet worden gelezen, of "
+"het lezen gaat heel traag. Elke extra keer lezen kan een schijf die het "
+"begeeft erger maken. Stop nu en kopieer hem eerst, zodat hij maar één keer "
+"hoeft te worden gelezen."
+
+#: src/text.rs:188
+msgid ""
+"Some parts of this drive can't be read. Foundling copies everything it can "
+"and skips those parts, so the drive only has to be read once. Files that use "
+"them may come back damaged."
+msgstr ""
+"Sommige delen van deze schijf kunnen niet worden gelezen. Foundling kopieert "
+"alles wat het kan en slaat die delen over, zodat de schijf maar één keer "
+"hoeft te worden gelezen. Bestanden die die delen gebruiken, kunnen "
+"beschadigd terugkomen."
+
+#: src/text.rs:191
+msgid ""
+"This drive is reading very slowly in places, which can be a sign that it is "
+"wearing out. Foundling carries on."
+msgstr ""
+"Deze schijf leest op sommige plekken heel traag. Dat kan een teken zijn dat "
+"hij aan het verslijten is. Foundling gaat door."
+
+#: src/text.rs:194
+msgid ""
+"Some small parts of this drive can't be read. Foundling skips them and "
+"carries on. Files that use those parts may come back damaged."
+msgstr ""
+"Sommige kleine delen van deze schijf kunnen niet worden gelezen. Foundling "
+"slaat ze over en gaat door. Bestanden die die delen gebruiken, kunnen "
+"beschadigd terugkomen."
+
+#: src/text.rs:198
+msgid "Erasing (TRIM) blocked"
+msgstr "Wissen (TRIM) geblokkeerd"
+
+#: src/text.rs:199
+msgid "Won't be opened by the computer on its own"
+msgstr "Wordt niet vanzelf door de computer geopend"
+
+#: src/text.rs:200
+msgid "Closed in the computer (unmounted)"
+msgstr "Gesloten in de computer (ontkoppeld)"
+
+#: src/text.rs:201
+msgid "Set to read-only"
+msgstr "Op alleen-lezen gezet"
+
+#: src/text.rs:202
+msgid "Erasing (TRIM) paused for the whole computer"
+msgstr "Wissen (TRIM) gepauzeerd voor de hele computer"
+
+#: src/text.rs:203
+msgid "Until you unplug it or restart the computer"
+msgstr "Totdat je hem loskoppelt of de computer opnieuw opstart"
+
+#: src/text.rs:204
+msgid "Already the case"
+msgstr "Was al zo"
+
+#: src/text.rs:205
+msgid "Needs administrator rights"
+msgstr "Beheerdersrechten nodig"
+
+#: src/text.rs:206
+msgid "Not possible on this system"
+msgstr "Niet mogelijk op dit systeem"
+
+#: src/text.rs:207
+msgid "It didn't work"
+msgstr "Het is niet gelukt"
+
+#: src/text.rs:210
+msgid ""
+"This drive is locked with BitLocker, Windows' drive encryption. Without its "
+"key, everything on it looks like random noise, so Foundling can't find "
+"anything on it, not even by searching by content. With its 48-digit recovery "
+"key or its password, Foundling can read it."
+msgstr ""
+"Deze schijf is vergrendeld met BitLocker, de schijfversleuteling van "
+"Windows. Zonder sleutel ziet alles erop eruit als willekeurige ruis, dus "
+"Foundling kan er niets op vinden, zelfs niet door op inhoud te zoeken. Met "
+"de herstelsleutel van 48 cijfers of het wachtwoord kan Foundling de schijf "
+"lezen."
+
+#: src/text.rs:213
+msgid ""
+"This drive is locked with BitLocker, Windows' drive encryption. Without its "
+"key, everything on it looks like random noise, so Foundling can't find "
+"anything on it, not even by searching by content. With its password, "
+"Foundling can read it."
+msgstr ""
+"Deze schijf is vergrendeld met BitLocker, de schijfversleuteling van "
+"Windows. Zonder sleutel ziet alles erop eruit als willekeurige ruis, dus "
+"Foundling kan er niets op vinden, zelfs niet door op inhoud te zoeken. Met "
+"het wachtwoord kan Foundling de schijf lezen."
+
+#: src/text.rs:216
+msgid ""
+"This drive is locked with BitLocker, Windows' drive encryption. Without its "
+"key, everything on it looks like random noise, so Foundling can't find "
+"anything on it, not even by searching by content. With its 48-digit recovery "
+"key, Foundling can read it."
+msgstr ""
+"Deze schijf is vergrendeld met BitLocker, de schijfversleuteling van "
+"Windows. Zonder sleutel ziet alles erop eruit als willekeurige ruis, dus "
+"Foundling kan er niets op vinden, zelfs niet door op inhoud te zoeken. Met "
+"de herstelsleutel van 48 cijfers kan Foundling de schijf lezen."
+
+#: src/text.rs:220
+msgid ""
+"This drive uses BitLocker, Windows' drive encryption, but its protection is "
+"paused, so Foundling can read it without a key."
+msgstr ""
+"Deze schijf gebruikt BitLocker, de schijfversleuteling van Windows, maar de "
+"beveiliging is onderbroken. Daarom kan Foundling de schijf zonder sleutel "
+"lezen."
+
+#: src/text.rs:223
+msgid ""
+"This drive is encrypted with LUKS, Linux's disk encryption. Without its key, "
+"everything on it looks like random noise, so Foundling can't find anything "
+"on it, not even by searching by content. With its password (the one asked "
+"for when the computer starts or the drive is plugged in), Foundling can read "
+"it."
+msgstr ""
+"Deze schijf is versleuteld met LUKS, de schijfversleuteling van Linux. "
+"Zonder sleutel ziet alles erop eruit als willekeurige ruis, dus Foundling "
+"kan er niets op vinden, zelfs niet door op inhoud te zoeken. Met het "
+"wachtwoord (het wachtwoord dat wordt gevraagd als de computer opstart of als "
+"de schijf wordt aangesloten) kan Foundling de schijf lezen."
+
+#: src/text.rs:226
+msgid ""
+"This drive is encrypted with VeraCrypt or TrueCrypt. Without its password, "
+"everything on it looks like random noise, so Foundling can't find anything "
+"on it, not even by searching by content. With its password, Foundling can "
+"read it."
+msgstr ""
+"Deze schijf is versleuteld met VeraCrypt of TrueCrypt. Zonder wachtwoord "
+"ziet alles erop eruit als willekeurige ruis, dus Foundling kan er niets op "
+"vinden, zelfs niet door op inhoud te zoeken. Met het wachtwoord kan "
+"Foundling de schijf lezen."
+
+#: src/text.rs:230
+#, rust-format
+msgid ""
+"This drive is encrypted ({scheme}) in a way Foundling can't unlock yet, even "
+"with its key."
+msgstr ""
+"Deze schijf is versleuteld ({scheme}) op een manier die Foundling nog niet "
+"kan ontgrendelen, zelfs niet met de sleutel."
+
+#: src/text.rs:235
+msgid ""
+"It stays locked. Without its key its contents look like random noise, so "
+"nothing on it can be found, not even by searching by content."
+msgstr ""
+"Hij blijft vergrendeld. Zonder sleutel ziet de inhoud eruit als willekeurige "
+"ruis, dus er kan niets op worden gevonden, zelfs niet door op inhoud te "
+"zoeken."
+
+#: src/text.rs:238
+msgid "That key doesn't unlock this drive. Check it and try again."
+msgstr ""
+"Met die sleutel gaat deze schijf niet open. Controleer hem en probeer het "
+"opnieuw."
+
+#: src/text.rs:239
+msgid "This drive is locked; it needs its key."
+msgstr "Deze schijf is vergrendeld; de sleutel is nodig."
+
+#: src/text.rs:241
+#, rust-format
+msgid ""
+"A BitLocker recovery key has 48 digits, in 8 groups of 6; this has {digits}."
+msgstr ""
+"Een BitLocker-herstelsleutel heeft 48 cijfers, in 8 groepen van 6; deze "
+"heeft er {digits}."
+
+#: src/text.rs:246
+msgid ""
+"A BitLocker recovery key has only digits (and dashes between the groups)."
+msgstr ""
+"Een BitLocker-herstelsleutel bestaat alleen uit cijfers (en streepjes tussen "
+"de groepen)."
+
+#: src/text.rs:248
+#, rust-format
+msgid "Group {group} of the recovery key has a typo: check those 6 digits."
+msgstr ""
+"In groep {group} van de herstelsleutel zit een typfout: controleer die 6 "
+"cijfers."
+
+#: src/text.rs:250
+msgid "This BitLocker drive has no recovery key, only other ways to unlock it."
+msgstr ""
+"Deze BitLocker-schijf heeft geen herstelsleutel, alleen andere manieren om "
+"hem te ontgrendelen."
+
+#: src/text.rs:251
+msgid ""
+"This BitLocker drive has no password. It needs its 48-digit recovery key."
+msgstr ""
+"Deze BitLocker-schijf heeft geen wachtwoord. Hij heeft de herstelsleutel van "
+"48 cijfers nodig."
+
+#: src/text.rs:252
+msgid ""
+"Foundling can't unlock this kind of encryption yet, even with the right key."
+msgstr ""
+"Foundling kan dit soort versleuteling nog niet ontgrendelen, zelfs niet met "
+"de juiste sleutel."
+
+#: src/text.rs:253
+msgid "The drive's encryption information is damaged, so it can't be unlocked."
+msgstr ""
+"De versleutelingsgegevens van de schijf zijn beschadigd, dus hij kan niet "
+"worden ontgrendeld."
+
+#: src/text.rs:254
+msgid "Part of the drive's encryption information can't be read."
+msgstr ""
+"Een deel van de versleutelingsgegevens van de schijf kan niet worden gelezen."
+
+#: src/text.rs:257
+msgid ""
+"This window and Foundling's drive reader are different versions. Reinstall "
+"Foundling."
+msgstr ""
+"Dit venster en de schijflezer van Foundling zijn verschillende versies. "
+"Installeer Foundling opnieuw."
+
+#: src/text.rs:259
+msgid "That drive isn't in the list any more."
+msgstr "Die schijf staat niet meer in de lijst."
+
+#: src/text.rs:260
+msgid "A search is already running. Stop it before starting another."
+msgstr "Er loopt al een zoekopdracht. Stop die voordat je een nieuwe start."
+
+#: src/text.rs:261
+msgid "Foundling is already saving files. Wait until that's done."
+msgstr "Foundling is al bestanden aan het opslaan. Wacht tot dat klaar is."
+
+#: src/text.rs:262
+msgid "There's no search waiting for a key. Start the search again."
+msgstr ""
+"Er is geen zoekopdracht die op een sleutel wacht. Start het zoeken opnieuw."
+
+#: src/text.rs:263
+msgid "That drive isn't connected any more. Plug it back in and try again."
+msgstr ""
+"Die schijf is niet meer aangesloten. Sluit hem weer aan en probeer het "
+"opnieuw."
+
+#: src/text.rs:264
+msgid "The drive isn't connected any more. Plug it back in and try again."
+msgstr ""
+"De schijf is niet meer aangesloten. Sluit hem weer aan en probeer het "
+"opnieuw."
+
+#: src/text.rs:265
+msgid "That's a drive, not a disk image. Pick it from the list instead."
+msgstr ""
+"Dat is een schijf, geen schijfkopie. Kies hem in plaats daarvan uit de lijst."
+
+#: src/text.rs:266
+msgid "That file is empty, so there's nothing in it to search."
+msgstr "Dat bestand is leeg, dus er valt niets in te doorzoeken."
+
+#: src/text.rs:267
+msgid ""
+"Foundling couldn't put the drive fully back to normal. Unplugging it and "
+"plugging it back in, or restarting the computer, does that."
+msgstr ""
+"Foundling kon de schijf niet helemaal terugzetten naar normaal. Dat gebeurt "
+"wel als je hem loskoppelt en weer aansluit, of als je de computer opnieuw "
+"opstart."
+
+#: src/text.rs:270
+msgid ""
+"Your computer is running from this drive, so it keeps writing to it. Shut "
+"the computer down, then search this drive from another computer."
+msgstr ""
+"Je computer draait van deze schijf en blijft er dus naar schrijven. Zet de "
+"computer uit en doorzoek de schijf daarna vanaf een andere computer."
+
+#: src/text.rs:274
+msgid ""
+"The drive is still open in another program. Close any windows that show its "
+"files, then try again."
+msgstr ""
+"De schijf is nog geopend in een ander programma. Sluit alle vensters die de "
+"bestanden erop tonen en probeer het daarna opnieuw."
+
+#: src/text.rs:277
+msgid ""
+"This doesn't look like the same memory card as last time, or something on it "
+"has changed since. Foundling can't carry on that search. Start a new one "
+"instead."
+msgstr ""
+"Dit lijkt niet dezelfde geheugenkaart te zijn als de vorige keer, of er is "
+"sindsdien iets op veranderd. Foundling kan die zoekopdracht niet "
+"voortzetten. Start in plaats daarvan een nieuwe."
+
+#: src/text.rs:280
+msgid ""
+"This doesn't look like the same USB stick as last time, or something on it "
+"has changed since. Foundling can't carry on that search. Start a new one "
+"instead."
+msgstr ""
+"Dit lijkt niet dezelfde USB-stick te zijn als de vorige keer, of er is "
+"sindsdien iets op veranderd. Foundling kan die zoekopdracht niet "
+"voortzetten. Start in plaats daarvan een nieuwe."
+
+#: src/text.rs:283
+msgid ""
+"This doesn't look like the same disk image as last time, or something in it "
+"has changed since. Foundling can't carry on that search. Start a new one "
+"instead."
+msgstr ""
+"Dit lijkt niet dezelfde schijfkopie te zijn als de vorige keer, of er is "
+"sindsdien iets in veranderd. Foundling kan die zoekopdracht niet "
+"voortzetten. Start in plaats daarvan een nieuwe."
+
+#: src/text.rs:286
+msgid ""
+"This doesn't look like the same drive as last time, or something on it has "
+"changed since. Foundling can't carry on that search. Start a new one instead."
+msgstr ""
+"Dit lijkt niet dezelfde schijf te zijn als de vorige keer, of er is "
+"sindsdien iets op veranderd. Foundling kan die zoekopdracht niet "
+"voortzetten. Start in plaats daarvan een nieuwe."
+
+#: src/text.rs:290
+msgid "Foundling needs administrator rights to read this drive."
+msgstr "Foundling heeft beheerdersrechten nodig om deze schijf te lezen."
+
+#: src/text.rs:291
+msgid "Foundling couldn't open the drive."
+msgstr "Foundling kon de schijf niet openen."
+
+#: src/text.rs:293
+msgid ""
+"There's already a file with that name where the copy should go. Choose "
+"another name or place."
+msgstr ""
+"Er staat al een bestand met die naam op de plek waar de kopie moet komen. "
+"Kies een andere naam of plek."
+
+#: src/text.rs:296
+msgid ""
+"The copy already there is of a different drive. Choose another name or place "
+"for this copy."
+msgstr ""
+"De kopie die daar al staat, is van een andere schijf. Kies een andere naam "
+"of plek voor deze kopie."
+
+#: src/text.rs:298
+msgid ""
+"The drive went away during the copy. Plug it back in and start again: the "
+"copy carries on where it stopped."
+msgstr ""
+"De schijf is tijdens het kopiëren verdwenen. Sluit hem weer aan en begin "
+"opnieuw: het kopiëren gaat verder waar het stopte."
+
+#: src/text.rs:301
+msgid ""
+"The record of how far the copy got is damaged, so Foundling can't carry on "
+"with it. Choose a new name for the copy."
+msgstr ""
+"De gegevens over hoe ver het kopiëren was gekomen, zijn beschadigd, dus "
+"Foundling kan er niet mee verder. Kies een nieuwe naam voor de kopie."
+
+#: src/text.rs:304
+msgid ""
+"There isn't enough free space for the copy. Choose a place with more room: "
+"the copy carries on where it stopped."
+msgstr ""
+"Er is niet genoeg vrije ruimte voor de kopie. Kies een plek met meer ruimte: "
+"het kopiëren gaat verder waar het stopte."
+
+#: src/text.rs:307
+msgid ""
+"Foundling couldn't write the copy. Check that the place you chose is still "
+"connected."
+msgstr ""
+"Foundling kon de kopie niet schrijven. Controleer of de plek die je hebt "
+"gekozen nog is aangesloten."
+
+#: src/text.rs:308
+msgid ""
+"The copy can't go on the drive you're recovering. Choose a place on another "
+"drive."
+msgstr ""
+"De kopie kan niet op de schijf komen die je herstelt. Kies een plek op een "
+"andere schijf."
+
+#: src/text.rs:309
+msgid "Foundling couldn't read the copy it just made."
+msgstr "Foundling kon de kopie die het net heeft gemaakt niet lezen."
+
+#: src/text.rs:310
+msgid ""
+"You can't save onto the drive you're recovering from: that could overwrite "
+"the very files you want back. Choose another place."
+msgstr ""
+"Je kunt niet opslaan op de schijf waarvan je herstelt: dat kan juist de "
+"bestanden overschrijven die je terug wilt. Kies een andere plek."
+
+#: src/text.rs:313
+msgid "Foundling isn't allowed to save there. Choose another place."
+msgstr "Foundling mag daar niet opslaan. Kies een andere plek."
+
+#: src/text.rs:314
+msgid ""
+"Foundling couldn't make a folder there. Check that the place is still "
+"connected."
+msgstr ""
+"Foundling kon daar geen map maken. Controleer of de plek nog is aangesloten."
+
+#: src/text.rs:316
+msgid ""
+"Foundling can only search drives in its list, or image files that belong to "
+"you. Choose one of those."
+msgstr ""
+"Foundling kan alleen schijven uit de lijst doorzoeken, of schijfkopieën die "
+"van jou zijn. Kies daar een van."
+
+#: src/text.rs:319
+msgid ""
+"Foundling can only save into your own folders or onto a drive in the list. "
+"Choose another place."
+msgstr ""
+"Foundling kan alleen opslaan in je eigen mappen of op een schijf uit de "
+"lijst. Kies een andere plek."
+
+#: src/text.rs:322
+#, rust-format
+msgid ""
+"Foundling can't open “{file}”: it's a kind of disk image, or uses a feature, "
+"that Foundling doesn't read yet."
+msgstr ""
+"Foundling kan “{file}” niet openen: het is een soort schijfkopie, of het "
+"gebruikt een functie, die Foundling nog niet kan lezen."
+
+#: src/text.rs:327
+#, rust-format
+msgid "“{file}” is damaged, so Foundling can't open it."
+msgstr "“{file}” is beschadigd, dus Foundling kan het niet openen."
+
+#: src/text.rs:329
+#, rust-format
+msgid ""
+"“{file}” needs “{missing}”, which isn't in the same folder. Put it next to "
+"“{file}” and try again."
+msgstr ""
+"“{file}” heeft “{missing}” nodig, maar dat staat niet in dezelfde map. Zet "
+"het naast “{file}” en probeer het opnieuw."
+
+#: src/text.rs:334
+msgid "No multi-disk NAS or RAID disk images were found in that folder."
+msgstr ""
+"Er zijn geen schijfkopieën van een NAS of RAID met meerdere schijven "
+"gevonden in die map."
+
+#: src/text.rs:335
+#, rust-format
+msgid "Foundling couldn't read “{file}”."
+msgstr "Foundling kon “{file}” niet lezen."
+
+#: src/text.rs:336
+msgid ""
+"The part of Foundling that reads the drive stopped unexpectedly. Nothing was "
+"written to your drive. Please try again."
+msgstr ""
+"Het onderdeel van Foundling dat de schijf leest, is onverwacht gestopt. Er "
+"is niets naar je schijf geschreven. Probeer het opnieuw."
+
+#: src/text.rs:339
+msgid ""
+"Foundling lost contact with the part that reads drives. Close Foundling and "
+"open it again. Nothing was written to your drive."
+msgstr ""
+"Foundling heeft geen contact meer met het onderdeel dat schijven leest. "
+"Sluit Foundling en open het opnieuw. Er is niets naar je schijf geschreven."
+
+#: src/text.rs:343
+#, rust-format
+msgid ""
+"Only {n} of the {needed} disks this storage needs is connected, so it can't "
+"be read yet. Connect the others too, all at the same time."
+msgid_plural ""
+"Only {n} of the {needed} disks this storage needs are connected, so it can't "
+"be read yet. Connect the others too, all at the same time."
+msgstr[0] ""
+"Er is maar {n} van de {needed} schijven aangesloten die deze opslag nodig "
+"heeft, dus hij kan nog niet gelezen worden. Sluit de andere ook aan, "
+"allemaal tegelijk."
+msgstr[1] ""
+"Er zijn maar {n} van de {needed} schijven aangesloten die deze opslag nodig "
+"heeft, dus hij kan nog niet gelezen worden. Sluit de andere ook aan, "
+"allemaal tegelijk."
+
+#: src/text.rs:350
+msgid ""
+"This storage is set up in a way Foundling can't read yet, such as thin "
+"volumes or a change of RAID layout that never finished. Nothing was written "
+"to its disks."
+msgstr ""
+"Deze opslag is ingericht op een manier die Foundling nog niet kan lezen, "
+"zoals thin volumes of een wijziging van de RAID-indeling die nooit is "
+"afgerond. Er is niets naar de schijven geschreven."
+
+#: src/text.rs:353
+msgid ""
+"The disks of this storage don't agree with each other, so Foundling won't "
+"guess how to put them together. Check that the right disks are connected. "
+"Nothing was written to them."
+msgstr ""
+"De schijven van deze opslag spreken elkaar tegen, dus Foundling gaat niet "
+"raden hoe ze bij elkaar horen. Controleer of de juiste schijven zijn "
+"aangesloten. Er is niets naar geschreven."
+
+#: src/text.rs:357
+msgid "There's no room left where you're saving."
+msgstr "Er is geen ruimte meer op de plek waar je opslaat."
+
+#: src/text.rs:358
+msgid "Foundling isn't allowed to save there."
+msgstr "Foundling mag daar niet opslaan."
+
+#: src/text.rs:359
+msgid "That place can't be written to."
+msgstr "Op die plek kan niet worden geschreven."
+
+#: src/text.rs:360
+msgid "It couldn't be read from the drive."
+msgstr "Het kon niet van de schijf worden gelezen."
+
+#: src/text.rs:361
+msgid "It couldn't be saved."
+msgstr "Het kon niet worden opgeslagen."
+
+#: src/text.rs:362
+msgid "Saved, but part of it couldn't be read. That part is left blank."
+msgstr ""
+"Opgeslagen, maar een deel ervan kon niet worden gelezen. Dat deel is leeg "
+"gelaten."
+
+#: src/text.rs:363
+msgid ""
+"Not saved: it's encrypted by Windows (EFS) and can only be opened on the "
+"Windows account that encrypted it."
+msgstr ""
+"Niet opgeslagen: het is versleuteld door Windows (EFS) en kan alleen worden "
+"geopend in het Windows-account dat het heeft versleuteld."
+
+#: src/text.rs:366
+msgid "Not saved: it's stored in a way Foundling can't read yet."
+msgstr ""
+"Niet opgeslagen: het is vastgelegd op een manier die Foundling nog niet kan "
+"lezen."
+
+#: src/text.rs:368
+msgid "This drive can't be ejected from here."
+msgstr "Deze schijf kan hiervandaan niet worden uitgeworpen."
+
+#: src/text.rs:370
+msgid ""
+"Foundling couldn't eject the drive. Use your computer's own Eject option "
+"before unplugging it."
+msgstr ""
+"Foundling kon de schijf niet uitwerpen. Gebruik de uitwerpoptie van je "
+"computer voordat je hem loskoppelt."
+
+#: src/text.rs:374
+msgid ""
+"Foundling can't show a picture from this kind of video yet, so here is what "
+"it says about itself."
+msgstr ""
+"Foundling kan van dit soort video nog geen beeld tonen, dus hier staat wat "
+"de video over zichzelf zegt."
+
+#: src/text.rs:377
+msgid "Foundling couldn't open the video you chose. Choose another one."
+msgstr "Foundling kon de gekozen video niet openen. Kies een andere."
+
+#: src/text.rs:379
+msgid ""
+"The video you chose doesn't play either, or isn't an MP4, MOV or AVI video. "
+"Choose one that plays."
+msgstr ""
+"De gekozen video speelt ook niet af, of is geen MP4-, MOV- of AVI-video. "
+"Kies er een die wel afspeelt."
+
+#: src/text.rs:381
+msgid ""
+"Foundling can't learn from the kind of video you chose. It repairs H.264, "
+"HEVC, AV1, ProRes and Motion JPEG videos, which most cameras and phones "
+"record."
+msgstr ""
+"Foundling kan niets leren van het soort video dat je koos. Het repareert "
+"H.264-, HEVC-, AV1-, ProRes- en Motion JPEG-video's, zoals de meeste "
+"camera's en telefoons die opnemen."
+
+#: src/text.rs:384
+msgid ""
+"Foundling can't learn reliably from the way the video you chose is stored. "
+"Try another video from the same camera or phone."
+msgstr ""
+"Foundling kan niet betrouwbaar leren van de manier waarop de gekozen video "
+"is opgeslagen. Probeer een andere video van dezelfde camera of telefoon."
+
+#: src/text.rs:387
+msgid "This file isn't a video Foundling can repair."
+msgstr "Dit bestand is geen video die Foundling kan repareren."
+
+#: src/text.rs:388
+msgid ""
+"The video you chose was recorded with other settings, or on another camera "
+"or phone. Choose one recorded on the same camera or phone with the same "
+"settings, such as the same resolution and frame rate."
+msgstr ""
+"De gekozen video is opgenomen met andere instellingen, of met een andere "
+"camera of telefoon. Kies er een die is opgenomen met dezelfde camera of "
+"telefoon en dezelfde instellingen, zoals dezelfde resolutie en beeldsnelheid."
+
+#: src/text.rs:392
+msgid ""
+"Foundling found nothing in this file it can rebuild a video from. It may "
+"have been overwritten."
+msgstr ""
+"Foundling vond in dit bestand niets om een video uit op te bouwen. Het is "
+"misschien overschreven."
+
+#: src/text.rs:394
+msgid "Part of this file couldn't be read, so it can't be repaired."
+msgstr ""
+"Een deel van dit bestand kon niet worden gelezen, dus het kan niet worden "
+"gerepareerd."
+
+#: src/text.rs:395
+msgid "Repairing was stopped. Nothing was saved."
+msgstr "Het repareren is gestopt. Er is niets opgeslagen."
+
+#: src/text.rs:397
+msgid ""
+"Something happened that this version of Foundling can't describe. Installing "
+"the newest Foundling may help."
+msgstr ""
+"Er is iets gebeurd dat deze versie van Foundling niet kan beschrijven. De "
+"nieuwste Foundling installeren kan helpen."
+
+#: src/text.rs:407
+msgid "Title"
+msgstr "Titel"
+
+#: src/text.rs:408
+msgid "Author"
+msgstr "Auteur"
+
+#: src/text.rs:409
+msgid "Artist"
+msgstr "Artiest"
+
+#: src/text.rs:410
+msgid "From"
+msgstr "Van"
+
+#: src/text.rs:411
+msgid "To"
+msgstr "Aan"
+
+#: src/text.rs:412
+msgid "Subject"
+msgstr "Onderwerp"
+
+#: src/text.rs:414
+msgid "Pages"
+msgstr "Pagina's"
+
+#: src/text.rs:415
+msgid "Sheets"
+msgstr "Werkbladen"
+
+#: src/text.rs:416
+msgid "Slides"
+msgstr "Dia's"
+
+#: src/text.rs:417
+msgid "Length"
+msgstr "Duur"
+
+#: src/text.rs:418
+msgid "Picture"
+msgstr "Afbeelding"
+
+#: src/text.rs:420
+msgid "Other"
+msgstr "Overig"
+
+#: src/unlock.rs:37
+#, rust-format
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: src/unlock.rs:38
+#, rust-format
+msgid "A {size} part of this drive"
+msgstr "Een deel van {size} van deze schijf"
+
+#: src/unlock.rs:41
+#, rust-format
+msgid "{what} is locked with BitLocker"
+msgstr "{what} is vergrendeld met BitLocker"
+
+#: src/unlock.rs:42
+#, rust-format
+msgid "{what} is encrypted"
+msgstr "{what} is versleuteld"
+
+#: src/view.rs:51
+#, rust-format
+msgid "{drive} · Your computer is running from it"
+msgstr "{drive} · Je computer draait hiervan"
+
+#: src/view.rs:59
+msgid "Open in the computer"
+msgstr "Geopend door de computer"
+
+#: src/view.rs:78
+msgid "Wearing out"
+msgstr "Raakt versleten"
+
+#: src/view.rs:79
+msgid "Failing"
+msgstr "Gaat kapot"
+
+#: src/view.rs:124
+#, rust-format
+msgid "{size} so far, in {n} place"
+msgid_plural "{size} so far, in {n} places"
+msgstr[0] "{size} tot nu toe, op {n} plek"
+msgstr[1] "{size} tot nu toe, op {n} plekken"
+
+#: src/view.rs:131
+#, rust-format
+msgid "{size} so far"
+msgstr "{size} tot nu toe"
+
+#: src/view.rs:134
+#, rust-format
+msgid "{n} very slow read"
+msgid_plural "{n} very slow reads"
+msgstr[0] "{n} heel trage leesactie"
+msgstr[1] "{n} heel trage leesacties"
+
+#: src/view.rs:135
+#, rust-format
+msgid "{size} · {slow}"
+msgstr "{size} · {slow}"
+
+#: src/view.rs:139
+#, rust-format
+msgid "{text} {headline}."
+msgstr "{text} {headline}."
+
+#: src/view.rs:147
+msgid "Some parts of this card can't be read"
+msgstr "Sommige delen van deze kaart kunnen niet worden gelezen"
+
+#: src/view.rs:148
+msgid "Some parts of this stick can't be read"
+msgstr "Sommige delen van deze stick kunnen niet worden gelezen"
+
+#: src/view.rs:149
+msgid "Some parts of this drive can't be read"
+msgstr "Sommige delen van deze schijf kunnen niet worden gelezen"
+
+#: src/view.rs:191
+#, rust-format
+msgid ""
+"“{name}” is plugged in by cable, but a camera can't be searched that way"
+msgstr ""
+"“{name}” is via een kabel aangesloten, maar een camera kan zo niet worden "
+"doorzocht"
+
+#: src/view.rs:194
+msgid "A camera is plugged in by cable, but it can't be searched that way"
+msgstr ""
+"Er is een camera via een kabel aangesloten, maar die kan zo niet worden "
+"doorzocht"
+
+#: src/view.rs:196
+#, rust-format
+msgid "“{name}” is plugged in, but phones can't be searched directly"
+msgstr ""
+"“{name}” is aangesloten, maar telefoons kunnen niet rechtstreeks worden "
+"doorzocht"
+
+#: src/view.rs:197
+msgid "An iPhone is plugged in, but phones can't be searched directly"
+msgstr ""
+"Er is een iPhone aangesloten, maar telefoons kunnen niet rechtstreeks worden "
+"doorzocht"
+
+#: src/view.rs:198
+msgid "A phone is plugged in, but phones can't be searched directly"
+msgstr ""
+"Er is een telefoon aangesloten, maar telefoons kunnen niet rechtstreeks "
+"worden doorzocht"
+
+#: src/view.rs:199
+msgid "Files on a phone? Here's what to try"
+msgstr "Bestanden op een telefoon? Dit kun je proberen"
+
+#: src/view.rs:200
+msgid ""
+"Phones don't show up here. They don't let any program read their storage "
+"directly."
+msgstr ""
+"Telefoons verschijnen hier niet. Ze laten geen enkel programma rechtstreeks "
+"hun opslag lezen."
+
+#: src/view.rs:202
+msgid ""
+"Look in the phone's own “Recently deleted” first: in Photos (iPhone: Albums "
+"→ Recently Deleted), or in Google Photos or Gallery (Library → Trash or "
+"Bin). Deleted photos stay there for 30 days or more."
+msgstr ""
+"Kijk eerst in “Recent verwijderd” op de telefoon zelf: in Foto's (iPhone: "
+"Albums → Recent verwijderd), of in Google Photos of Galerij (Bibliotheek → "
+"Prullenbak). Verwijderde foto's blijven daar 30 dagen of langer staan."
+
+#: src/view.rs:205
+msgid ""
+"Then your cloud: Google Photos and Google Drive, iCloud (icloud.com has its "
+"own Recently Deleted), OneDrive, Dropbox or Samsung Cloud each keep deleted "
+"files for a while. A backup on a computer may also still have them."
+msgstr ""
+"Dan je cloud: Google Photos en Google Drive, iCloud (icloud.com heeft een "
+"eigen Recent verwijderd), OneDrive, Dropbox en Samsung Cloud bewaren "
+"verwijderde bestanden allemaal een tijdje. Een back-up op een computer kan "
+"ze ook nog hebben."
+
+#: src/view.rs:208
+msgid ""
+"If the phone has a memory card, take it out, put it in a card reader, and "
+"search the card here."
+msgstr ""
+"Heeft de telefoon een geheugenkaart, haal die er dan uit, stop hem in een "
+"kaartlezer en doorzoek de kaart hier."
+
+#: src/view.rs:209
+msgid ""
+"A phone's built-in storage is encrypted and only shares a list of files over "
+"USB (MTP, or Apple's own way), so no program can search it for deleted files."
+msgstr ""
+"De ingebouwde opslag van een telefoon is versleuteld en deelt via USB alleen "
+"een lijst met bestanden (MTP, of de eigen manier van Apple). Daarom kan geen "
+"enkel programma hem doorzoeken op verwijderde bestanden."
+
+#: src/view.rs:214
+msgid ""
+"Cameras plugged in by cable only hand over the photos that are still there, "
+"not the card itself."
+msgstr ""
+"Camera's die via een kabel zijn aangesloten, geven alleen de foto's die er "
+"nog op staan, niet de kaart zelf."
+
+#: src/view.rs:215
+msgid ""
+"Switch the camera off, take its memory card out, and put the card in a card "
+"reader (or the computer's card slot). It then shows up in this list."
+msgstr ""
+"Zet de camera uit, haal de geheugenkaart eruit en stop de kaart in een "
+"kaartlezer (of de kaartsleuf van de computer). Daarna verschijnt hij in deze "
+"lijst."
+
+#: src/view.rs:218
+msgid "Don't take new photos on that card until you're done."
+msgstr "Maak geen nieuwe foto's op die kaart totdat je klaar bent."
+
+#: src/view.rs:221
+msgid ""
+"Open Photos → Albums → Recently Deleted. Deleted photos and videos stay "
+"there for 30 days."
+msgstr ""
+"Open Foto's → Albums → Recent verwijderd. Verwijderde foto's en video's "
+"blijven daar 30 dagen staan."
+
+#: src/view.rs:222
+msgid ""
+"Check iCloud: icloud.com/photos has its own Recently Deleted, and iCloud "
+"Drive keeps deleted files for 30 days."
+msgstr ""
+"Kijk in iCloud: icloud.com/photos heeft een eigen Recent verwijderd, en "
+"iCloud Drive bewaart verwijderde bestanden 30 dagen."
+
+#: src/view.rs:225
+msgid "A backup made with Finder or iTunes on a computer may still have them."
+msgstr ""
+"Een back-up die met Finder of iTunes op een computer is gemaakt, kan ze ook "
+"nog hebben."
+
+#: src/view.rs:226
+msgid ""
+"iPhones have no memory card, and their storage is encrypted, so no program "
+"can search them for deleted files."
+msgstr ""
+"iPhones hebben geen geheugenkaart en hun opslag is versleuteld. Daarom kan "
+"geen enkel programma ze doorzoeken op verwijderde bestanden."
+
+#: src/view.rs:245
+msgid "Stop saving and close?"
+msgstr "Stoppen met opslaan en sluiten?"
+
+#: src/view.rs:246
+msgid ""
+"Foundling is still copying your files. Closing now stops the save; files "
+"already copied stay in the folder, and the rest won't be copied."
+msgstr ""
+"Foundling is nog bezig met het kopiëren van je bestanden. Nu sluiten stopt "
+"het opslaan; bestanden die al zijn gekopieerd blijven in de map en de rest "
+"wordt niet gekopieerd."
+
+#: src/view.rs:252
+msgid "Wait for eject to finish?"
+msgstr "Wachten tot het uitwerpen klaar is?"
+
+#: src/view.rs:253
+msgid ""
+"Foundling is still safely ejecting this drive. Closing now may leave it "
+"unfinished."
+msgstr ""
+"Foundling is deze schijf nog veilig aan het uitwerpen. Nu sluiten kan dit "
+"onvoltooid laten."
+
+#: src/view.rs:257
+msgid "Stop copying and close?"
+msgstr "Stoppen met kopiëren en sluiten?"
+
+#: src/view.rs:258
+msgid ""
+"Foundling is still copying this drive to an image file. Closing now stops "
+"the copy before it finishes."
+msgstr ""
+"Foundling kopieert deze schijf nog naar een kopiebestand. Nu sluiten stopt "
+"het kopiëren voordat het klaar is."
+
+#: src/view.rs:264 src/view.rs:271
+msgid "Stop repairing and close?"
+msgstr "Stoppen met repareren en sluiten?"
+
+#: src/view.rs:265
+msgid ""
+"Foundling is still repairing these videos. Closing now stops the repair and "
+"removes the unfinished copy."
+msgstr ""
+"Foundling is deze video's nog aan het repareren. Nu sluiten stopt de "
+"reparatie en verwijdert de onvoltooide kopie."
+
+#: src/view.rs:272
+msgid ""
+"Foundling is still repairing this video. Closing now stops the repair and "
+"removes the unfinished copy."
+msgstr ""
+"Foundling is deze video nog aan het repareren. Nu sluiten stopt de reparatie "
+"en verwijdert de onvoltooide kopie."
+
+#: src/view.rs:286
+#, rust-format
+msgid "The search of “{name}” on {day} didn't finish."
+msgstr "Het zoeken in “{name}” op {day} is niet afgemaakt."
+
+#: src/view.rs:288
+#, rust-format
+msgid ""
+"The search of “{name}” on {day} didn't finish: it had searched {percent}%."
+msgstr ""
+"Het zoeken in “{name}” op {day} is niet afgemaakt: {percent} % was doorzocht."
+
+#: src/view.rs:293
+#, rust-format
+msgid ""
+"The search of “{name}” on {day} didn't finish: it had searched {percent}% "
+"and found {n} file."
+msgid_plural ""
+"The search of “{name}” on {day} didn't finish: it had searched {percent}% "
+"and found {n} files."
+msgstr[0] ""
+"Het zoeken in “{name}” op {day} is niet afgemaakt: {percent} % was doorzocht "
+"en er was {n} bestand gevonden."
+msgstr[1] ""
+"Het zoeken in “{name}” op {day} is niet afgemaakt: {percent} % was doorzocht "
+"en er waren {n} bestanden gevonden."
+
+#: src/view.rs:302
+#, rust-format
+msgid ""
+"{unfinished} Foundling can carry on from there. It protects the card again "
+"first, finds the files from before again, and searches the rest."
+msgstr ""
+"{unfinished} Foundling kan daar verdergaan. Het beschermt eerst de kaart "
+"opnieuw, vindt de eerder gevonden bestanden terug en doorzoekt de rest."
+
+#: src/view.rs:306
+#, rust-format
+msgid ""
+"{unfinished} Foundling can carry on from there. It protects the stick again "
+"first, finds the files from before again, and searches the rest."
+msgstr ""
+"{unfinished} Foundling kan daar verdergaan. Het beschermt eerst de stick "
+"opnieuw, vindt de eerder gevonden bestanden terug en doorzoekt de rest."
+
+#: src/view.rs:310
+#, rust-format
+msgid ""
+"{unfinished} Foundling can carry on from there. It protects the drive again "
+"first, finds the files from before again, and searches the rest."
+msgstr ""
+"{unfinished} Foundling kan daar verdergaan. Het beschermt eerst de schijf "
+"opnieuw, vindt de eerder gevonden bestanden terug en doorzoekt de rest."
+
+#: src/view.rs:317
+msgid "Plug in the drive with the disk image to carry on"
+msgstr "Sluit de schijf met de schijfkopie aan om verder te gaan"
+
+#: src/view.rs:320
+msgid "Put the card back in to carry on"
+msgstr "Plaats de kaart terug om verder te gaan"
+
+#: src/view.rs:321
+msgid "Plug in the stick to carry on"
+msgstr "Sluit de stick aan om verder te gaan"
+
+#: src/view.rs:322
+msgid "Plug in the drive to carry on"
+msgstr "Sluit de schijf aan om verder te gaan"
+
+#: src/view.rs:327
+#, rust-format
+msgid ""
+"Foundling is waiting for “{name}”. Plug it in the way it was before; the "
+"search carries on by itself when it shows up."
+msgstr ""
+"Foundling wacht op “{name}”. Sluit hem op dezelfde manier aan als eerst; het "
+"zoeken gaat vanzelf verder zodra hij verschijnt."
+
+#: src/view.rs:334
+msgid "Carry on with the last search?"
+msgstr "Verdergaan met de vorige zoekopdracht?"
+
+#: src/view.rs:340
+msgid ""
+"Your computer writes to this drive all the time, and every write can land on "
+"deleted files."
+msgstr ""
+"Je computer schrijft voortdurend naar deze schijf, en elke keer kan dat op "
+"verwijderde bestanden terechtkomen."
+
+#: src/view.rs:342
+msgid ""
+"Your computer writes to this drive all the time, and an SSD erases deleted "
+"data as it goes. Every minute it keeps running costs files."
+msgstr ""
+"Je computer schrijft voortdurend naar deze schijf, en een SSD wist "
+"verwijderde gegevens gaandeweg. Elke minuut dat hij blijft draaien, kost "
+"bestanden."
+
+#: src/view.rs:354
+#, rust-format
+msgid "{name} · {drive}"
+msgstr "{name} · {drive}"
+
+#: src/view.rs:395
+msgid "Protect the card"
+msgstr "De kaart beschermen"
+
+#: src/view.rs:395
+msgid "Protect the stick"
+msgstr "De stick beschermen"
+
+#: src/view.rs:395
+msgid "Protect the drive"
+msgstr "De schijf beschermen"
+
+#: src/view.rs:396
+msgid ""
+"Stop the computer from erasing or changing anything on it while Foundling "
+"works."
+msgstr ""
+"Voorkomen dat de computer er iets op wist of verandert terwijl Foundling "
+"bezig is."
+
+#: src/view.rs:406
+#, rust-format
+msgid ""
+"Read the SSD once into a file on {target}, then search the copy. Erasing "
+"can't touch the copy. Needs {size} free."
+msgstr ""
+"De SSD één keer inlezen naar een bestand op {target} en dan de kopie "
+"doorzoeken. Wissen kan de kopie niet raken. Er is {size} vrije ruimte nodig."
+
+#: src/view.rs:410
+#, rust-format
+msgid ""
+"Read the card once into a file on {target}, then search the copy. Erasing "
+"can't touch the copy. Needs {size} free."
+msgstr ""
+"De kaart één keer inlezen naar een bestand op {target} en dan de kopie "
+"doorzoeken. Wissen kan de kopie niet raken. Er is {size} vrije ruimte nodig."
+
+#: src/view.rs:414
+#, rust-format
+msgid ""
+"Read the stick once into a file on {target}, then search the copy. Erasing "
+"can't touch the copy. Needs {size} free."
+msgstr ""
+"De stick één keer inlezen naar een bestand op {target} en dan de kopie "
+"doorzoeken. Wissen kan de kopie niet raken. Er is {size} vrije ruimte nodig."
+
+#: src/view.rs:418
+#, rust-format
+msgid ""
+"Read the drive once into a file on {target}, then search the copy. Erasing "
+"can't touch the copy. Needs {size} free."
+msgstr ""
+"De schijf één keer inlezen naar een bestand op {target} en dan de kopie "
+"doorzoeken. Wissen kan de kopie niet raken. Er is {size} vrije ruimte nodig."
+
+#: src/view.rs:427
+#, rust-format
+msgid ""
+"Read the SSD once into a file on another drive, then search the copy. Needs "
+"{size} free on a drive that is plugged in."
+msgstr ""
+"De SSD één keer inlezen naar een bestand op een andere schijf en dan de "
+"kopie doorzoeken. Er is {size} vrije ruimte nodig op een aangesloten schijf."
+
+#: src/view.rs:431
+#, rust-format
+msgid ""
+"Read the card once into a file on another drive, then search the copy. Needs "
+"{size} free on a drive that is plugged in."
+msgstr ""
+"De kaart één keer inlezen naar een bestand op een andere schijf en dan de "
+"kopie doorzoeken. Er is {size} vrije ruimte nodig op een aangesloten schijf."
+
+#: src/view.rs:435
+#, rust-format
+msgid ""
+"Read the stick once into a file on another drive, then search the copy. "
+"Needs {size} free on a drive that is plugged in."
+msgstr ""
+"De stick één keer inlezen naar een bestand op een andere schijf en dan de "
+"kopie doorzoeken. Er is {size} vrije ruimte nodig op een aangesloten schijf."
+
+#: src/view.rs:439
+#, rust-format
+msgid ""
+"Read the drive once into a file on another drive, then search the copy. "
+"Needs {size} free on a drive that is plugged in."
+msgstr ""
+"De schijf één keer inlezen naar een bestand op een andere schijf en dan de "
+"kopie doorzoeken. Er is {size} vrije ruimte nodig op een aangesloten schijf."
+
+#: src/view.rs:446
+msgid "Make a safe copy first"
+msgstr "Eerst een veilige kopie maken"
+
+#: src/view.rs:449
+msgid "Quick check"
+msgstr "Snelle controle"
+
+#: src/view.rs:450
+msgid ""
+"Look at 512 spots in the free space to see whether anything is left. Takes a "
+"few seconds."
+msgstr ""
+"512 plekken in de vrije ruimte bekijken om te zien of er nog iets over is. "
+"Duurt een paar seconden."
+
+#: src/view.rs:455
+msgid "Look for deleted files"
+msgstr "Zoeken naar verwijderde bestanden"
+
+#: src/view.rs:457
+#, rust-format
+msgid ""
+"Using the Linux drive's own records ({fs}). Files found this way keep their "
+"names and folders."
+msgstr ""
+"Met de eigen gegevens van de Linux-schijf ({fs}). Bestanden die zo worden "
+"gevonden, houden hun naam en map."
+
+#: src/view.rs:461
+#, rust-format
+msgid ""
+"Using the Mac drive's own records ({fs}). Files found this way keep their "
+"names and folders."
+msgstr ""
+"Met de eigen gegevens van de Mac-schijf ({fs}). Bestanden die zo worden "
+"gevonden, houden hun naam en map."
+
+#: src/view.rs:465
+#, rust-format
+msgid ""
+"The drive is encrypted ({fs}). Once it's unlocked, Foundling uses its own "
+"records. Files found this way keep their names and folders."
+msgstr ""
+"De schijf is versleuteld ({fs}). Zodra hij ontgrendeld is, gebruikt "
+"Foundling de eigen gegevens van de schijf. Bestanden die zo worden gevonden, "
+"houden hun naam en map."
+
+#: src/view.rs:469
+#, rust-format
+msgid ""
+"Using the {fs} file system. Files found this way keep their names and "
+"folders."
+msgstr ""
+"Met het bestandssysteem {fs}. Bestanden die zo worden gevonden, houden hun "
+"naam en map."
+
+#: src/view.rs:473
+msgid ""
+"Using the drive's own records. Files found this way keep their names and "
+"folders."
+msgstr ""
+"Met de eigen gegevens van de schijf. Bestanden die zo worden gevonden, "
+"houden hun naam en map."
+
+#: src/view.rs:479
+msgid "Search the free space by content"
+msgstr "De vrije ruimte op inhoud doorzoeken"
+
+#: src/view.rs:480
+#, rust-format
+msgid ""
+"This finds {what} even after a format. Names are lost, but dates usually "
+"survive inside photos."
+msgstr ""
+"Dit vindt {what} zelfs na formatteren. Namen gaan verloren, maar datums "
+"blijven in foto's meestal bewaard."
+
+#: src/view.rs:495
+msgid "Block erasing (TRIM). This lasts until you unplug it."
+msgstr "Wissen blokkeren (TRIM). Dit blijft zo totdat je hem loskoppelt."
+
+#: src/view.rs:495
+msgid "Stop it from opening by itself"
+msgstr "Voorkomen dat hij vanzelf wordt geopend"
+
+#: src/view.rs:500
+#, rust-format
+msgid "Close it. It's open as “{name}”. Its files stay safe."
+msgstr ""
+"Sluiten. Hij is geopend als “{name}”. De bestanden erop blijven veilig."
+
+#: src/view.rs:501
+msgid "Close it. Its files stay safe."
+msgstr "Sluiten. De bestanden erop blijven veilig."
+
+#: src/view.rs:504
+msgid "Make it read-only, so nothing can write to it"
+msgstr "Alleen-lezen maken, zodat niets ernaar kan schrijven"
+
+#: src/view.rs:505
+msgid "Everything else goes back to normal when you're done."
+msgstr "Al het andere wordt weer normaal als je klaar bent."
+
+#: src/view.rs:513
+#, rust-format
+msgid "{time} for {size}."
+msgstr "{time} voor {size}."
+
+#: src/view.rs:514
+#, rust-format
+msgid "{time}."
+msgstr "{time}."
+
+#: src/view.rs:520
+#, rust-format
+msgid "{estimate} You can pause or stop at any time."
+msgstr "{estimate} Je kunt op elk moment pauzeren of stoppen."
+
+#: src/view.rs:522
+#, rust-format
+msgid ""
+"{estimate} You can pause or stop at any time, and keep what was found so far."
+msgstr ""
+"{estimate} Je kunt op elk moment pauzeren of stoppen en houden wat tot dan "
+"toe is gevonden."
+
+#: src/view.rs:562
+msgid "Protecting the card"
+msgstr "De kaart wordt beschermd"
+
+#: src/view.rs:562
+msgid "Protecting the stick"
+msgstr "De stick wordt beschermd"
+
+#: src/view.rs:562
+msgid "Protecting the drive"
+msgstr "De schijf wordt beschermd"
+
+#: src/view.rs:570
+msgid "Search stopped"
+msgstr "Zoeken gestopt"
+
+#: src/view.rs:572
+msgid "Nothing that could be brought back turned up."
+msgstr "Er is niets gevonden dat kon worden teruggehaald."
+
+#: src/view.rs:574
+#, rust-format
+msgid "Found {n} file."
+msgid_plural "Found {n} files."
+msgstr[0] "{n} bestand gevonden."
+msgstr[1] "{n} bestanden gevonden."
+
+#: src/view.rs:578
+msgid "Making a safe copy"
+msgstr "Een veilige kopie maken"
+
+#: src/view.rs:580
+msgid ""
+"Once the copy is done, the card can be taken out. Everything else works from "
+"the copy."
+msgstr ""
+"Zodra de kopie klaar is, kun je de kaart eruit halen. Al het andere werkt "
+"met de kopie."
+
+#: src/view.rs:581
+msgid ""
+"Once the copy is done, the stick can be unplugged. Everything else works "
+"from the copy."
+msgstr ""
+"Zodra de kopie klaar is, kun je de stick loskoppelen. Al het andere werkt "
+"met de kopie."
+
+#: src/view.rs:582
+msgid ""
+"Once the copy is done, the drive can be unplugged. Everything else works "
+"from the copy."
+msgstr ""
+"Zodra de kopie klaar is, kun je de schijf loskoppelen. Al het andere werkt "
+"met de kopie."
+
+#: src/view.rs:587
+msgid "Checking for erased space"
+msgstr "Controleren op gewiste ruimte"
+
+#: src/view.rs:588
+msgid "If the free space is already blank, you'll know in seconds."
+msgstr "Als de vrije ruimte al leeg is, weet je dat binnen een paar seconden."
+
+#: src/view.rs:591
+msgid "Carrying on with the search"
+msgstr "Verder met zoeken"
+
+#: src/view.rs:592
+msgid ""
+"Files found last time come back first, then the search goes on from where it "
+"stopped. You can stop early at any time."
+msgstr ""
+"Bestanden die de vorige keer zijn gevonden, komen eerst terug. Daarna gaat "
+"het zoeken verder waar het stopte. Je kunt op elk moment eerder stoppen."
+
+#: src/view.rs:596
+msgid "Searching"
+msgstr "Zoeken"
+
+#: src/view.rs:597
+msgid ""
+"Files appear below as they are found. You can look through them once the "
+"search finishes, or stop early."
+msgstr ""
+"Bestanden verschijnen hieronder zodra ze worden gevonden. Je kunt ze "
+"bekijken als het zoeken klaar is, of eerder stoppen."
+
+#: src/view.rs:601
+msgid "Getting ready"
+msgstr "Voorbereiden"
+
+#: src/view.rs:604
+msgid ""
+"Foundling is locking the card so the computer can't change it. Nothing is "
+"written to it."
+msgstr ""
+"Foundling vergrendelt de kaart zodat de computer er niets aan kan "
+"veranderen. Er wordt niets naar geschreven."
+
+#: src/view.rs:605
+msgid ""
+"Foundling is locking the stick so the computer can't change it. Nothing is "
+"written to it."
+msgstr ""
+"Foundling vergrendelt de stick zodat de computer er niets aan kan "
+"veranderen. Er wordt niets naar geschreven."
+
+#: src/view.rs:606
+msgid ""
+"Foundling is locking the drive so the computer can't change it. Nothing is "
+"written to it."
+msgstr ""
+"Foundling vergrendelt de schijf zodat de computer er niets aan kan "
+"veranderen. Er wordt niets naar geschreven."
+
+#: src/view.rs:611
+msgid ""
+"Foundling is getting the card ready. Without permission it can't lock it "
+"completely."
+msgstr ""
+"Foundling maakt de kaart klaar. Zonder toestemming kan het de kaart niet "
+"volledig vergrendelen."
+
+#: src/view.rs:612
+msgid ""
+"Foundling is getting the stick ready. Without permission it can't lock it "
+"completely."
+msgstr ""
+"Foundling maakt de stick klaar. Zonder toestemming kan het de stick niet "
+"volledig vergrendelen."
+
+#: src/view.rs:613
+msgid ""
+"Foundling is getting the drive ready. Without permission it can't lock it "
+"completely."
+msgstr ""
+"Foundling maakt de schijf klaar. Zonder toestemming kan het de schijf niet "
+"volledig vergrendelen."
+
+#: src/view.rs:638
+msgid "Starting…"
+msgstr "Starten…"
+
+#: src/view.rs:642
+msgid ""
+"Protected: read-only, closed, erasing blocked until you take the card out."
+msgstr ""
+"Beschermd: alleen-lezen, gesloten, wissen geblokkeerd totdat je de kaart "
+"eruit haalt."
+
+#: src/view.rs:643
+msgid ""
+"Protected: read-only, closed, erasing blocked until you unplug the stick."
+msgstr ""
+"Beschermd: alleen-lezen, gesloten, wissen geblokkeerd totdat je de stick "
+"loskoppelt."
+
+#: src/view.rs:644
+msgid ""
+"Protected: read-only, closed, erasing blocked until you unplug the drive."
+msgstr ""
+"Beschermd: alleen-lezen, gesloten, wissen geblokkeerd totdat je de schijf "
+"loskoppelt."
+
+#: src/view.rs:650
+msgid "The card is only partly protected"
+msgstr "De kaart is maar gedeeltelijk beschermd"
+
+#: src/view.rs:651
+msgid "The stick is only partly protected"
+msgstr "De stick is maar gedeeltelijk beschermd"
+
+#: src/view.rs:652
+msgid "The drive is only partly protected"
+msgstr "De schijf is maar gedeeltelijk beschermd"
+
+#: src/view.rs:662
+#, rust-format
+msgid "Copying to {target}"
+msgstr "Kopiëren naar {target}"
+
+#: src/view.rs:663
+msgid "Copying to the other drive"
+msgstr "Kopiëren naar de andere schijf"
+
+#: src/view.rs:666
+msgid "Read once, gently. Bad spots are skipped and tried again at the end."
+msgstr ""
+"Eén keer en voorzichtig lezen. Slechte plekken worden overgeslagen en aan "
+"het eind opnieuw geprobeerd."
+
+#: src/view.rs:671
+msgid "Quick check of the free space"
+msgstr "Snelle controle van de vrije ruimte"
+
+#: src/view.rs:672
+#, rust-format
+msgid "{done} of {n} spot"
+msgid_plural "{done} of {n} spots"
+msgstr[0] "{done} van {n} plek"
+msgstr[1] "{done} van {n} plekken"
+
+#: src/view.rs:686
+msgid "Stopped early"
+msgstr "Vroeg gestopt"
+
+#: src/view.rs:688
+msgid "Looking for deleted files"
+msgstr "Verwijderde bestanden zoeken"
+
+#: src/view.rs:690
+msgid "Searching the free space by content"
+msgstr "Vrije ruimte op inhoud doorzoeken"
+
+#: src/view.rs:696
+#, rust-format
+msgid "{percent} · paused"
+msgstr "{percent} · gepauzeerd"
+
+#: src/view.rs:699
+#, rust-format
+msgid "{percent} · {time} left"
+msgstr "{percent} · nog {time}"
+
+#: src/view.rs:708
+msgid ""
+"Foundling will stop copying this drive. You can start again later to finish "
+"the copy."
+msgstr ""
+"Foundling stopt met het kopiëren van deze schijf. Je kunt later opnieuw "
+"starten om de kopie af te maken."
+
+#: src/view.rs:710
+#, rust-format
+msgid "You'll see the {n} file found so far, and can save it."
+msgid_plural "You'll see the {n} files found so far, and can save them."
+msgstr[0] ""
+"Je ziet het {n} bestand dat tot nu toe is gevonden en kunt het opslaan."
+msgstr[1] ""
+"Je ziet de {n} bestanden die tot nu toe zijn gevonden en kunt ze opslaan."
+
+#: src/view.rs:718
+msgid "The card was removed."
+msgstr "De kaart is verwijderd."
+
+#: src/view.rs:718
+msgid "The stick was removed."
+msgstr "De stick is losgekoppeld."
+
+#: src/view.rs:718
+msgid "The drive was removed."
+msgstr "De schijf is losgekoppeld."
+
+#: src/view.rs:719
+msgid ""
+"Plug it back in to carry on. Nothing is lost. Foundling remembers where it "
+"stopped."
+msgstr ""
+"Sluit hem weer aan om verder te gaan. Er gaat niets verloren. Foundling weet "
+"waar het stopte."
+
+#: src/view.rs:762
+#, rust-format
+msgid "{percent}%"
+msgstr "{percent} %"
+
+#: src/view.rs:787 src/view.rs:893
+msgid "Free space"
+msgstr "Vrije ruimte"
+
+#: src/view.rs:829
+#, rust-format
+msgid "{n} page"
+msgid_plural "{n} pages"
+msgstr[0] "{n} pagina"
+msgstr[1] "{n} pagina's"
+
+#: src/view.rs:841
+msgid "The picture is the one the camera stored inside the video."
+msgstr "De afbeelding is degene die de camera in de video heeft opgeslagen."
+
+#: src/view.rs:844
+msgid "The picture is the small preview the document keeps of its first page."
+msgstr ""
+"De afbeelding is het kleine voorbeeld dat het document van de eerste pagina "
+"bewaart."
+
+#: src/view.rs:846
+msgid "The picture is the first page."
+msgstr "De afbeelding is de eerste pagina."
+
+#: src/view.rs:853
+msgid "Part of this file couldn't be read, so the preview stops early."
+msgstr ""
+"Een deel van dit bestand kon niet worden gelezen, dus het voorbeeld stopt "
+"eerder."
+
+#: src/view.rs:861
+msgid "hours"
+msgstr "uur"
+
+#: src/view.rs:862
+#, rust-format
+msgid ""
+"Searching the remaining {percent} might find a few pieces. It takes {time}."
+msgstr ""
+"Als je de resterende {percent} doorzoekt, vind je misschien nog een paar "
+"stukken. Dat duurt {time}."
+
+#: src/view.rs:883
+#, rust-format
+msgid "Hide {n} tiny preview image"
+msgid_plural "Hide {n} tiny preview images"
+msgstr[0] "{n} klein voorbeeldplaatje verbergen"
+msgstr[1] "{n} kleine voorbeeldplaatjes verbergen"
+
+#: src/view.rs:889
+msgid "Taken"
+msgstr "Gemaakt"
+
+#: src/view.rs:891
+msgid "Camera"
+msgstr "Camera"
+
+#: src/view.rs:893
+msgid "Where"
+msgstr "Waar"
+
+#: src/view.rs:896
+msgid "Version from"
+msgstr "Versie van"
+
+#: src/view.rs:911
+#, rust-format
+msgid "{count} · {note}"
+msgstr "{count} · {note}"
+
+#: src/view.rs:923
+#, rust-format
+msgid "Saving {n} file"
+msgid_plural "Saving {n} files"
+msgstr[0] "{n} bestand wordt opgeslagen"
+msgstr[1] "{n} bestanden worden opgeslagen"
+
+#: src/view.rs:925
+#, rust-format
+msgid "Copying it to {target}. The card isn't touched."
+msgid_plural "Copying them to {target}. The card isn't touched."
+msgstr[0] "Het wordt gekopieerd naar {target}. De kaart wordt niet aangeraakt."
+msgstr[1] "Ze worden gekopieerd naar {target}. De kaart wordt niet aangeraakt."
+
+#: src/view.rs:931
+#, rust-format
+msgid "Copying it to {target}. The stick isn't touched."
+msgid_plural "Copying them to {target}. The stick isn't touched."
+msgstr[0] "Het wordt gekopieerd naar {target}. De stick wordt niet aangeraakt."
+msgstr[1] "Ze worden gekopieerd naar {target}. De stick wordt niet aangeraakt."
+
+#: src/view.rs:937
+#, rust-format
+msgid "Copying it to {target}. The drive isn't touched."
+msgid_plural "Copying them to {target}. The drive isn't touched."
+msgstr[0] ""
+"Het wordt gekopieerd naar {target}. De schijf wordt niet aangeraakt."
+msgstr[1] ""
+"Ze worden gekopieerd naar {target}. De schijf wordt niet aangeraakt."
+
+#: src/view.rs:947
+#, rust-format
+msgid "Where should Foundling save {n} file?"
+msgid_plural "Where should Foundling save {n} files?"
+msgstr[0] "Waar moet Foundling {n} bestand opslaan?"
+msgstr[1] "Waar moet Foundling {n} bestanden opslaan?"
+
+#: src/view.rs:948
+#, rust-format
+msgid ""
+"{size} in total. It goes into a new folder, so nothing you already have is "
+"changed."
+msgid_plural ""
+"{size} in total. They go into a new folder, so nothing you already have is "
+"changed."
+msgstr[0] ""
+"{size} in totaal. Het komt in een nieuwe map, dus niets van wat je al hebt "
+"wordt veranderd."
+msgstr[1] ""
+"{size} in totaal. Ze komen in een nieuwe map, dus niets van wat je al hebt "
+"wordt veranderd."
+
+#: src/view.rs:968
+msgid ""
+"This is the drive being recovered. Saving here could overwrite the files you "
+"are trying to get back."
+msgstr ""
+"Dit is de schijf die wordt hersteld. Hier opslaan kan de bestanden "
+"overschrijven die je terug probeert te krijgen."
+
+#: src/view.rs:970
+msgid "Not allowed"
+msgstr "Niet toegestaan"
+
+#: src/view.rs:974
+#, rust-format
+msgid "{free} free. Not enough room for {size}."
+msgstr "{free} vrij. Niet genoeg ruimte voor {size}."
+
+#: src/view.rs:978
+msgid "Too full"
+msgstr "Te vol"
+
+#: src/view.rs:982
+#, rust-format
+msgid "{free} free"
+msgstr "{free} vrij"
+
+#: src/view.rs:983
+msgid "Best choice"
+msgstr "Beste keuze"
+
+#: src/view.rs:1023
+#, rust-format
+msgid "{done} of {n} file"
+msgid_plural "{done} of {n} files"
+msgstr[0] "{done} van {n} bestand"
+msgstr[1] "{done} van {n} bestanden"
+
+#: src/view.rs:1024
+#, rust-format
+msgid "{done} of {total}"
+msgstr "{done} van {total}"
+
+#: src/view.rs:1033
+msgid "Its sound couldn't be rebuilt, so the repaired copy has no sound."
+msgstr ""
+"Het geluid kon niet worden hersteld, dus de gerepareerde kopie heeft geen "
+"geluid."
+
+#: src/view.rs:1037
+msgid ""
+"Extra information the camera stores beside the picture and sound, such as "
+"timecode or sensor data, was left out."
+msgstr ""
+"Extra informatie die de camera naast beeld en geluid opslaat, zoals tijdcode "
+"of sensorgegevens, is weggelaten."
+
+#: src/view.rs:1048
+#, rust-format
+msgid "Repaired: {kept} kept."
+msgstr "Gerepareerd: {kept} behouden."
+
+#: src/view.rs:1050
+#, rust-format
+msgid ""
+"Repaired: {kept} of about {total} kept. The rest didn't fit together and was "
+"left out."
+msgstr ""
+"Gerepareerd: {kept} van ongeveer {total} behouden. De rest paste niet bij "
+"elkaar en is weggelaten."
+
+#: src/view.rs:1086
+msgid "Repair a video file"
+msgstr "Videobestand repareren"
+
+#: src/view.rs:1087
+msgid ""
+"Pick the broken video file and a working video recorded on the same camera "
+"or phone with the same settings. Foundling reads both without changing them "
+"and writes a repaired copy."
+msgstr ""
+"Kies de beschadigde video en een werkende video van dezelfde camera of "
+"telefoon met dezelfde instellingen. Foundling leest beide zonder ze te "
+"wijzigen en schrijft een gerepareerde kopie."
+
+#: src/view.rs:1101 src/view.rs:1207
+msgid "Repairing the video…"
+msgstr "Video wordt gerepareerd…"
+
+#: src/view.rs:1102
+msgid ""
+"Foundling is rebuilding the video from what was recorded. The original file "
+"isn't changed."
+msgstr ""
+"Foundling bouwt de video opnieuw op uit wat is opgenomen. Het "
+"oorspronkelijke bestand wordt niet gewijzigd."
+
+#: src/view.rs:1118
+msgid ""
+"Its timing comes from the reference video you chose. Check that it plays as "
+"you expect."
+msgstr ""
+"De timing komt van de gekozen referentievideo. Controleer of hij afspeelt "
+"zoals je verwacht."
+
+#: src/view.rs:1131 src/view.rs:1292 src/view.rs:1298
+msgid "The video couldn't be repaired"
+msgstr "De video kon niet worden gerepareerd"
+
+#: src/view.rs:1162
+msgid ""
+"Choose a video that plays, recorded on the same camera or phone with the "
+"same settings, such as the same resolution and frame rate. Foundling learns "
+"from it how this video was stored. The video you choose isn't changed."
+msgstr ""
+"Kies een video die wel afspeelt, opgenomen met dezelfde camera of telefoon "
+"en dezelfde instellingen, zoals dezelfde resolutie en beeldsnelheid. "
+"Foundling leert daaruit hoe deze video is opgeslagen. De video die je kiest, "
+"wordt niet veranderd."
+
+#: src/view.rs:1169
+#, rust-format
+msgid "Repair {n} video"
+msgid_plural "Repair {n} videos"
+msgstr[0] "{n} video repareren"
+msgstr[1] "{n} video's repareren"
+
+#: src/view.rs:1171
+#, rust-format
+msgid "Repair “{name}”"
+msgstr "“{name}” repareren"
+
+#: src/view.rs:1174
+msgid ""
+"These videos won't play because the part that tells players where their "
+"pictures and sound are is missing or damaged. Foundling can rebuild all of "
+"them one after another using one video that plays from the same camera."
+msgstr ""
+"Deze video's spelen niet af omdat het deel ontbreekt of beschadigd is dat "
+"spelers vertelt waar beeld en geluid staan. Foundling kan ze allemaal na "
+"elkaar opnieuw opbouwen met één afspeelbare video van dezelfde camera."
+
+#: src/view.rs:1178
+msgid ""
+"This video won't play because the part that tells players where its pictures "
+"and sound are is missing or damaged, for example because the battery ran out "
+"while it was recording. Foundling can rebuild that part."
+msgstr ""
+"Deze video speelt niet af omdat het deel dat spelers vertelt waar beeld en "
+"geluid staan, ontbreekt of beschadigd is, bijvoorbeeld omdat de batterij "
+"leeg raakte tijdens het opnemen. Foundling kan dat deel opnieuw opbouwen."
+
+#: src/view.rs:1184
+msgid "Choose the video in the window that opened."
+msgstr "Kies de video in het venster dat is geopend."
+
+#: src/view.rs:1202
+#, rust-format
+msgid "Repairing video {current} of {total}…"
+msgstr "Video {current} van {total} wordt gerepareerd…"
+
+#: src/view.rs:1212
+msgid ""
+"Foundling is rebuilding the video from what was recorded. The repaired copy "
+"is saved with your recovered files, never on the card you're recovering."
+msgstr ""
+"Foundling bouwt de video opnieuw op uit wat er is opgenomen. De gerepareerde "
+"kopie wordt bij je herstelde bestanden opgeslagen, nooit op de kaart waarvan "
+"je herstelt."
+
+#: src/view.rs:1213
+msgid ""
+"Foundling is rebuilding the video from what was recorded. The repaired copy "
+"is saved with your recovered files, never on the stick you're recovering."
+msgstr ""
+"Foundling bouwt de video opnieuw op uit wat er is opgenomen. De gerepareerde "
+"kopie wordt bij je herstelde bestanden opgeslagen, nooit op de stick waarvan "
+"je herstelt."
+
+#: src/view.rs:1214
+msgid ""
+"Foundling is rebuilding the video from what was recorded. The repaired copy "
+"is saved with your recovered files, never on the drive you're recovering."
+msgstr ""
+"Foundling bouwt de video opnieuw op uit wat er is opgenomen. De gerepareerde "
+"kopie wordt bij je herstelde bestanden opgeslagen, nooit op de schijf "
+"waarvan je herstelt."
+
+#: src/view.rs:1219
+#, rust-format
+msgid "{name} · {percent}"
+msgstr "{name} · {percent}"
+
+#: src/view.rs:1231
+msgid ""
+"Its timing comes from the video you chose. Check that it plays as you expect."
+msgstr ""
+"De timing komt van de video die je koos. Controleer of hij afspeelt zoals je "
+"verwacht."
+
+#: src/view.rs:1238
+#, rust-format
+msgid "Saved as “{file}”, with your recovered files:"
+msgstr "Opgeslagen als “{file}”, bij je herstelde bestanden:"
+
+#: src/view.rs:1245
+msgid "Repair stopped"
+msgstr "Reparatie gestopt"
+
+#: src/view.rs:1256
+#, rust-format
+msgid "Repaired {n} of {total} video before you stopped."
+msgid_plural "Repaired {n} of {total} videos before you stopped."
+msgstr[0] "{n} van {total} video gerepareerd voordat je stopte."
+msgstr[1] "{n} van {total} video's gerepareerd voordat je stopte."
+
+#: src/view.rs:1263
+#, rust-format
+msgid "Repaired all {n} video."
+msgid_plural "Repaired all {n} videos."
+msgstr[0] "{n} video gerepareerd."
+msgstr[1] "Alle {n} video's gerepareerd."
+
+#: src/view.rs:1274
+msgid ""
+"Their timing comes from the video you chose. Check that they play as you "
+"expect."
+msgstr ""
+"De timing komt uit de video die je koos. Controleer of ze afspelen zoals je "
+"verwacht."
+
+#: src/view.rs:1283
+msgid "Saved in the folder with your recovered files:"
+msgstr "Opgeslagen in de map met je herstelde bestanden:"
+
+#: src/view.rs:1292 src/view.rs:1298
+msgid "The videos couldn't be repaired"
+msgstr "De video's konden niet worden gerepareerd"
+
+#: src/view.rs:1300
+msgid ""
+"There's nowhere to save the repaired copies. Plug in another drive or USB "
+"stick with enough free space, then try again."
+msgstr ""
+"Er is nergens ruimte om de gerepareerde kopieën op te slaan. Sluit een "
+"andere schijf of USB-stick aan met genoeg vrije ruimte en probeer het dan "
+"opnieuw."
+
+#: src/view.rs:1302
+msgid ""
+"There's nowhere to save the repaired copy. Plug in another drive or USB "
+"stick with enough free space, then try again."
+msgstr ""
+"Er is geen plek om de gerepareerde kopie op te slaan. Sluit een andere "
+"schijf of USB-stick met genoeg vrije ruimte aan en probeer het opnieuw."
+
+#: src/view.rs:1333
+msgid "You can take the card out now"
+msgstr "Je kunt de kaart er nu uithalen"
+
+#: src/view.rs:1333
+msgid "Foundling ejected the card safely."
+msgstr "Foundling heeft de kaart veilig uitgeworpen."
+
+#: src/view.rs:1334
+msgid "You can unplug the stick now"
+msgstr "Je kunt de stick nu loskoppelen"
+
+#: src/view.rs:1334
+msgid "Foundling ejected the stick safely."
+msgstr "Foundling heeft de stick veilig uitgeworpen."
+
+#: src/view.rs:1335
+msgid "You can unplug the drive now"
+msgstr "Je kunt de schijf nu loskoppelen"
+
+#: src/view.rs:1335
+msgid "Foundling ejected the drive safely."
+msgstr "Foundling heeft de schijf veilig uitgeworpen."
+
+#: src/view.rs:1340
+msgid "The card stays protected for now"
+msgstr "De kaart blijft voorlopig beschermd"
+
+#: src/view.rs:1341
+msgid ""
+"It goes back to normal when you start over or close Foundling. Erasing stays "
+"blocked until you take it out. Before you use the card again, check the "
+"recovered files."
+msgstr ""
+"Alles wordt weer normaal als je opnieuw begint of Foundling sluit. Wissen "
+"blijft geblokkeerd totdat je hem eruit haalt. Controleer de herstelde "
+"bestanden voordat je de kaart weer gebruikt."
+
+#: src/view.rs:1344
+msgid "The stick stays protected for now"
+msgstr "De stick blijft voorlopig beschermd"
+
+#: src/view.rs:1345
+msgid ""
+"It goes back to normal when you start over or close Foundling. Erasing stays "
+"blocked until you unplug it. Before you use the stick again, check the "
+"recovered files."
+msgstr ""
+"Alles wordt weer normaal als je opnieuw begint of Foundling sluit. Wissen "
+"blijft geblokkeerd totdat je hem loskoppelt. Controleer de herstelde "
+"bestanden voordat je de stick weer gebruikt."
+
+#: src/view.rs:1348
+msgid "The drive stays protected for now"
+msgstr "De schijf blijft voorlopig beschermd"
+
+#: src/view.rs:1349
+msgid ""
+"It goes back to normal when you start over or close Foundling. Erasing stays "
+"blocked until you unplug it. Before you use the drive again, check the "
+"recovered files."
+msgstr ""
+"Alles wordt weer normaal als je opnieuw begint of Foundling sluit. Wissen "
+"blijft geblokkeerd totdat je hem loskoppelt. Controleer de herstelde "
+"bestanden voordat je de schijf weer gebruikt."
+
+#: src/view.rs:1355
+msgid "The card wasn't changed"
+msgstr "De kaart is niet veranderd"
+
+#: src/view.rs:1356
+msgid ""
+"Before you use the card again, check the recovered files. Anything new saved "
+"to it can cover what's left."
+msgstr ""
+"Controleer de herstelde bestanden voordat je de kaart weer gebruikt. Alles "
+"wat je er nieuw op zet, kan overschrijven wat er nog over is."
+
+#: src/view.rs:1359
+msgid "The stick wasn't changed"
+msgstr "De stick is niet veranderd"
+
+#: src/view.rs:1360
+msgid ""
+"Before you use the stick again, check the recovered files. Anything new "
+"saved to it can cover what's left."
+msgstr ""
+"Controleer de herstelde bestanden voordat je de stick weer gebruikt. Alles "
+"wat je er nieuw op zet, kan overschrijven wat er nog over is."
+
+#: src/view.rs:1363
+msgid "The drive wasn't changed"
+msgstr "De schijf is niet veranderd"
+
+#: src/view.rs:1364
+msgid ""
+"Before you use the drive again, check the recovered files. Anything new "
+"saved to it can cover what's left."
+msgstr ""
+"Controleer de herstelde bestanden voordat je de schijf weer gebruikt. Alles "
+"wat je er nieuw op zet, kan overschrijven wat er nog over is."
+
+#: src/view.rs:1374
+msgid "The copy was saved as a disk image file."
+msgstr "De kopie is opgeslagen als schijfkopiebestand."
+
+#: src/view.rs:1376
+#, rust-format
+msgid "The copy was saved as a disk image on {target}."
+msgstr "De kopie is opgeslagen als schijfkopie op {target}."
+
+#: src/view.rs:1380 src/view.rs:1472
+#, rust-format
+msgid "{size} couldn't be read; files there may be damaged."
+msgstr ""
+"{size} kon niet worden gelezen; bestanden daar zijn mogelijk beschadigd."
+
+#: src/view.rs:1385
+msgid "Drive copy is ready"
+msgstr "Schijfkopie is klaar"
+
+#: src/view.rs:1402
+#, rust-format
+msgid "Saved {saved} of {n} file before you stopped"
+msgid_plural "Saved {saved} of {n} files before you stopped"
+msgstr[0] "{saved} van {n} bestand opgeslagen voordat je stopte"
+msgstr[1] "{saved} van {n} bestanden opgeslagen voordat je stopte"
+
+#: src/view.rs:1408
+msgid "Nothing could be saved"
+msgstr "Er kon niets worden opgeslagen"
+
+#: src/view.rs:1409
+#, rust-format
+msgid "{n} file is safe"
+msgid_plural "{n} files are safe"
+msgstr[0] "{n} bestand is veilig"
+msgstr[1] "{n} bestanden zijn veilig"
+
+#: src/view.rs:1412
+msgid "They're in a new folder."
+msgstr "Ze staan in een nieuwe map."
+
+#: src/view.rs:1414
+#, rust-format
+msgid "They're in a new folder on {target}."
+msgstr "Ze staan in een nieuwe map op {target}."
+
+#: src/view.rs:1417
+#, rust-format
+msgid ""
+"{n} file may be damaged; it's saved anyway, in case part of it is all you "
+"need."
+msgid_plural ""
+"{n} files may be damaged; they're saved anyway, in case part of them is all "
+"you need."
+msgstr[0] ""
+"{n} bestand is mogelijk beschadigd; het is toch opgeslagen, voor het geval "
+"je alleen een deel ervan nodig hebt."
+msgstr[1] ""
+"{n} bestanden zijn mogelijk beschadigd; ze zijn toch opgeslagen, voor het "
+"geval je alleen een deel ervan nodig hebt."
+
+#: src/view.rs:1423
+#, rust-format
+msgid "{saved} {damaged}"
+msgstr "{saved} {damaged}"
+
+#: src/view.rs:1432
+#, rust-format
+msgid "{name} ({reason})"
+msgstr "{name} ({reason})"
+
+#: src/view.rs:1437
+#, rust-format
+msgid "{n} file couldn't be saved: {list}, and {more} more."
+msgid_plural "{n} files couldn't be saved: {list}, and {more} more."
+msgstr[0] "{n} bestand kon niet worden opgeslagen: {list} en nog {more}."
+msgstr[1] "{n} bestanden konden niet worden opgeslagen: {list} en nog {more}."
+
+#: src/view.rs:1444
+#, rust-format
+msgid "{n} file couldn't be saved: {list}."
+msgid_plural "{n} files couldn't be saved: {list}."
+msgstr[0] "{n} bestand kon niet worden opgeslagen: {list}."
+msgstr[1] "{n} bestanden konden niet worden opgeslagen: {list}."
+
+#: src/view.rs:1453
+#, rust-format
+msgid "{failed} {hint}"
+msgstr "{failed} {hint}"
+
+#: src/view.rs:1459 src/view.rs:1505
+msgid ""
+"On Windows, Controlled Folder Access (Ransomware protection in Windows "
+"Security) can block saving to your home folder. Save to another drive, or "
+"allow Foundling in Windows Security."
+msgstr ""
+"Onder Windows kan Gecontroleerde maptoegang (Ransomware-bescherming in "
+"Windows-beveiliging) het opslaan in je persoonlijke map blokkeren. Sla op "
+"een andere schijf op, of sta Foundling toe in Windows-beveiliging."
+
+#: src/view.rs:1499
+msgid ""
+"On a Mac, Foundling may also need Full Disk Access in System Settings → "
+"Privacy & Security before macOS lets it read this drive or save there."
+msgstr ""
+"Op een Mac heeft Foundling mogelijk ook Volledige schijftoegang nodig onder "
+"Systeeminstellingen → Privacy en beveiliging voordat macOS deze schijf laat "
+"lezen of daar laat opslaan."
+
+#: src/view.rs:1506
+msgid "Open Windows Security"
+msgstr "Windows-beveiliging openen"
+
+#: src/view.rs:1514
+msgid ""
+"Without permission, Foundling can still read the drive, but it can't block "
+"erasing (TRIM) or make the drive read-only. On a card or hard drive that's "
+"usually fine. On an SSD, deleted files may vanish while you search."
+msgstr ""
+"Zonder toestemming kan Foundling de schijf nog steeds lezen, maar kan het "
+"wissen (TRIM) niet blokkeren en de schijf niet alleen-lezen maken. Op een "
+"kaart of harde schijf is dat meestal geen probleem. Op een SSD kunnen "
+"verwijderde bestanden verdwijnen terwijl je zoekt."
+
+#: src/view.rs:1518
+msgid "Search without full protection?"
+msgstr "Zoeken zonder volledige bescherming?"
+
+#: src/view.rs:1521
+msgid "Foundling couldn't get permission"
+msgstr "Foundling kreeg geen toestemming"
+
+#: src/view.rs:1522
+#, rust-format
+msgid "The part of Foundling that protects drives didn't start. {effect}"
+msgstr ""
+"Het onderdeel van Foundling dat schijven beschermt, is niet gestart. {effect}"

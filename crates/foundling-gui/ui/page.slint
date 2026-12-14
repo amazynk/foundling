@@ -1,0 +1,98 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Ui } from "state.slint";
+import { Banner, Label, Btn, FocusProbe } from "widgets.slint";
+
+// A scrolling screen with a comfortable reading width.
+export component Page inherits ScrollView {
+    in property <length> content-max: 700px;
+    in property <length> top-space: clamp((self.height - 480px) * 0.14, 24px, 52px);
+    in property <length> gap: 22px;
+    property <length> gutter: self.width < 640px ? 18px : 32px;
+    content-width: max(self.visible-width, column.min-width + 2 * gutter);
+    content-height: top-space + column.preferred-height + 32px;
+    // The area on screen, for the keyboard tour (see `FocusProbe`).
+    property <Point> probe: self.absolute-position;
+    property <length> probe-width: self.visible-width;
+    property <length> probe-height: self.visible-height;
+    function report-bounds() {
+        FocusProbe.view-x = self.probe.x;
+        FocusProbe.view-y = self.probe.y;
+        FocusProbe.view-width = self.probe-width;
+        FocusProbe.view-height = self.probe-height;
+    }
+    changed probe => { report-bounds(); }
+    changed probe-width => { report-bounds(); }
+    changed probe-height => { report-bounds(); }
+    init => { report-bounds(); }
+    column := VerticalLayout {
+        x: (root.content-width - self.width) / 2;
+        y: root.top-space;
+        width: min(root.content-max, root.content-width - 2 * root.gutter);
+        height: self.preferred-height;
+        spacing: root.gap;
+        alignment: start;
+        if Ui.error != "": Banner {
+            kind: 3;
+            accessible-label: Ui.error;
+            accessible-live-region: assertive;
+            HorizontalLayout {
+                padding: 12px;
+                spacing: 12px;
+                VerticalLayout {
+                    spacing: 4px;
+                    horizontal-stretch: 1;
+                    Label {
+                        text: Ui.error;
+                        accessible-role: AccessibleRole.text;
+                    }
+                    if Ui.error-hint != "": Label {
+                        text: Ui.error-hint;
+                        font-size: Theme.small;
+                    }
+                }
+                if Ui.error-action != "": Btn {
+                    text: Ui.error-action;
+                    compact: true;
+                    clicked => {
+                        Ui.act("error-action", 0);
+                    }
+                }
+                Btn {
+                    text: @tr("Dismiss");
+                    kind: 0;
+                    compact: true;
+                    clicked => {
+                        Ui.act("dismiss-error", 0);
+                    }
+                }
+            }
+        }
+        @children
+    }
+}
+
+// A row of buttons at the bottom of a screen.
+export component Actions inherits HorizontalLayout {
+    spacing: 10px;
+    alignment: start;
+}
+
+// The buttons at the bottom of a long screen. Stays in view while the page
+// above it scrolls.
+export component ActionBar inherits VerticalLayout {
+    vertical-stretch: 0;
+    Rectangle {
+        height: 1px;
+        background: Theme.line;
+    }
+    HorizontalLayout {
+        padding-left: max(18px, (self.width - 700px) / 2);
+        padding-right: self.padding-left;
+        padding-top: 14px;
+        padding-bottom: 14px;
+        spacing: 10px;
+        alignment: end;
+        @children
+    }
+}

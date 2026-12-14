@@ -1,0 +1,4 @@
+[toolchain]
+# Pinned nightly. Bump deliberately (see docs/architecture.md, "Nightly policy").
+channel = "nightly-2026-11-06"
+components = ["rustfmt", "clippy", "rust-src"]

@@ -1,0 +1,943 @@
+// What happened → Drive → Plan.
+
+import { Theme } from "theme.slint";
+import { Ui } from "state.slint";
+import { Page, Actions, ActionBar } from "page.slint";
+import { Header, Heading, Label, Hint, Btn, Link, Tag, Check, DriveIcon, Gauge, Panel, Banner, Clickable, Modal } from "widgets.slint";
+
+// One shared outline makes this a single choice, with a separate focus
+// ring inside each row. Numbers on the right correspond to keyboard keys.
+component AnswerList inherits Panel {
+    border-radius: 11px;
+    VerticalLayout {
+        padding: 1px;
+        @children
+    }
+}
+
+component AnswerRow inherits Rectangle {
+    in property <int> index;
+    in property <string> title;
+    in property <string> sub;
+    in property <bool> selected;
+    in property <bool> multi;
+    in property <bool> tab-stop: true;
+    out property <bool> has-focus: c.has-focus;
+    callback picked(pointer: bool);
+
+    min-height: sub != "" ? 80px : 66px;
+    border-top-left-radius: index == 0 ? 10px : 0px;
+    border-top-right-radius: self.border-top-left-radius;
+    border-bottom-left-radius: index == 3 ? 10px : 0px;
+    border-bottom-right-radius: self.border-bottom-left-radius;
+    background: selected || c.pressed ? Theme.accent-soft : c.hover ? Theme.surface : transparent;
+    accessible-label: title;
+    accessible-description: sub;
+    accessible-checkable: true;
+    accessible-checked: selected;
+    accessible-action-default => { root.picked(false); }
+
+    public function focus-me() { c.focus-kbd(); }
+    public function focus-quietly() { c.focus-quietly(); }
+
+    if index != 0: Rectangle {
+        y: 0;
+        height: 1px;
+        background: Theme.line;
+    }
+    HorizontalLayout {
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-top: 13px;
+        padding-bottom: 13px;
+        spacing: 18px;
+        VerticalLayout {
+            alignment: center;
+            if Ui.question == 0 || multi: Image {
+                width: 25px;
+                height: 25px;
+                colorize: Theme.accent;
+                source: multi
+                    ? [@image-url("icons/photo.svg"), @image-url("icons/video.svg"), @image-url("icons/document.svg"), @image-url("icons/files.svg")][root.index]
+                    : [@image-url("icons/trash.svg"), @image-url("icons/format.svg"), @image-url("icons/unreadable.svg"), @image-url("icons/help.svg")][root.index];
+                accessible-role: none;
+            }
+            if Ui.question != 0 && !multi: Rectangle {
+                width: 18px;
+                height: 18px;
+                border-radius: 9px;
+                border-width: selected ? 5px : 1.5px;
+                border-color: selected || c.hover ? Theme.accent : Theme.muted;
+                background: Theme.window;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 3px;
+            horizontal-stretch: 1;
+            Label {
+                text: root.title;
+                font-weight: 700;
+                font-size: 17px;
+                accessible-role: none;
+            }
+            if root.sub != "": Hint {
+                text: root.sub;
+                font-size: 14px;
+                accessible-role: none;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 24px;
+                height: 24px;
+                border-radius: 5px;
+                border-width: selected ? 0px : 1px;
+                border-color: multi ? Theme.muted : Theme.line;
+                background: selected ? Theme.accent : Theme.window;
+                if !selected: Text {
+                    text: root.index + 1;
+                    color: Theme.muted;
+                    font-size: Theme.small;
+                    accessible-role: none;
+                }
+                if selected: Image {
+                    source: @image-url("icons/check.svg");
+                    width: 18px;
+                    height: 18px;
+                    colorize: Theme.accent-ink;
+                    accessible-role: none;
+                }
+            }
+        }
+    }
+    c := Clickable {
+        radius: 9px;
+        ring-offset: -2px;
+        tab-stop: root.tab-stop;
+        enter-is-click: false;
+        clicked => { root.picked(c.by-pointer); }
+    }
+}
+
+component RadioAnswer inherits AnswerRow {
+    accessible-role: radio-button;
+}
+
+component TickAnswer inherits AnswerRow {
+    multi: true;
+    accessible-role: checkbox;
+}
+
+// Four answers to pick one of. Arrows move the choice (and focus), 1–4
+// pick directly. Only one Tab stop: the chosen answer, or the first.
+component PickOne inherits FocusScope {
+    in property <int> question;
+    in property <string> label;
+    in property <string> description;
+    in property <[string]> titles;
+    in property <[string]> subs;
+    in property <int> chosen;
+    callback pick(index: int, pointer: bool);
+    focus-on-click: false;
+    focus-on-tab-navigation: false;
+    property <int> focused: a0.has-focus ? 0 : a1.has-focus ? 1 : a2.has-focus ? 2 : a3.has-focus ? 3 : -1;
+    property <int> stop: max(chosen, 0);
+    // Back from a sheet (Get help, Community).
+    property <int> overlay: Ui.overlay;
+
+    function focus-answer(i: int, quietly: bool) {
+        if i == 0 { if quietly { a0.focus-quietly(); } else { a0.focus-me(); } }
+        if i == 1 { if quietly { a1.focus-quietly(); } else { a1.focus-me(); } }
+        if i == 2 { if quietly { a2.focus-quietly(); } else { a2.focus-me(); } }
+        if i == 3 { if quietly { a3.focus-quietly(); } else { a3.focus-me(); } }
+    }
+    // Focus follows each new question, so keys and screen readers do too.
+    function focus-question() { focus-answer(stop, true); }
+    init => { focus-question(); }
+    changed question => { focus-question(); }
+    changed overlay => { if overlay == 0 { focus-question(); } }
+
+    key-pressed(e) => {
+        if e.modifiers.control || e.modifiers.alt || e.modifiers.meta {
+            return reject;
+        }
+        let digit = e.text == "1" ? 0 : e.text == "2" ? 1 : e.text == "3" ? 2 : e.text == "4" ? 3 : -1;
+        if digit >= 0 {
+            root.pick(digit, false);
+            focus-answer(digit, false);
+            return accept;
+        }
+        let step = e.text == Key.DownArrow || e.text == Key.RightArrow ? 1
+            : e.text == Key.UpArrow || e.text == Key.LeftArrow ? -1 : 0;
+        if step != 0 {
+            let from = focused >= 0 ? focused : chosen;
+            let next = from < 0 ? 0 : mod(from + step + 4, 4);
+            root.pick(next, false);
+            focus-answer(next, false);
+            return accept;
+        }
+        return reject;
+    }
+
+    AnswerList {
+        accessible-role: radio-group;
+        accessible-label: root.label;
+        accessible-description: root.description;
+        a0 := RadioAnswer {
+            index: 0;
+            title: root.titles[0];
+            sub: root.subs[0];
+            selected: root.chosen == 0;
+            tab-stop: root.stop == 0;
+            picked(p) => { root.pick(0, p); }
+        }
+        a1 := RadioAnswer {
+            index: 1;
+            title: root.titles[1];
+            sub: root.subs[1];
+            selected: root.chosen == 1;
+            tab-stop: root.stop == 1;
+            picked(p) => { root.pick(1, p); }
+        }
+        a2 := RadioAnswer {
+            index: 2;
+            title: root.titles[2];
+            sub: root.subs[2];
+            selected: root.chosen == 2;
+            tab-stop: root.stop == 2;
+            picked(p) => { root.pick(2, p); }
+        }
+        a3 := RadioAnswer {
+            index: 3;
+            title: root.titles[3];
+            sub: root.subs[3];
+            selected: root.chosen == 3;
+            tab-stop: root.stop == 3;
+            picked(p) => { root.pick(3, p); }
+        }
+    }
+}
+
+// Four tick boxes, pick any. Arrows move focus, Space or 1–4 tick.
+component PickAny inherits FocusScope {
+    in property <string> label;
+    in property <string> description;
+    in property <[string]> titles;
+    in property <[bool]> ticked;
+    callback pick(index: int);
+    focus-on-click: false;
+    focus-on-tab-navigation: false;
+    property <int> focused: a0.has-focus ? 0 : a1.has-focus ? 1 : a2.has-focus ? 2 : a3.has-focus ? 3 : -1;
+    property <int> overlay: Ui.overlay;
+
+    function focus-answer(i: int, quietly: bool) {
+        if i == 0 { if quietly { a0.focus-quietly(); } else { a0.focus-me(); } }
+        if i == 1 { if quietly { a1.focus-quietly(); } else { a1.focus-me(); } }
+        if i == 2 { if quietly { a2.focus-quietly(); } else { a2.focus-me(); } }
+        if i == 3 { if quietly { a3.focus-quietly(); } else { a3.focus-me(); } }
+    }
+    init => { focus-answer(0, true); }
+    changed overlay => { if overlay == 0 { focus-answer(0, true); } }
+
+    key-pressed(e) => {
+        if e.modifiers.control || e.modifiers.alt || e.modifiers.meta {
+            return reject;
+        }
+        let digit = e.text == "1" ? 0 : e.text == "2" ? 1 : e.text == "3" ? 2 : e.text == "4" ? 3 : -1;
+        if digit >= 0 {
+            root.pick(digit);
+            focus-answer(digit, false);
+            return accept;
+        }
+        let step = e.text == Key.DownArrow || e.text == Key.RightArrow ? 1
+            : e.text == Key.UpArrow || e.text == Key.LeftArrow ? -1 : 0;
+        if step != 0 {
+            focus-answer(focused < 0 ? 0 : mod(focused + step + 4, 4), false);
+            return accept;
+        }
+        return reject;
+    }
+
+    AnswerList {
+        accessible-role: groupbox;
+        accessible-label: root.label;
+        accessible-description: root.description;
+        a0 := TickAnswer {
+            index: 0;
+            title: root.titles[0];
+            selected: root.ticked[0];
+            picked => { root.pick(0); }
+        }
+        a1 := TickAnswer {
+            index: 1;
+            title: root.titles[1];
+            selected: root.ticked[1];
+            picked => { root.pick(1); }
+        }
+        a2 := TickAnswer {
+            index: 2;
+            title: root.titles[2];
+            selected: root.ticked[2];
+            picked => { root.pick(2); }
+        }
+        a3 := TickAnswer {
+            index: 3;
+            title: root.titles[3];
+            selected: root.ticked[3];
+            picked => { root.pick(3); }
+        }
+    }
+}
+
+// "What happened?", one question at a time. A click on a pick-one answer
+// moves on by itself a moment later. Keys never do, so nobody is rushed:
+// arrows or 1–4 pick, Enter continues, Escape, Alt+Left or Cmd+[ goes back.
+export component HappenedScreen inherits VerticalLayout {
+    property <int> q: Ui.question;
+    property <string> question: q == 0 ? @tr("What happened to the files?")
+        : q == 1 ? @tr("Has anything been saved to it since?")
+        : q == 2 ? @tr("When did it happen?")
+        : @tr("What matters most?");
+    property <string> explain: q == 0 ? @tr("Your answer helps Foundling decide where to look first. The scan hasn’t started yet.")
+        : q == 1 ? @tr("New files can land exactly where the lost ones were, so this changes how Foundling searches.")
+        : q == 2 ? @tr("Roughly is fine. It helps judge the chances, more so if you're not sure what was saved since.")
+        : @tr("Pick any. Foundling searches for these and selects them for saving. Not sure? Pick Everything.");
+
+    keys := FocusScope {
+        focus-on-click: false;
+        focus-on-tab-navigation: false;
+        key-pressed(e) => {
+            if e.text == Key.Escape
+                || (e.modifiers.alt && e.text == Key.LeftArrow)
+                || (e.modifiers.control && !e.modifiers.alt && e.text == "[")
+            {
+                if Ui.q-number > 1 {
+                    Ui.act("prev-question", 0);
+                    return accept;
+                }
+                return reject;
+            }
+            if e.text == Key.Return && !e.modifiers.control && !e.modifiers.alt && !e.modifiers.meta {
+                if Ui.q-answered {
+                    Ui.act("next-question", 0);
+                }
+                return accept;
+            }
+            return reject;
+        }
+
+        page := Page {
+            content-max: 624px;
+            top-space: clamp((self.height - 540px) * 0.37, 22px, 136px);
+            gap: 24px;
+            HorizontalLayout {
+                spacing: 20px;
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 8px;
+                    horizontal-stretch: 1;
+                    Text {
+                        text: @tr("Question {} of {}", Ui.q-number, Ui.q-count);
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: Theme.accent;
+                        accessible-role: text;
+                    }
+                    Heading { text: question; }
+                    Label { text: explain; color: Theme.muted; }
+                }
+                if q == 0 && page.width >= 604px && page.height >= 620px: Image {
+                    source: @image-url("icons/memories.svg");
+                    width: 140px;
+                    height: 112px;
+                    accessible-role: none;
+                }
+            }
+            if q != 3: PickOne {
+                question: q;
+                label: question;
+                description: explain;
+                chosen: q == 0 ? Ui.what : q == 1 ? Ui.used : Ui.when;
+                titles: q == 0 ? [@tr("I deleted files"), @tr("I formatted a drive or card"), @tr("The drive won’t open"), @tr("I'm not sure")]
+                    : q == 1 ? [@tr("No"), @tr("A little"), @tr("A lot"), @tr("Not sure")]
+                    : [@tr("Today"), @tr("This week"), @tr("This month"), @tr("Longer ago")];
+                subs: q == 0 ? [@tr("I deleted them by mistake or emptied the trash"), @tr("This includes formatting it on a camera or phone"), @tr("It looks empty or asks me to format it"), @tr("I don’t know why the files are missing")]
+                    : q == 1 ? [@tr("Nothing new went on it"), @tr("A few new photos or files"), @tr("Kept using it as normal"), @tr("That's fine, we'll go by when it happened")]
+                    : ["", "", "", ""];
+                pick(i, pointer) => {
+                    Ui.act(q == 0 ? "what" : q == 1 ? "used" : "when", i);
+                    if pointer {
+                        Ui.act("auto-next", 0);
+                    }
+                }
+            }
+            if q == 3: PickAny {
+                label: question;
+                description: explain;
+                titles: [@tr("Photos"), @tr("Videos"), @tr("Documents"), @tr("Everything")];
+                ticked: Ui.matters;
+                pick(i) => { Ui.act("matters", i); }
+            }
+            HorizontalLayout {
+                spacing: 12px;
+                if q == 0: Rectangle {
+                    horizontal-stretch: 0;
+                    border-radius: 5px;
+                    background: phone.hover ? Theme.surface : transparent;
+                    accessible-role: button;
+                    accessible-label: @tr("The files were on a phone or tablet");
+                    accessible-action-default => { Ui.act("on-phone", 0); }
+                    HorizontalLayout {
+                        spacing: 7px;
+                        alignment: start;
+                        VerticalLayout {
+                            alignment: center;
+                            Image {
+                                width: 18px;
+                                height: 18px;
+                                source: @image-url("icons/phone.svg");
+                                colorize: Theme.accent;
+                            }
+                        }
+                        Label {
+                            text: @tr("The files were on a phone or tablet");
+                            color: Theme.accent;
+                            font-size: 14px;
+                            accessible-role: none;
+                        }
+                    }
+                    phone := Clickable {
+                        radius: 4px;
+                        clicked => { Ui.act("on-phone", 0); }
+                    }
+                }
+                if Ui.q-number > 1: Btn {
+                    text: @tr("Back");
+                    clicked => { Ui.act("prev-question", 0); }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                Btn {
+                    text: @tr("Continue");
+                    kind: 2;
+                    forward: true;
+                    enabled: Ui.q-answered;
+                    accessible-description: Ui.q-answered ? "" : @tr("Pick an answer to continue.");
+                    clicked => { Ui.act("next-question", 0); }
+                }
+            }
+        }
+    }
+}
+
+export component DriveCard inherits Rectangle {
+    in property <string> name;
+    in property <string> detail;
+    in property <int> icon;
+    in property <string> tag;
+    in property <int> tone;
+    in property <string> health;
+    in property <int> health-tone;
+    in property <string> health-note;
+    in property <bool> selected;
+    in property <bool> enabled: true;
+    callback clicked();
+    border-radius: Theme.radius;
+    border-width: selected ? 2px : 1px;
+    border-color: selected ? Theme.accent : Theme.line;
+    background: selected ? Theme.accent-soft : c.hover && enabled ? Theme.surface : Theme.window;
+    accessible-role: radio-button;
+    accessible-label: name;
+    accessible-description: health-note != "" ? detail + ". " + health + ": " + health-note : detail;
+    accessible-checkable: true;
+    accessible-checked: selected;
+    accessible-enabled: enabled;
+    accessible-action-default => { if enabled { clicked(); } }
+    HorizontalLayout {
+        padding: 12px;
+        padding-left: 14px;
+        padding-right: 14px;
+        spacing: 14px;
+        DriveIcon { icon: root.icon; colorize: selected ? Theme.accent : Theme.muted; opacity: enabled ? 1 : 0.62; }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            horizontal-stretch: 1;
+            Text {
+                text: name;
+                font-size: 16px;
+                font-weight: 700;
+                color: Theme.ink;
+                opacity: enabled ? 1 : 0.62;
+                wrap: word-wrap;
+            }
+            Text {
+                text: detail;
+                font-size: Theme.small;
+                color: Theme.muted;
+                wrap: word-wrap;
+            }
+            if health-note != "": Text {
+                text: health-note;
+                font-size: Theme.small;
+                color: Theme.tone-fg(health-tone);
+                wrap: word-wrap;
+            }
+        }
+        if tag != "" || health != "": VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            spacing: 4px;
+            if health != "": HorizontalLayout {
+                alignment: end;
+                Tag { text: health; tone: health-tone; }
+            }
+            if tag != "": HorizontalLayout {
+                alignment: end;
+                Tag { text: tag; tone: tone; }
+            }
+        }
+    }
+    c := Clickable {
+        enabled: root.enabled;
+        radius: Theme.radius;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component DriveScreen inherits VerticalLayout {
+    Page {
+    Header {
+        title: Ui.image-only-mode ? @tr("Which drive do you want to copy?") : @tr("Which drive were the files on?");
+        text: Ui.image-only-mode
+            ? @tr("Foundling will read it once into a disk image file on another drive, without changing the original.")
+            : @tr("Plug it in if you haven't yet. It shows up here by itself.");
+    }
+    VerticalLayout {
+        spacing: 10px;
+        accessible-role: radio-group;
+        accessible-label: @tr("Drives");
+        for d[i] in Ui.drives: VerticalLayout {
+            if !d.system: DriveCard {
+                name: d.name;
+                detail: d.detail;
+                icon: d.icon;
+                tag: d.tag;
+                tone: d.tone;
+                health: d.health;
+                health-tone: d.health-tone;
+                health-note: d.health-note;
+                selected: d.selected;
+                clicked => { Ui.act("pick-drive", i); }
+            }
+            if d.system: Rectangle {
+                border-radius: Theme.radius;
+                border-width: 1px;
+                border-color: Theme.line;
+                accessible-role: groupbox;
+                accessible-label: @tr("{}, not available", d.name);
+                VerticalLayout {
+                    padding: 12px;
+                    padding-left: 14px;
+                    padding-right: 14px;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        spacing: 14px;
+                        DriveIcon { icon: d.icon; opacity: 0.62; }
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            horizontal-stretch: 1;
+                            Text { text: d.name; font-size: 16px; font-weight: 700; color: Theme.ink; opacity: 0.62; wrap: word-wrap; }
+                            Text { text: d.detail; font-size: Theme.small; color: Theme.muted; wrap: word-wrap; }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            horizontal-stretch: 0;
+                            Link {
+                                text: Ui.why-open ? @tr("Hide") : @tr("What can I do?");
+                                clicked => { Ui.why-open = !Ui.why-open; }
+                            }
+                        }
+                    }
+                    if Ui.why-open: Label { text: Ui.system-why; font-size: Theme.small; }
+                    if Ui.why-open: Label { text: @tr("Shut it down now. Then connect the drive to another computer, or boot this one from a Linux live USB and run Foundling from there."); font-size: Theme.small; font-weight: 700; }
+                }
+            }
+        }
+        if Ui.no-pickable: Banner {
+            kind: 2;
+            VerticalLayout {
+                padding: 14px;
+                spacing: 4px;
+                Text { text: Ui.drives.length == 0 ? @tr("Looking for drives…") : @tr("No other drives yet"); font-weight: 700; color: Theme.ink; font-size: Theme.body; }
+                Label { text: @tr("Plug in the card or drive the files were on. A memory card needs a card reader. If it doesn't show up, try another port or reader."); color: Theme.muted; font-size: Theme.small; }
+            }
+        }
+    }
+    // A disk image, a NAS image folder, or a virtual machine's disk.
+    if !Ui.image-only-mode: VerticalLayout {
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 12px;
+            alignment: start;
+            Btn {
+                text: Ui.opening-image ? @tr("Opening…") : @tr("Open a disk image…");
+                compact: true;
+                enabled: !Ui.opening-image;
+                clicked => { Ui.act("open-image", 0); }
+            }
+            Btn {
+                text: @tr("Open a NAS image folder…");
+                compact: true;
+                enabled: !Ui.opening-image;
+                clicked => { Ui.act("open-image-folder", 0); }
+            }
+            VerticalLayout {
+                alignment: center;
+                Link {
+                    text: Ui.image-typing ? @tr("Hide") : @tr("Type its path instead");
+                    clicked => { Ui.image-typing = !Ui.image-typing; }
+                }
+            }
+        }
+        Hint { text: @tr("A copy of a drive made earlier, a multi-disk NAS folder, or a virtual machine's disk: raw images, VHD, VHDX, VMDK, QCOW2, VDI, E01, DMG, split .001 files and more."); }
+        if Ui.image-typing: HorizontalLayout {
+            spacing: 8px;
+            Rectangle {
+                horizontal-stretch: 1;
+                height: 36px;
+                border-radius: 8px;
+                border-width: path-field.has-focus ? 2px : 1px;
+                border-color: path-field.has-focus ? Theme.accent : Theme.line;
+                background: Theme.surface;
+                path-field := TextInput {
+                    x: 12px;
+                    width: parent.width - 24px;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    single-line: true;
+                    text <=> Ui.image-path;
+                    font-size: Theme.small;
+                    color: Theme.ink;
+                    selection-background-color: Theme.accent-soft;
+                    selection-foreground-color: Theme.ink;
+                    accessible-role: text-input;
+                    accessible-label: @tr("Path of the disk image");
+                    // Not reachable behind a sheet.
+                    enabled: !Modal.open;
+                    init => { self.focus(); }
+                    accepted => { Ui.act("open-typed-image", 0); }
+                }
+                if path-field.text == "": Text {
+                    x: 12px;
+                    width: parent.width - 24px;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    text: @tr("For example /home/you/Old laptop.vhdx");
+                    color: Theme.muted;
+                    font-size: Theme.small;
+                    accessible-role: none;
+                }
+            }
+            Btn {
+                text: @tr("Open");
+                compact: true;
+                enabled: Ui.image-path != "" && !Ui.opening-image;
+                clicked => { Ui.act("open-typed-image", 0); }
+            }
+        }
+    }
+    // Phones: why they aren't listed, and what to do instead.
+    Rectangle {
+        border-radius: Theme.radius;
+        border-width: 1px;
+        border-color: Ui.phone-detected ? Theme.accent : Theme.line;
+        background: Ui.phone-detected ? Theme.accent-soft : transparent;
+        accessible-role: groupbox;
+        accessible-label: Ui.phone-title;
+        VerticalLayout {
+            padding: 12px;
+            padding-left: 14px;
+            spacing: 8px;
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                if Ui.phone-likely: Text { text: Ui.phone-title; font-weight: 700; color: Theme.ink; font-size: Theme.body; wrap: word-wrap; horizontal-stretch: 1; }
+                if !Ui.phone-likely: Hint { text: Ui.phone-title; horizontal-stretch: 1; }
+                if !Ui.phone-likely: Link {
+                    text: Ui.phones-open ? @tr("Hide") : @tr("Why, and what to try instead");
+                    clicked => { Ui.phones-open = !Ui.phones-open; }
+                }
+            }
+            if Ui.phones-open || Ui.phone-likely: VerticalLayout {
+                spacing: 6px;
+                for t[i] in Ui.phone-steps: Label { text: (i + 1) + ".  " + t; font-size: Theme.small; }
+            }
+        }
+    }
+    }
+    ActionBar {
+        Btn { text: @tr("Back"); kind: 0; clicked => { Ui.act(Ui.image-only-mode ? "image-only-exit" : "goto", 0); } }
+        Btn { text: @tr("Continue"); kind: 2; forward: true; enabled: Ui.drive-picked; clicked => { Ui.act("to-plan", 0); } }
+    }
+}
+
+component StepItem inherits Rectangle {
+    in property <int> number;
+    in property <string> title;
+    in property <string> body;
+    in property <bool> recommended;
+    if number > 1: Rectangle {
+        height: 1px;
+        y: 0;
+        background: Theme.line;
+    }
+    accessible-role: list-item;
+    accessible-label: title;
+    accessible-description: body;
+    HorizontalLayout {
+        padding: 12px;
+        padding-left: 0px;
+        padding-right: 0px;
+        spacing: 14px;
+        VerticalLayout {
+            alignment: start;
+            Rectangle {
+                width: 24px;
+                height: 24px;
+                border-radius: 12px;
+                background: Theme.accent-soft;
+                Text { text: number; color: Theme.accent; font-weight: 700; font-size: Theme.tiny; }
+            }
+        }
+        VerticalLayout {
+            spacing: 2px;
+            horizontal-stretch: 1;
+            HorizontalLayout {
+                spacing: 10px;
+                alignment: start;
+                Text { text: title; font-weight: 700; color: Theme.ink; font-size: Theme.body; }
+                if recommended: Text { text: @tr("RECOMMENDED"); color: Theme.found; font-weight: 700; font-size: 11px; letter-spacing: 0.8px; vertical-alignment: center; }
+            }
+            Text { text: body; color: Theme.muted; font-size: Theme.small; wrap: word-wrap; }
+            @children
+        }
+    }
+}
+
+export component PlanScreen inherits VerticalLayout {
+    Page {
+    Header {
+        eyebrow: Ui.plan-eyebrow;
+        title: @tr("Here's the plan");
+    }
+    if !Ui.plan-ready && Ui.plan-error == "": Banner {
+        HorizontalLayout {
+            padding: 18px;
+            Label { text: @tr("Looking at the drive… This only reads a few spots to find out how it's organised."); color: Theme.muted; }
+        }
+    }
+    if Ui.plan-error != "": Banner {
+        kind: 3;
+        VerticalLayout {
+            padding: 14px;
+            spacing: 10px;
+            Label { text: Ui.plan-error; }
+            Actions {
+                Btn { text: @tr("Try again"); compact: true; clicked => { Ui.act("to-plan", 0); } }
+            }
+        }
+    }
+    if Ui.plan-ready: Rectangle {
+        border-radius: 12px;
+        background: Theme.surface;
+        accessible-role: groupbox;
+        accessible-label: Ui.plan-headline;
+        HorizontalLayout {
+            padding: 18px;
+            padding-left: 20px;
+            padding-right: 20px;
+            spacing: 18px;
+            VerticalLayout {
+                alignment: center;
+                Gauge { path: Ui.gauge-path; outlook: Ui.plan-outlook; }
+            }
+            VerticalLayout {
+                spacing: 4px;
+                alignment: center;
+                Text { text: Ui.plan-headline; font-size: 20px; font-weight: 700; color: Theme.ink; wrap: word-wrap; }
+                Label { text: Ui.plan-explanation; color: Theme.muted; }
+                for a in Ui.plan-advice: Label { text: a; font-size: Theme.small; font-weight: 700; }
+            }
+        }
+    }
+    if Ui.plan-ready && Ui.plan-health-show: Banner {
+        kind: Ui.plan-health-kind;
+        accessible-label: Ui.plan-health-title;
+        VerticalLayout {
+            padding: 14px;
+            padding-left: 16px;
+            spacing: 6px;
+            Text { text: Ui.plan-health-title; font-weight: 700; color: Ui.plan-health-kind == 3 ? Theme.bad : Theme.ink; font-size: Theme.body; wrap: word-wrap; }
+            for d in Ui.plan-health-details: Label { text: "•  " + d; font-size: Theme.small; }
+            if Ui.plan-health-advice != "": Label { text: Ui.plan-health-advice; font-size: Theme.small; font-weight: 700; }
+        }
+    }
+    if Ui.plan-ready: VerticalLayout {
+        accessible-role: list;
+        for s in Ui.plan-steps: StepItem {
+            number: s.number;
+            title: s.title;
+            body: s.body;
+            recommended: s.recommended;
+            if s.kind == 0: VerticalLayout {
+                spacing: 4px;
+                padding-top: 4px;
+                HorizontalLayout {
+                    alignment: start;
+                    Link {
+                        text: Ui.protect-more-open ? @tr("Less") : @tr("What this does");
+                        clicked => { Ui.protect-more-open = !Ui.protect-more-open; }
+                    }
+                }
+                if Ui.protect-more-open: VerticalLayout {
+                    spacing: 3px;
+                    padding-top: 4px;
+                    for m[j] in Ui.protect-more: HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: j == Ui.protect-more.length - 1 ? "" : "•"; color: Theme.muted; font-size: Theme.small; width: 10px; }
+                        Label { text: m; font-size: Theme.small; color: j == Ui.protect-more.length - 1 ? Theme.muted : Theme.ink; }
+                    }
+                }
+            }
+            if s.kind == 1: VerticalLayout {
+                padding-top: 6px;
+                spacing: 8px;
+                HorizontalLayout {
+                    alignment: start;
+                    Check {
+                        text: Ui.copy-possible ? @tr("Copy first") : @tr("Copy first (no drive with enough room is plugged in)");
+                        checked: Ui.copy-first && Ui.copy-possible;
+                        enabled: Ui.copy-possible && !Ui.image-only-mode;
+                        toggled => { Ui.act("copy-first", 0); }
+                    }
+                }
+                if Ui.copy-first || !Ui.copy-possible: VerticalLayout {
+                    spacing: 8px;
+                    if Ui.copy-first && Ui.copy-image-path != "": Rectangle {
+                        border-radius: 8px;
+                        background: Theme.surface;
+                        accessible-role: AccessibleRole.text;
+                        accessible-label: Ui.copy-image-path;
+                        HorizontalLayout {
+                            padding: 8px;
+                            padding-left: 12px;
+                            padding-right: 12px;
+                            Text {
+                                text: Ui.copy-image-path;
+                                font-family: "monospace";
+                                font-size: Theme.small;
+                                color: Theme.ink;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: start;
+                        Btn {
+                            text: @tr("Choose another folder…");
+                            compact: true;
+                            clicked => { Ui.act("choose-copy-folder", 0); }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Link {
+                                text: Ui.copy-typing ? @tr("Hide") : @tr("Type folder path instead");
+                                clicked => { Ui.copy-typing = !Ui.copy-typing; }
+                            }
+                        }
+                    }
+                    if Ui.copy-typing: HorizontalLayout {
+                        spacing: 8px;
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            height: 36px;
+                            border-radius: 8px;
+                            border-width: copy-field.has-focus ? 2px : 1px;
+                            border-color: copy-field.has-focus ? Theme.accent : Theme.line;
+                            background: Theme.surface;
+                            copy-field := TextInput {
+                                x: 12px;
+                                width: parent.width - 24px;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                single-line: true;
+                                text <=> Ui.copy-typed;
+                                font-size: Theme.small;
+                                color: Theme.ink;
+                                selection-background-color: Theme.accent-soft;
+                                selection-foreground-color: Theme.ink;
+                                accessible-role: text-input;
+                                accessible-label: @tr("Folder path to save the drive copy into");
+                                enabled: !Modal.open;
+                                init => { self.focus(); }
+                                accepted => { Ui.act("choose-typed-copy-folder", 0); }
+                            }
+                        }
+                        Btn {
+                            text: @tr("Use this folder");
+                            compact: true;
+                            enabled: Ui.copy-typed != "";
+                            clicked => { Ui.act("choose-typed-copy-folder", 0); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if Ui.plan-ready && !Ui.plan-proceed: Banner {
+        kind: 1;
+        HorizontalLayout {
+            padding: 14px;
+            Label { text: Ui.plan-blocked; }
+        }
+    }
+    if Ui.plan-ready && Ui.plan-proceed && !Ui.image-only-mode: VerticalLayout {
+        spacing: 8px;
+        HorizontalLayout {
+            alignment: start;
+            Link {
+                text: Ui.plan-more-open ? @tr("Fewer options") : @tr("More options");
+                clicked => { Ui.plan-more-open = !Ui.plan-more-open; }
+            }
+        }
+        if Ui.plan-more-open: VerticalLayout {
+            spacing: 6px;
+            Check {
+                text: @tr("Also list files that weren't deleted");
+                checked: Ui.opt-include-live;
+                toggled => { Ui.act("toggle-include-live", Ui.opt-include-live ? 0 : 1); }
+            }
+            Check {
+                text: @tr("Also list overwritten entries (names only, cannot be recovered)");
+                checked: Ui.opt-include-overwritten;
+                toggled => { Ui.act("toggle-include-overwritten", Ui.opt-include-overwritten ? 0 : 1); }
+            }
+        }
+    }
+    if Ui.plan-ready: Hint { text: Ui.plan-estimate; }
+    }
+    ActionBar {
+        Btn { text: @tr("Back"); kind: 0; clicked => { Ui.act("goto", 1); } }
+        Btn {
+            text: Ui.image-only-mode ? @tr("Start copy") : @tr("Start");
+            kind: 2;
+            shield: Ui.need-admin;
+            enabled: Ui.plan-ready && Ui.plan-proceed && (!Ui.image-only-mode || (Ui.copy-first && Ui.copy-possible));
+            clicked => { Ui.act("start", 0); }
+        }
+    }
+}

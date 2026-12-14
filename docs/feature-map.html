@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundling 0.1.0 — Feature Map</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --hover: #eef4fb;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #55657d;
+    --accent: #1d5ca8;
+    --accent-soft: #e8f1fc;
+    --focus: #0c4791;
+
+    --have-dot: #16a34a;
+    --have-bg: #dcfce7;
+    --have-fg: #14532d;
+
+    --partway-dot: #d97706;
+    --partway-bg: #fef3c7;
+    --partway-fg: #78350f;
+
+    --missing-dot: #dc2626;
+    --missing-bg: #fee2e2;
+    --missing-fg: #7f1d1d;
+
+    --promised-dot: #7c3aed;
+    --promised-bg: #ede9fe;
+    --promised-fg: #4c1d95;
+
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --drawer-shadow: -8px 0 32px rgba(15, 23, 42, 0.12);
+    --radius: 12px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c121b;
+    --surface: #131c29;
+    --surface-2: #1b2738;
+    --hover: #1e2d42;
+    --border: #243247;
+    --border-strong: #354763;
+    --text: #eef3fa;
+    --muted: #9aaac0;
+    --accent: #6eaeff;
+    --accent-soft: #172f50;
+    --focus: #9bc8ff;
+
+    --have-dot: #4ade80;
+    --have-bg: #123624;
+    --have-fg: #86efac;
+
+    --partway-dot: #fbbf24;
+    --partway-bg: #3b290e;
+    --partway-fg: #fde68a;
+
+    --missing-dot: #f87171;
+    --missing-bg: #3f181c;
+    --missing-fg: #fca5a5;
+
+    --promised-dot: #a78bfa;
+    --promised-bg: #2e1d4a;
+    --promised-fg: #ddd6fe;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    --drawer-shadow: -12px 0 36px rgba(0, 0, 0, 0.48);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* ---- Minimal 56px Top Bar ---- */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 56px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .brand-name {
+    font-weight: 700;
+    font-size: 15.5px;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    gap: 2px;
+  }
+  .seg-btn {
+    padding: 4px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .seg-count {
+    font-weight: 500;
+    opacity: 0.72;
+    margin-left: 3px;
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-wrap {
+    position: relative;
+    width: 210px;
+  }
+  .search-wrap input {
+    width: 100%;
+    height: 32px;
+    padding: 0 28px 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+  }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-kbd {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear:hover { background: var(--surface-2); color: var(--text); }
+
+  .theme-btn {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .theme-btn:hover { background: var(--surface-2); color: var(--text); }
+
+  /* ---- Shell Layout ---- */
+  .shell {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: calc(100vh - 56px);
+  }
+
+  /* ---- Quiet Sticky Sidebar ---- */
+  aside.sidebar {
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    padding: 20px 14px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .nav-item:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .nav-count {
+    font-size: 12px;
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 6px;
+  }
+
+  .nav-spacer { flex: 1; }
+
+  .promised-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--promised-bg);
+    color: var(--promised-fg);
+    border: 1px solid transparent;
+    text-align: left;
+  }
+  .promised-pill:hover { border-color: var(--promised-dot); }
+  .promised-pill.active { border-color: var(--promised-dot); box-shadow: var(--shadow); }
+
+  /* ---- Main Canvas ---- */
+  main.canvas {
+    padding: 28px 32px 64px;
+    min-width: 0;
+  }
+
+  .canvas-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .canvas-head h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .canvas-sub {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .back-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .back-link:hover { background: var(--accent-soft); }
+
+  /* Legend row: super understated */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: 0 0 8px;
+    display: inline-block;
+  }
+  .dot-have { background: var(--have-dot); }
+  .dot-partway { background: var(--partway-dot); }
+  .dot-missing { background: var(--missing-dot); }
+  .dot-promised { background: var(--promised-dot); }
+
+  /* Whole Map: Clean 2-column grid of 6 chapters */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .chapter-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .chapter-top h2 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .open-ch {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .open-ch:hover { text-decoration: underline; }
+
+  .group-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+
+  .item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .row-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    border-radius: 7px;
+    text-align: left;
+    transition: background 0.1s ease;
+  }
+  .row-btn:hover { background: var(--hover); }
+  .row-btn.selected { background: var(--accent-soft); }
+
+  .row-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .row-title {
+    font-size: 13.5px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .micro-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .micro-partway { background: var(--partway-bg); color: var(--partway-fg); }
+  .micro-promised { background: var(--promised-bg); color: var(--promised-fg); }
+  .micro-scope { background: var(--surface-2); color: var(--muted); }
+
+  /* Focused Chapter View: 2 spacious columns */
+  .focus-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .focus-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .focus-col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .focus-col-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .focus-col-head span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .focus-row {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    margin: 0 -10px 4px;
+    border-radius: 8px;
+    text-align: left;
+    transition: background 0.1s ease;
+  }
+  .focus-row:hover { background: var(--hover); }
+  .focus-row.selected { background: var(--accent-soft); }
+  .focus-row .dot { margin-top: 6px; }
+  .focus-row-body { min-width: 0; flex: 1; }
+  .focus-row-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .focus-row-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  /* ---- Slide-over Detail Drawer ---- */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.25);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  aside.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(440px, 100vw);
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: var(--drawer-shadow);
+    z-index: 50;
+    padding: 24px 26px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  aside.drawer.open { transform: translateX(0); }
+
+  .drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pill-have { background: var(--have-bg); color: var(--have-fg); }
+  .pill-partway { background: var(--partway-bg); color: var(--partway-fg); }
+  .pill-missing { background: var(--missing-bg); color: var(--missing-fg); }
+  .pill-promised { background: var(--promised-bg); color: var(--promised-fg); }
+
+  .close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 18px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .close-btn:hover { background: var(--surface-2); color: var(--text); }
+
+  .drawer h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .drawer-chapter {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: -10px;
+  }
+
+  .drawer-sec h3 {
+    margin: 0 0 5px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .drawer-sec p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .plat-table {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .plat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .plat-row:last-child { border-bottom: none; }
+  .plat-state { font-weight: 600; font-size: 12.5px; }
+
+  code.code-ref {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    background: var(--surface-2);
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: var(--muted);
+    word-break: break-word;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 980px) {
+    .chapters-grid, .focus-cols { grid-template-columns: 1fr; }
+    .search-wrap { width: 150px; }
+  }
+
+  @media (max-width: 760px) {
+    header.topbar {
+      height: auto;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+    .shell { grid-template-columns: 1fr; }
+    aside.sidebar {
+      position: static;
+      height: auto;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      gap: 6px;
+    }
+    .nav-item, .promised-pill { width: auto; white-space: nowrap; flex-shrink: 0; }
+    .nav-divider, .nav-spacer { display: none; }
+    main.canvas { padding: 20px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-name">Foundling 0.1.0</span>
+    <span class="brand-sub">Feature Map</span>
+  </div>
+
+  <div class="segmented" role="tablist" aria-label="Filter by status" id="statusBar"></div>
+
+  <div class="top-right">
+    <div class="search-wrap">
+      <label class="hidden" for="searchInput">Search features</label>
+      <input id="searchInput" type="search" placeholder="Search..." autocomplete="off">
+      <span class="search-kbd" id="searchKbd">/</span>
+      <button type="button" class="search-clear hidden" id="clearSearch" aria-label="Clear search">&times;</button>
+    </div>
+    <button type="button" class="theme-btn" id="themeBtn">Auto</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Chapters" id="sidebar"></aside>
+  <main class="canvas" id="canvas" tabindex="-1"></main>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-top">
+    <span class="status-pill" id="drawerPill"></span>
+    <button type="button" class="close-btn" id="closeDrawer" aria-label="Close details">&times;</button>
+  </div>
+  <h2 id="drawerTitle"></h2>
+  <div class="drawer-chapter" id="drawerChapter"></div>
+  <div class="drawer-sec">
+    <h3>In plain words</h3>
+    <p id="drawerPlain"></p>
+  </div>
+  <div class="drawer-sec">
+    <h3>Limits &amp; what's needed</h3>
+    <p id="drawerLimits"></p>
+  </div>
+  <div class="drawer-sec">
+    <h3>Platforms</h3>
+    <div class="plat-table" id="drawerPlats"></div>
+  </div>
+  <div class="drawer-sec">
+    <h3>Where in the code</h3>
+    <code class="code-ref" id="drawerTech"></code>
+  </div>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+
+  const CHAPTERS = [
+    { id: "os", title: "OS & Notifications", sub: "Admin prompts, alerts, power & installers" },
+    { id: "uiux", title: "App UI & UX", sub: "Guided steps, searching results, previews & languages" },
+    { id: "storage", title: "Drives & Storage", sub: "Filesystems, encryption, RAID, images & protection" },
+    { id: "recovery", title: "Finding & Fixing Files", sub: "Content carving, checks, splitting & video repair" },
+    { id: "cli", title: "CLI & Updates", sub: "Terminal commands, scripting, privacy & updates" },
+    { id: "quality", title: "Testing & Release", sub: "Safety, real-tool checks, fuzzing & launch blockers" }
+  ];
+
+  // status: "have" | "partway" | "missing" | "promised"
+  const ITEMS = [
+    // ---------- 1. OS & NOTIFICATIONS ----------
+    {
+      id: "os-theme-a11y", ch: "os", status: "partway",
+      title: "OS theme, high contrast, reduced motion, locale, clipboard & screen-reader bridge",
+      blurb: "Follows system Light/Dark, High Contrast, Reduced Motion, OS language, clipboard & AccessKit",
+      plain: "Automatically follows your system's Light/Dark appearance, High Contrast and Reduced Motion preferences, and preferred language; shares the system clipboard (including Wayland data-control); and wires Slint's AccessKit bridge for Linux AT-SPI2, macOS VoiceOver, and Windows UIA.",
+      limits: "OS High Contrast and Reduced Motion registry/UISettings/XDG Portal queries compile and unit-test cleanly, while Windows/macOS real-hardware runs and live screen-reader QA (NVDA, VoiceOver, Orca) haven't run yet.",
+      plats: { l: "Ready (Wayland + X11 + Portal/GTK)", m: "Code ready (defaults/AccessKit; VoiceOver QA pending)", w: "Code ready (HKCU/WinRT/UIA; hardware QA pending)" },
+      tech: "crates/foundling-sys/src/a11y.rs, crates/foundling-gui/{ui/theme.slint,src/tr.rs}, Cargo.lock (accesskit, arboard)"
+    },
+    {
+      id: "os-helper", ch: "os", status: "partway",
+      title: "Safe admin helper & hardened system-tool paths",
+      blurb: "Unprivileged UI, full-path tools; Mac/Win untested on hardware",
+      plain: "The window runs unprivileged (asInvoker on Windows); a small helper elevates via pkexec/polkit (Linux), osascript (macOS), or PowerShell RunAs + --for-sid ownership transfer (Windows), with a decline fallback. Every OS tool runs by full system path to prevent Downloads DLL/PATH hijacking.",
+      limits: "Linux is tested; macOS (osascript, no SMAppService/XPC or quarantine/translocation check) and Windows UAC paths compile cleanly but have never run on real Mac or Windows hardware.",
+      plats: { l: "Ready (pkexec + polkit)", m: "Untested on hardware (osascript)", w: "Untested on hardware (UAC + --for-sid)" },
+      tech: "crates/foundling-ipc/src/launch.rs, crates/foundling-sys/src/tools.rs, crates/foundling-helper"
+    },
+    {
+      id: "os-launcher", ch: "os", status: "have",
+      title: "Single 'foundling' launcher & desktop app identity",
+      blurb: "Opens window/CLI; XDG app_id + PNG icons, Win AppUserModelID/manifest, Mac plist",
+      plain: "Opens the desktop window from launchers (including optional image path) and the CLI from a terminal (via foundling.com + foundling.exe on Windows); sets Linux XDG app_id, .desktop (with Try Demo Mode Quick Action), SVG + 48/128/256 PNG icons and AppStream metadata, Windows PerMonitorV2 DPI/UTF-8/longPathAware manifest + AppUserModelID + .ico, and macOS Info.plist (with CFBundleLocalizations) + universal bundle.",
+      limits: "Installer/bundle outputs haven't been run on real macOS/Windows desktop hardware yet.",
+      plats: { l: "Ready (SVG + 48/128/256 PNG + Quick Action)", m: "Untested on hardware", w: "Untested on hardware (AppUserModelID)" },
+      tech: "crates/foundling-cli/src/launch.rs, foundling-gui/src/main.rs, build/winres.rs, packaging/"
+    },
+    {
+      id: "os-dialogs", ch: "os", status: "have",
+      title: "Native Open/Save dialogs, Known Folders & file reveal",
+      blurb: "System pickers, Finder/Explorer reveal & XDG/OneDrive Known Folders",
+      plain: "Uses the XDG FileChooser portal (Linux), NSOpenPanel/NSSavePanel (macOS), and Win32 Common Item Dialog (Windows) via rfd; resolves XDG user-dirs on Linux and Known Folders on Windows (including OneDrive redirection) for fallbacks; and reveals saved logs, repaired videos, drive-image copies, and exported reports in Finder (open -R), Explorer (/select,), or FileManager1.ShowItems.",
+      limits: "macOS (open -R) and Windows (Known Folders + explorer /select,) compile and parser-test cleanly but haven't run on real Mac/Windows hardware yet.",
+      plats: { l: "Ready (portal + XDG user-dirs + FileManager1)", m: "Untested on hardware (open -R)", w: "Untested on hardware (Known Folders + explorer /select,)" },
+      tech: "crates/foundling-gui/src/{app,helplog}.rs, crates/foundling-sys/src/windows.rs"
+    },
+    {
+      id: "os-folders", ch: "os", status: "have",
+      title: "OS log, settings & resume storage folders",
+      blurb: "Standard XDG, ~/Library/Application Support & LocalAppData paths",
+      plain: "Logs stay in OS log folders (~/Library/Logs/Foundling, $XDG_STATE_HOME/foundling/logs, %LOCALAPPDATA%\\Foundling\\logs), while settings.txt, unfinished-search.json, and foundling.lock live in standard config/state/Application Support folders with transparent fallback reading from legacy log folders.",
+      limits: "None for standard desktop use; FOUNDLING_LOG_DIR still isolates all three in tests.",
+      plats: { l: "Ready (XDG config + state)", m: "Ready (Application Support + Logs)", w: "Ready (LocalAppData)" },
+      tech: "crates/foundling-gui/src/runlog.rs, settings.rs, resume.rs"
+    },
+    {
+      id: "os-macos-menu", ch: "os", status: "have", scope: "macOS",
+      title: "macOS menu bar & Cmd shortcuts",
+      blurb: "Native MenuBar (File/Tools/View/Help) + Cmd+O, zoom, Cmd+[ & 5 locales",
+      plain: "Defines a macOS-only native Slint MenuBar (File -> Open a disk image… (Cmd+O), Open a NAS image folder…, Start over; Tools -> Repair a video file…, Copy a drive to an image…, Undo leftover protections; View -> Zoom in/out/Actual size; Help -> Get help, Foundling community, About Foundling), keeps Cmd+[ back-navigation on intake, and declares all 5 CFBundleLocalizations in Info.plist.",
+      limits: "muda still generates a generic default App menu (Slint doesn't expose macOS menu roles yet), and interactive AppKit menu bar layout is unverified in headless CI.",
+      plats: { l: "Not needed", m: "Ready (native MenuBar + Cmd shortcuts; needs Mac GUI smoke test)", w: "Not needed" },
+      tech: "crates/foundling-gui/ui/{app,intake}.slint, packaging/macos/Info.plist"
+    },
+    {
+      id: "os-hotplug", ch: "os", status: "partway",
+      title: "Drive connect/disconnect polling & USB phone detection",
+      blurb: "Polls every 2s + detects phones on Linux, macOS (ioreg) & Windows (WPD/PnP)",
+      plain: "Polls drives every 2s so newly plugged-in drives appear and unplugged drives pause safely. Detects plugged-in iPhones, Android MTP phones, and PTP cameras on Linux (/sys/bus/usb/devices), macOS (ioreg -p IOUSB, throttled), and Windows (Win32_PnPEntity, throttled) to show recovery advice.",
+      limits: "Uses polling instead of instant udev netlink / DiskArbitration / WM_DEVICECHANGE events (Windows empty card-reader slots can lag up to 30s); macOS/Windows device polling is parser-tested and awaits live hardware verification.",
+      plats: { l: "Ready (2s poll + sysfs phones)", m: "Code ready (ioreg; untested on HW)", w: "Code ready (PnP + card-reader lag; untested)" },
+      tech: "crates/foundling-session/src/{lib,drives,phones}.rs, crates/foundling-sys/"
+    },
+    {
+      id: "os-smart", ch: "os", status: "partway",
+      title: "Drive health check (S.M.A.R.T.) via smartctl",
+      blurb: "Checks system, Homebrew (incl. /opt/homebrew/sbin), MacPorts & Program Files",
+      plain: "Reads ATA/NVMe health via smartctl --json, safely checking system folders, Homebrew (Intel & Apple Silicon /opt/homebrew/sbin), MacPorts, and C:\\Program Files\\smartmontools\\bin when elevated.",
+      limits: "External smartmontools is not bundled (reports Unknown when absent).",
+      plats: { l: "Needs smartctl installed", m: "Needs smartctl installed", w: "Needs smartctl installed" },
+      tech: "crates/foundling-sys/src/health.rs"
+    },
+    {
+      id: "os-installers", ch: "os", status: "partway",
+      title: "Installers & Flatpak recipes",
+      blurb: "Scripts exist; unsigned, Flatpak untested & Windows arm64 not in CI",
+      plain: "Build scripts and recipes exist for Linux (tarball, .deb, .rpm, AppImage, Flatpak), macOS universal .app/.dmg (with codesign/notarytool/stapler hooks + Homebrew Cask), and Windows Inno Setup 6.3+ .exe (with Restart Manager CloseApplications=yes, runasoriginaluser, and WinGet manifests).",
+      limits: "No Apple Developer ID or Windows Authenticode cert provisioned yet (Gatekeeper/SmartScreen warnings); release.yml only builds Windows x64 (not arm64); Flatpak hasn't been tested on GNOME/KDE or submitted to Flathub.",
+      plats: { l: "Tarball + Flatpak untested", m: "Unsigned .app/.dmg", w: "Unsigned Inno .exe (x64 only in CI)" },
+      tech: "packaging/, .github/workflows/release.yml"
+    },
+    {
+      id: "os-sleep", ch: "os", status: "partway",
+      title: "Keep computer awake during scans, saves, repairs & CLI runs",
+      blurb: "caffeinate / systemd-inhibit + Flatpak gnome-session-inhibit / Win ExecutionState",
+      plain: "Holds an idle-sleep guard during searches, copies, saves, video repairs, and long CLI commands using /usr/bin/caffeinate -i -s -w <pid> (macOS), systemd-inhibit or Flatpak/desktop gnome-session-inhibit (Linux), and PowerShell SetThreadExecutionState (Windows), automatically released on completion or crash.",
+      limits: "Verified with real caffeinate on macOS; Linux (systemd + Flatpak fallback) and Windows implementations compile and unit-test cleanly but await real-hardware sleep tests.",
+      plats: { l: "Code ready (systemd + Flatpak fallback)", m: "Ready (caffeinate tested)", w: "Untested on hardware" },
+      tech: "crates/foundling-sys/src/awake.rs, foundling-gui/src/app.rs, foundling-cli/src/main.rs"
+    },
+    {
+      id: "os-notify", ch: "os", status: "partway",
+      title: "Focus-aware native desktop notifications",
+      blurb: "Only notifies when unfocused (finish, unplug, trouble, lock, repair)",
+      plain: "Checks window focus via winit before firing non-blocking OS desktop notifications (plus dock/taskbar attention and optional sound) when a search, save, or video repair finishes or fails, a drive disconnects or struggles, or BitLocker/LUKS needs a key — via osascript (macOS), notify-send/gdbus/XDG portal (Linux), and WinRT Toasts (Windows).",
+      limits: "Notification/state logic and focus gating are implemented, while live OS banners haven't been verified interactively on Linux/Windows desktops.",
+      plats: { l: "Untested interactively (notify-send/portal/gdbus)", m: "Untested interactively (osascript)", w: "Untested on hardware (WinRT Toast)" },
+      tech: "crates/foundling-sys/src/notify.rs, crates/foundling-gui/src/{state,app}.rs"
+    },
+    {
+      id: "os-taskbar", ch: "os", status: "partway",
+      title: "Taskbar / Dock attention, title % & Linux LauncherEntry",
+      blurb: "Live title %, winit bounce/flash & Unity LauncherEntry signal",
+      plain: "Shows active progress percentage in the window title during scans, copies, saves, and video repairs; requests OS attention (Dock bounce / taskbar flash via winit request_user_attention) on unfocused completion or urgent trouble; and emits com.canonical.Unity.LauncherEntry progress/urgent updates on Linux.",
+      limits: "Native Win32 ITaskbarList3 progress bars and macOS NSDockTile progress overlays aren't built (to stay 100% unsafe-free without new crates); LauncherEntry & Windows taskbar flash are untested on real hardware.",
+      plats: { l: "Untested interactively (LauncherEntry + urgency)", m: "Partial (title % + winit bounce; no NSDockTile bar)", w: "Partial (title % + winit flash; no ITaskbarList3 bar)" },
+      tech: "crates/foundling-sys/src/taskbar.rs, crates/foundling-gui/src/{state,app}.rs"
+    },
+    {
+      id: "os-sound", ch: "os", status: "partway",
+      title: "Completion & attention sound cues",
+      blurb: "Optional system chime (toggle in About) when unfocused & done/urgent",
+      plain: "Plays native Glass/Basso cues on macOS (afplay), canberra-gtk-play/paplay/pw-play cues on Linux (with Flatpak host sound path support), and Windows SystemSounds (Asterisk/Exclamation) via hidden PowerShell when an unfocused job finishes or needs attention, with an on/off setting stored in settings.txt ('About Foundling').",
+      limits: "Cue selection & setting persistence are unit-tested; live Linux/Windows audio playback hasn't been tested interactively on hardware.",
+      plats: { l: "Untested interactively (canberra / paplay / pw-play)", m: "Implemented (afplay; untested interactively)", w: "Untested on hardware (SystemSounds)" },
+      tech: "crates/foundling-sys/src/sound.rs, crates/foundling-gui/src/{settings,app}.rs, ui/app.slint"
+    },
+    {
+      id: "os-close-confirm", ch: "os", status: "have",
+      title: "Close-window confirmation during active jobs",
+      blurb: "Asks before exiting while saving, copying a drive, ejecting, or repairing videos",
+      plain: "Trying to close the window while saving recovered files, copying a drive to an image, safely ejecting a drive, or repairing videos keeps the window open and asks clearly whether to stop and close or keep going (restoring the repair progress sheet if kept open).",
+      limits: "Translated and unit-tested in state transitions; interactive window-close testing recommended during desktop QA.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/src/{app,state,view}.rs, ui/{app,state}.slint"
+    },
+    {
+      id: "os-single-instance", ch: "os", status: "have",
+      title: "Single-instance lock",
+      blurb: "Prevents duplicate windows racing on settings or resume state",
+      plain: "Claims an exclusive OS lock on foundling.lock using std::fs::File::try_lock() in state_dir() (bypassed in --demo or FOUNDLING_ALLOW_MULTIPLE=1) and notifies the person if Foundling is already open.",
+      limits: "Notifies and exits cleanly rather than raising/focusing the existing window automatically.",
+      plats: { l: "Ready (flock)", m: "Ready (flock)", w: "Code ready (LockFileEx; untested on HW)" },
+      tech: "crates/foundling-gui/src/{instance,main}.rs"
+    },
+    {
+      id: "os-tray", ch: "os", status: "missing",
+      title: "System tray / minimize to background",
+      blurb: "Closing window exits; no tray or menu-bar status icon",
+      plain: "You cannot tuck a multi-hour scan into the system tray or macOS menu bar while working on other things.",
+      limits: "Session resume does let you close and continue later.",
+      plats: { l: "Missing", m: "Missing", w: "Missing" },
+      tech: "Not implemented in foundling-gui"
+    },
+    {
+      id: "os-assoc", ch: "os", status: "partway",
+      title: "Double-click / 'Open With' for disk images",
+      blurb: "CLI arg + Linux .desktop + Mac Info.plist + Win Inno OpenWithList wired",
+      plain: "foundling-gui accepts a disk image path argument and opens it on startup; Linux .desktop declares Exec=foundling-gui -- %f and disk-image MIME types; Info.plist declares CFBundleDocumentTypes; and Windows foundling.iss sets ChangesAssociations=yes plus an optional openwith task registering SupportedTypes and OpenWithList for 12 disk-image extensions.",
+      limits: "If an instance is already running, single-instance lock exit drops Linux/Windows Open-With paths too; macOS doesn't yet handle Finder AppleEvent open-file events when launched from Finder; and Mac/Windows Open With flows haven't run interactively on real hardware.",
+      plats: { l: "Ready (.desktop MimeType + %f)", m: "Partial (CLI arg + Info.plist; untested)", w: "Partial (Inno OpenWithList; untested)" },
+      tech: "crates/foundling-gui/src/{main,app,state}.rs, packaging/"
+    },
+    {
+      id: "os-eject", ch: "os", status: "partway",
+      title: "Safe hardware eject button",
+      blurb: "One-click 'Eject safely' on Done screen (releases protection first)",
+      plain: "On the Done screen for removable/external drives (never disk images or system/internal drives), 'Eject safely' releases protection, emits Released, and calls diskutil eject (macOS), udisksctl unmount + power-off / eject (Linux), or Win32 CM_Locate_DevNodeW + CM_Request_Device_EjectW (Windows), with retry support on failure.",
+      limits: "End-to-end protocol v11 flow, parsers, and UI states are unit-tested, but live physical USB/SD eject has not yet been tested on real Linux, macOS, or Windows hardware.",
+      plats: { l: "Untested on real drive (udisksctl / eject)", m: "Untested on real drive (diskutil eject)", w: "Untested on real drive (CM_Request_Device_EjectW)" },
+      tech: "crates/foundling-sys/src/eject.rs, foundling-api, foundling-session, foundling-gui"
+    },
+    {
+      id: "os-macos-gaps", ch: "os", status: "partway", scope: "macOS",
+      title: "macOS Full Disk Access guidance & App Nap",
+      blurb: "FDA hint + System Settings deep-link present; no App Nap / SMAppService",
+      plain: "When drive reading or saving is blocked on macOS (NoAdmin overlay and error banner), Foundling explains Full Disk Access and provides an 'Open System Settings' button opening Privacy & Security -> Full Disk Access.",
+      limits: "Still missing an explicit NSProcessInfo App Nap assertion and signed SMAppService launchd helper.",
+      plats: { l: "Not needed", m: "Partial (FDA deep-link ready; App Nap/SMAppService missing)", w: "Not needed" },
+      tech: "crates/foundling-gui/{src/view.rs,ui/app.slint,ui/page.slint}, packaging/macos/Info.plist"
+    },
+    {
+      id: "os-windows-gaps", ch: "os", status: "partway", scope: "Windows",
+      title: "Windows Controlled Folder Access guidance & UAC shield cue",
+      blurb: "CFA hint + Security link + AppUserModelID + High Contrast + UAC shield badge",
+      plain: "Shows a UAC shield icon cue on the Plan Start / Start copy button when running unprivileged on Windows; when saving is denied by Controlled Folder Access, Foundling explains it and offers 'Open Windows Security' (windowsdefender://ransomwareprotection). Also sets AppUserModelID and queries Windows High Contrast & animations.",
+      limits: "Windows CFA deep-link, UAC shield cue, and High Contrast registry / WinRT UISettings queries await real Windows hardware QA.",
+      plats: { l: "Not needed", m: "Not needed", w: "Code ready (UAC badge + CFA + AppUserModelID + HC; untested)" },
+      tech: "crates/foundling-gui/{src/{view,app}.rs,ui/{widgets,intake}.slint}, foundling-sys/src/a11y.rs, packaging/windows/foundling.iss"
+    },
+    {
+      id: "os-packages", ch: "os", status: "partway",
+      title: "Native OS stores & distro packages",
+      blurb: ".deb, .rpm, AppImage, Flatpak, Homebrew Cask & WinGet recipes ready; not submitted",
+      plain: "Committed packaging recipes exist across all platforms: Linux tarball (install.sh), Debian .deb (build-deb.sh), Fedora/RHEL .spec (foundling.spec), portable AppImage (build-appimage.sh), Flatpak manifest, macOS .app/.dmg + Homebrew Cask (foundling.rb), and Windows Inno Setup + WinGet 1.6 manifests.",
+      limits: "Recipes await CI release artifacts, review of generated package manifests, and submission to Flathub, Homebrew Cask, WinGet, and distro repos (also tracked in Release setup); AppImage cannot embed a root helper inside FUSE nosuid mounts.",
+      plats: { l: "Recipes ready (.deb/.rpm/AppImage/Flatpak)", m: "Scripts + Cask recipe ready", w: "Inno + WinGet manifests ready" },
+      tech: "packaging/{linux,flatpak,macos,windows}/"
+    },
+
+    // ---------- 2. APP UI & UX ----------
+    {
+      id: "ui-wizard", ch: "uiux", status: "have",
+      title: "6-step guided wizard & recovery odds",
+      blurb: "Asks what happened, shows Good/Fair/Poor gauge & plan",
+      plain: "Asks up to 4 plain questions first (what happened, saved since, when, what matters most), shows a calm recovery-odds gauge, explains what it will do, and stops honestly with an 'Already erased SSD' screen if TRIM wiped the drive.",
+      limits: "Mouse clicks auto-advance gently (550ms); keyboard users press Enter so they aren't rushed.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/{intake,search}.slint"
+    },
+    {
+      id: "ui-search", ch: "uiux", status: "have",
+      title: "Live search, Pause/Resume & trouble banners",
+      blurb: "Live thumbnail strip, ETA, Pause, unplug auto-wait",
+      plain: "Shows protection progress, ETA, live file counters, and a scrolling thumbnail strip. You can Pause/Resume safely, stop early to view what's found, and it waits automatically if a drive disconnects or starts failing.",
+      limits: "Strictly one scan or recovery job at a time (no tabs or multi-drive queue).",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/search.slint, src/state.rs"
+    },
+    {
+      id: "ui-resume", ch: "uiux", status: "have",
+      title: "Carry on after closing or crashing",
+      blurb: "Saves every 5s and checks it's the same drive",
+      plain: "If Foundling is closed or crashes mid-search, reopening offers 'Carry on', verifies the drive's fingerprint hasn't changed, re-protects it, restores everything already found, and searches only the rest.",
+      limits: "GUI and CLI both support resume: GUI auto-offers 'Carry on' from unfinished-search.json, while CLI supports explicit --checkpoint and --resume files.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/src/resume.rs, crates/foundling-cli/src/manifest.rs"
+    },
+    {
+      id: "ui-results", ch: "uiux", status: "have",
+      title: "Category tabs, folder/date groups & preview sidebar",
+      blurb: "6 tabs, hide tiny previews toggle, quality verdict",
+      plain: "Organizes finds into Photos, Videos, Sounds, Documents, Archives, and Other. Groups by folder, date taken, or all; hides tiny camera thumbnails by default; and shows a 290px preview sidebar with plain-English file status.",
+      limits: "Dates default to newest-first with Newest, Oldest, Largest, and Name sorting.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/{ui/results.slint,src/results.rs}"
+    },
+    {
+      id: "ui-unlock", ch: "uiux", status: "have",
+      title: "BitLocker & LUKS password / key prompt",
+      blurb: "Validates 48-digit recovery keys, wipes memory",
+      plain: "Asks for the BitLocker recovery key (with helpful links and typo checking) or password, wipes the field immediately on submit, and lets you skip locked partitions.",
+      limits: "APFS FileVault and VeraCrypt unlocking are already built in foundling-engine and foundling-cli, but only BitLocker and LUKS prompts are wired in the desktop GUI so far.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/unlock.slint"
+    },
+    {
+      id: "ui-a11y", ch: "uiux", status: "partway",
+      title: "Keyboard-only nav, High Contrast, Reduced Motion, geometry & live theme/language",
+      blurb: "In-app Appearance, Contrast & Language switchers, WCAG AAA palettes & saved geometry",
+      plain: "Works by keyboard alone, bundles Atkinson Hyperlegible font, follows OS High Contrast (passing WCAG AAA 7.0:1 / 4.5:1 checks) and Reduced Motion settings, lets users switch Appearance (System/Light/Dark), Contrast (System/Standard/High), and Language (System + 5 languages) live inside About with persistence, remembers window size/position, and supports Ctrl/Cmd zoom.",
+      limits: "No live NVDA/VoiceOver/Orca screen-reader QA yet; no RTL/CJK/Slavic languages.",
+      plats: { l: "Ready (a11y + geometry + contrast + prefs)", m: "Ready (a11y + geometry + contrast + prefs)", w: "Ready (contrast + prefs; a11y/geometry untested on hardware)" },
+      tech: "crates/foundling-sys/src/a11y.rs, foundling-gui/{src/{settings,tr,app,main}.rs,ui/{app,widgets}.slint,po/,tests/contrast.rs}"
+    },
+    {
+      id: "ui-save-picker", ch: "uiux", status: "have",
+      title: "Safe save & copy-first destination folder pickers",
+      blurb: "Blocks source drive & RAID members on both Save & Copy-first Plan",
+      plain: "Automatically lists Home and safe external drives, lets you choose any custom folder via native dialog or typed path for saving recovered files and for 'Copy first' drive images on the Plan screen, refuses any drive or RAID member being recovered, and checks free space first.",
+      limits: "None for safe destination selection.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/{save,intake}.slint, src/{app,state}.rs"
+    },
+    {
+      id: "ui-standalone", ch: "uiux", status: "have",
+      title: "GUI Video Repair, Drive Copy, Scan Toggles & Unprotect tools",
+      blurb: "Standalone Video Repair, Drive Copy, NAS folder & Unprotect from home screen & menu",
+      plain: "During the opening questions, Other tools in the sidebar lets you repair a video using a reference clip, create a disk image, or undo leftover drive protection. These tools are also in the macOS Tools menu. Choose drive can open a folder of NAS disk images. Review plan lets you include live files and overwritten entries (names only).",
+      limits: "None for core workflows.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/src/{app,state,view,demo}.rs, ui/{sidebar,intake,save,app}.slint, foundling-session, foundling-api"
+    },
+    {
+      id: "ui-search-box", ch: "uiux", status: "have",
+      title: "Search box inside Results (Ctrl+F)",
+      blurb: "Multi-term search across filename, folder & camera",
+      plain: "Ctrl+F focuses the search box where space-separated terms filter found files live by filename, extension, folder path, or camera model (Esc or Clear resets, and tab counts update dynamically).",
+      limits: "Searches current tab counts and file metadata rather than inside file contents.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/results.slint, src/{results,state,app}.rs"
+    },
+    {
+      id: "ui-filter-sort", ch: "uiux", status: "have",
+      title: "Quality filters & sort order in Results",
+      blurb: "Filter All / Complete / Earlier / Repairable; sort Newest / Oldest / Largest / Name",
+      plain: "In Found files, open Filter and sort to group files by folder or date, show only Complete, Earlier or Repairable files, and sort by date, size or name. Tab moves between groups of controls and the arrow keys change the selection.",
+      limits: "Does not yet add custom date-range pickers or size-range sliders.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/results.slint, src/{results,state}.rs"
+    },
+    {
+      id: "ui-bulk-select", ch: "uiux", status: "have",
+      title: "Bulk selection (⌘A / Ctrl+A, Shift+Click, Select complete)",
+      blurb: "Range-select, ⌘A / Ctrl+A, ⌘⇧A / Ctrl+Shift+A & 'Select complete'",
+      plain: "Supports ⌘A / Ctrl+A to select all visible matches, ⌘⇧A / Ctrl+Shift+A or Clear to deselect, Shift+Click range selection across cards, per-group Select all, and one-click 'Select complete'.",
+      limits: "None for single-drive recovery workflows.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/{app,results}.slint, src/{results,state,app}.rs"
+    },
+    {
+      id: "ui-lightbox", ch: "uiux", status: "partway",
+      title: "Full-size photo zoom lightbox & document reader",
+      blurb: "1600px zoom lightbox (up to 300%) + doc reader; no inline audio/video playback",
+      plain: "Clicking the preview or 'Inspect larger…' opens a lightbox loading up to 1600px resolution with Fit / 150% / 200% / 300% zoom, Left/Right stepping across results, selection toggling, and full-text scrolling for document previews.",
+      limits: "No audio or video files can be played inside the app before saving (Motion-JPEG videos show a single decoded still frame; other videos show embedded covers/thumbnails or metadata).",
+      plats: { l: "Ready (lightbox; no media player)", m: "Ready (lightbox; no media player)", w: "Ready (lightbox; no media player)" },
+      tech: "crates/foundling-gui/ui/{app,results}.slint, src/{app,state}.rs"
+    },
+    {
+      id: "ui-tree-table", ch: "uiux", status: "have",
+      title: "Compact Details List view & collapsible groups",
+      blurb: "Grid / Details List toggle + collapsible folder/date group headers",
+      plain: "Lets you switch Results between the photo-friendly Card Grid and a persistent compact Details List view (Name, Folder, Size, Date, Status) and collapse or expand individual folder/date groups cleanly.",
+      limits: "Groups stay one flat section list rather than a nested multi-level sidebar tree.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/ui/results.slint, src/{results,view,state,app,settings}.rs"
+    },
+    {
+      id: "ui-drag-drop", ch: "uiux", status: "have",
+      title: "Drag-and-drop disk images, NAS folders & broken videos",
+      blurb: "Drops image files, .sparsebundle/NAS folders & broken videos cleanly",
+      plain: "Hovering or dropping disk images, .sparsebundle bundles, multi-disk NAS/RAID image folders, or broken MP4/MOV/AVI video files onto the window shows a drop banner and routes each cleanly (disk images & NAS folders open as sources; videos launch or fill the Standalone Video Repair sheet; mid-search/modal drops warn calmly).",
+      limits: "Untested interactively on Windows/Linux desktops outside unit/tour tests.",
+      plats: { l: "Ready (needs desktop QA)", m: "Ready", w: "Ready (needs desktop QA)" },
+      tech: "crates/foundling-gui/src/app.rs, crates/foundling-gui/ui/app.slint, crates/foundling-session/src/assembled.rs"
+    },
+    {
+      id: "ui-zynk", ch: "uiux", status: "have",
+      title: "Share saved copies with Zynk",
+      blurb: "Choose individual saved files and review them in Zynk",
+      plain: "After saving, open selected copies in the Zynk desktop app to choose a device, a contact or a download link. Discord and the other Amazynk apps are in the sidebar.",
+      limits: "Desktop Zynk required. No handoff of drive images, cancelled saves or empty saves. The demo never passes real data.",
+      plats: { l: "Needs desktop QA", m: "Needs desktop QA", w: "Needs desktop QA" },
+      tech: "crates/foundling-gui/src/{zynk,app,state}.rs, ui/{apps,save,sidebar}.slint"
+    },
+    {
+      id: "ui-export", ch: "uiux", status: "have",
+      title: "Export file list / recovery report (CSV & JSON)",
+      blurb: "Exports found files, metadata & save outcomes from Results or Done",
+      plain: "Export list… (Results) and Export report… (Done) save all found items, folder paths, sizes, status badges, timestamps, selection flags, and save failures as RFC 4180 CSV or structured JSON.",
+      limits: "Generates CSV and JSON reports directly (HTML printout isn't added separately).",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/src/{report,app}.rs, ui/{results,save}.slint"
+    },
+    {
+      id: "ui-batch-repair", ch: "uiux", status: "have",
+      title: "Batch repair multiple broken videos at once",
+      blurb: "'Repair all videos…' repairs all repairable clips with one reference",
+      plain: "When multiple repairable clips are found, 'Repair all videos…' lets you pick a single working reference video and repairs every selected or found clip sequentially, reporting per-clip progress and partial successes cleanly.",
+      limits: "Uses one reference clip across all queued videos.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-gui/src/{state,view,app}.rs, ui/{results,app}.slint"
+    },
+
+    // ---------- 3. DRIVES & STORAGE ----------
+    {
+      id: "st-safety", ch: "storage", status: "partway",
+      title: "Read-only engine & active drive protection",
+      blurb: "Unmounts, blocks TRIM & remount; Mac/Win untested",
+      plain: "Block sources have no write method at all, saving onto the source physical disk is refused, and Foundling unmounts the drive, blocks remounting, sets read-only, and blocks TRIM while scanning (auto-restoring even after crashes).",
+      limits: "Fully tested on Linux loop devices; macOS & Windows code is untested on real hardware, and macOS lacks per-drive TRIM off and block read-only flags.",
+      plats: { l: "Ready (tested)", m: "Untested (no per-drive TRIM/RO)", w: "Untested (PowerShell Set-Disk)" },
+      tech: "crates/foundling-block, crates/foundling-sys/src/protect.rs"
+    },
+    {
+      id: "st-imager", ch: "storage", status: "have",
+      title: "Gentle resumable drive copy (ddrescue maps)",
+      blurb: "Sparse images, bad-sector scraping, unplug auto-resume",
+      plain: "Copies failing drives or SSDs cleanly (1 MiB pass -> sector-by-sector scrape -> retries), skips blank space, writes GNU ddrescue-compatible .map files, warns on slow/bad sectors, and waits automatically if USB disconnects.",
+      limits: "No reverse-direction pass, head-map pass, or direct SCSI/ATA hardware-timeout passthrough yet; macOS/Windows lack explicit F_NOCACHE/FILE_FLAG_NO_BUFFERING.",
+      plats: { l: "Ready (O_DIRECT)", m: "Untested (/dev/rdiskN)", w: "Untested (PhysicalDriveN)" },
+      tech: "crates/foundling-image, crates/foundling-block/src/map.rs"
+    },
+    {
+      id: "st-trim-check", ch: "storage", status: "have",
+      title: "Up-front blank free-space (TRIM) check",
+      blurb: "Samples 512 spots before wasting hours carving",
+      plain: "Checks 512 free-space spots right away so it can tell you honestly if an SSD's TRIM or a full format already erased deleted data.",
+      limits: "Doesn't query low-level ATA DRAT/RZAT or NVMe DLFEAT flags.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-carve/src/blank.rs"
+    },
+    {
+      id: "st-fs-cards", ch: "storage", status: "have",
+      title: "Memory cards & USB sticks (FAT12/16/32, exFAT)",
+      blurb: "Deleted trees, quick formats, Windows cleared-start FAT32",
+      plain: "Recovers deleted files and whole folders with names and dates, joins split folders, recovers FAT32 files whose start Windows cleared, and finds folders after a quick format.",
+      limits: "Short 8.3-only FAT names lose their first letter (shown as _).",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-fat, crates/foundling-exfat"
+    },
+    {
+      id: "st-fs-windows", ch: "storage", status: "have",
+      title: "Windows drives (NTFS + Volume Shadow Copies)",
+      blurb: "Deleted/compressed files, quick-format MFT, 8 Shadow Copies",
+      plain: "Recovers fragmented and resident files, LZNT1 compressed folders, hard links, quick-format MFT records, and earlier/deleted file copies from up to 8 Windows System Restore / Previous Versions snapshots.",
+      limits: "Missing: $I30 index slack, $UsnJrnl/$LogFile, Alternate Data Streams, Recycle Bin $I original-path restore, and shadow copies stored on a separate drive.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-ntfs, crates/foundling-vss"
+    },
+    {
+      id: "st-fs-linux", ch: "storage", status: "have",
+      title: "Linux drives (ext2/3/4, Btrfs, XFS)",
+      blurb: "Journal, Btrfs CoW trees + checksums, XFS realtime groups",
+      plain: "Reads deleted copies from ext3/ext4 journals and leftover extent blocks; walks older Btrfs copy-on-write trees and checks every Btrfs data checksum (incl. zlib/zstd/LZO & Btrfs RAID); reads deleted names from XFS folders and Linux 6.13+ realtime groups.",
+      limits: "Btrfs and XFS are tested against spec-built images rather than real mkfs.btrfs/mkfs.xfs tools; ext external journals and pre-6.13 XFS realtime devices aren't supported.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-ext, crates/foundling-btrfs, crates/foundling-xfs"
+    },
+    {
+      id: "st-fs-mac", ch: "storage", status: "have",
+      title: "Mac drives (APFS, HFS+/HFSX & Time Machine)",
+      blurb: "Older checkpoints, local snapshots & journal replay",
+      plain: "Reads deleted files from APFS checkpoints, snapshots, and Time Machine local snapshots; replays HFS+ journals for unplugged drives and decompresses zlib/LZVN compressed Mac files.",
+      limits: "Mac LZFSE/LZBITMAP compressed files are listed as unreadable (existing Rust LZFSE crate uses heavy unsafe).",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-apfs, crates/foundling-hfs"
+    },
+    {
+      id: "st-part", ch: "storage", status: "have",
+      title: "Partition tables & wiped-partition search",
+      blurb: "MBR, GPT primary/backup, quick & deep header search",
+      plain: "Finds volumes on MBR, GPT, and whole-disk drives, and searches for lost boot sectors and Mac/NTFS headers when a partition table was wiped.",
+      limits: "No Apple Partition Map (APM), BSD disklabels, Windows Dynamic Disks, or Storage Spaces.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-part, crates/foundling-engine/src/lib.rs"
+    },
+    {
+      id: "st-crypt", ch: "storage", status: "have",
+      title: "BitLocker & LUKS1/LUKS2 read-only unlocking",
+      blurb: "Recovery key or password; zeroized secrets never logged",
+      plain: "Unlocks BitLocker (48-digit key, password, or paused protection) and LUKS1/LUKS2 drives read-only. Clearly detects and explains Windows EFS, Linux fscrypt, and Android Adoptable Storage.",
+      limits: "No BitLocker TPM-only/.BEK startup keys or partial encryption; no LUKS2 Serpent/Twofish or LVM-inside-LUKS.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-crypt"
+    },
+    {
+      id: "st-raid-containers", ch: "storage", status: "have",
+      title: "NAS/RAID assembly & 15+ VM/forensic disk images",
+      blurb: "md RAID, LVM2/SHR, Intel RST, DDF, VHDX/VMDK/QCOW2/E01/DMG",
+      plain: "Assembles Linux md RAID (even mid-reshape, with hot replacements or missing disks), LVM2/thin/cache/Synology SHR, and Intel RST / DDF RAID read-only. Opens VHD, VHDX, VMDK, QCOW2, VDI, Parallels, E01/Ex01, AFF/AFF4, DMG, sparseimage/bundle, and split raw images.",
+      limits: "Pre-elevation RAID detection works on Linux only; encrypted containers, segmented .dmgpart, VHD Set, and MAME CHD are unsupported.",
+      plats: { l: "Ready", m: "Untested pre-elevation", w: "Untested pre-elevation" },
+      tech: "crates/foundling-raid, crates/foundling-container"
+    },
+    {
+      id: "st-live-usb", ch: "storage", status: "missing",
+      title: "Bootable Foundling USB stick for startup drives",
+      blurb: "No Foundling live ISO/USB image built (UI advises Linux live USB instead)",
+      plain: "Needed when files were lost on the computer's own startup drive (which shouldn't be scanned while running from it). The intake screen accurately advises connecting the drive to another computer or booting a Linux live USB.",
+      limits: "No Foundling-branded bootable ISO/USB image builder exists yet.",
+      plats: { l: "Missing", m: "Missing", w: "Missing" },
+      tech: "crates/foundling-gui/ui/intake.slint:573"
+    },
+    {
+      id: "st-filevault-veracrypt", ch: "storage", status: "partway",
+      title: "Unlocking Apple FileVault (APFS) & VeraCrypt / TrueCrypt",
+      blurb: "APFS software FileVault & VeraCrypt/TrueCrypt AES-256-XTS built on CLI/engine",
+      plain: "Pure-Rust unlocking for VeraCrypt & TrueCrypt AES-256-XTS volumes ('foundling scan/recover --veracrypt [--pim N]', primary + hidden primary + backup + hidden backup headers, PBKDF2-SHA512/SHA256) and Apple APFS software FileVault volumes (Mac password or 24-character Personal Recovery Key via keybag DER, PBKDF2-HMAC-SHA256, RFC 3394 AES Key Unwrap, and transparent AES-128-XTS decryption). Both pass synthetic end-to-end recovery tests.",
+      limits: "GUI unlock prompts (FileVault & VeraCrypt), hardware T2/Secure Enclave Macs without software keybags, non-AES VeraCrypt cipher cascades (Serpent/Twofish/Camellia), and live real-hardware Mac/VeraCrypt tests are not wired yet.",
+      plats: { l: "CLI & engine ready (synthetic tests)", m: "CLI & engine ready (untested on T2/real Mac)", w: "CLI & engine ready (synthetic tests)" },
+      tech: "crates/foundling-crypt/src/veracrypt.rs, crates/foundling-apfs/src/{crypto,keybag,container,scan}.rs, foundling-cli"
+    },
+    {
+      id: "st-fs-missing", ch: "storage", status: "missing",
+      title: "ZFS, ReFS, F2FS, UFS, Dynamic Disks & Storage Spaces",
+      blurb: "Unsupported filesystems & volume managers",
+      plain: "No filesystem readers for ZFS, Windows ReFS, Android/Linux F2FS, BSD UFS, JFS, ReiserFS, browsable ISO/UDF, Windows Dynamic Disks/Storage Spaces, or Apple Core Storage/APM.",
+      limits: "Content carving can still rescue contiguous files on unencrypted volumes.",
+      plats: { l: "Missing", m: "Missing", w: "Missing" },
+      tech: "docs/architecture.md"
+    },
+    {
+      id: "st-fuse-phones", ch: "storage", status: "missing",
+      title: "Virtual FUSE mount & direct phone internal recovery",
+      blurb: "No FUSE mount; phones impossible over USB (advice shown)",
+      plain: "Cannot mount recovered folder trees as a virtual read-only drive (FUSE), and cannot recover directly from a phone's encrypted internal storage over USB.",
+      limits: "Phone memory cards in a card reader work normally.",
+      plats: { l: "Missing", m: "Missing", w: "Missing" },
+      tech: "docs/features.md"
+    },
+
+    // ---------- 4. FINDING & FIXING FILES ----------
+    {
+      id: "rec-carve", ch: "recovery", status: "have",
+      title: "Finding files by content",
+      blurb: "Structure-aware walking + smart metadata names",
+      plain: "Finds photos, 18+ camera RAW formats, videos, audio, Office/PDF/OpenDocument/iWork docs, archives, emails/PSTs, SQLite/KeePass, GPS & CAD files by walking file structure and naming them from EXIF dates, camera models, song tags, or titles.",
+      limits: "Coverage varies by format. See docs/features.md for supported file types.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-carve/src/formats/"
+    },
+    {
+      id: "rec-verify", ch: "recovery", status: "have",
+      title: "File checks and recovery estimates",
+      blurb: "See what Foundling could verify",
+      plain: "Looks complete means reliable records or a content check support the result. A guessed location, unexplained extra bytes or a structure check alone can leave a file unverified. Search can still find other files there.",
+      limits: "A successful decode cannot prove that a file belongs to a particular name. The JSON confidence field distinguishes a content check from a metadata estimate.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-carve, crates/foundling-core"
+    },
+    {
+      id: "rec-pieces", ch: "recovery", status: "have",
+      title: "Reassemble split photos, videos and documents",
+      blurb: "Find pieces written out of order or in turns with other files",
+      plain: "Tries up to six pieces for supported photos, movies, PNGs and bzip2 files. A baseline JPEG without restart markers can use up to three. It also checks three-piece files written out of order or in a repeating sequence with other files. A document or clip can continue after another file.",
+      limits: "Missing pieces and irregular write patterns can defeat the search. Some files remain unverified. If two orders give different pictures that both decode, the uncertain part is marked damaged.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-carve/src/{bifragment,layout,nested,movie,pngpieces,bzpieces}.rs, foundling-carve/src/layout/continuity.rs, foundling-engine/src/mend.rs"
+    },
+    {
+      id: "rec-video-repair", ch: "recovery", status: "have",
+      title: "Repair unplayable videos using a good reference clip",
+      blurb: "Find older clips in preallocated recordings and rebuild missing indexes",
+      plain: "Searches unused space after a valid recording for older clips. With a working video from the same camera and settings it can rebuild MP4/MOV or Motion JPEG AVI indexes. A surviving media box without its index is marked damaged.",
+      limits: "No ProRes RAW, non-MJPEG AVIs, MKV/WebM/MTS/WMV, or MP3/Opus/AC-3 audio.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-carve/src/{slack.rs,rebuild/}"
+    },
+    {
+      id: "rec-previews", ch: "recovery", status: "have",
+      title: "Safe previews (greyed damage, RAW, PSD/HEIC/AVIF, ICO/PNM/SVG & docs)",
+      blurb: "Photos (grey damage), PSD/PSB, HEIC/AVIF thumbs, ICO/PNM/SVG, MJPEG & docs",
+      plain: "Previews JPEG/PNG/GIF/BMP/WebP/TIFF (showing damaged pixels in grey), RAW embedded previews, Photoshop PSD/PSB thumbnails and 8-bit composites, HEIC/AVIF dimensions and embedded/EXIF thumbnails, ICO/CUR, Netpbm P5/P6, SVG metadata/dimensions, MJPEG frames, audio cover art, and first lines of PDF/Office/ODF/email/text files.",
+      limits: "H.264/HEVC/AV1 video streams without embedded cover art show metadata + icon instead of a decoded video frame; GIMP XCF and lossless/uncompressed HEVC frame decoding aren't implemented in pure Rust.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-preview/src/{lib,psd,heif,extra_img}.rs"
+    },
+    {
+      id: "rec-fast-carve", ch: "recovery", status: "have",
+      title: "Multi-threaded parallel carving candidate scanning",
+      blurb: "Parallel chunk header matching across worker threads via CarveOptions::threads",
+      plain: "Content carving fans out block-header candidate scanning across threads using std::thread::scope while preserving deterministic sorted carving order, paired with blank-block skipping on sparse images and SSDs.",
+      limits: "Header matching is parallelized without nightly portable_simd yet.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-carve/src/{dispatch,lib}.rs"
+    },
+    {
+      id: "rec-thumb-salvage", ch: "recovery", status: "partway",
+      title: "EXIF thumbnail salvage & SHA-256 deduplication",
+      blurb: "Salvages intact EXIF thumbnails from damaged JPEGs; CLI --dedup skips duplicates",
+      plain: "When a JPEG's main scan is overwritten or cut off, Foundling checks APP1 EXIF IFD1 and salvages any intact embedded JPEG thumbnail as a verified entry. During recovery, foundling-engine's pure-Rust SHA-256 deduplicator ('recover --dedup') keeps the best filesystem copy and skips byte-identical duplicates.",
+      limits: "Non-video structural repair (corrupt ZIP/PDF/SQLite/JPEG headers), GUI toggle for --dedup, and general headerless fragment carving remain unsupported.",
+      plats: { l: "Partial", m: "Partial", w: "Partial" },
+      tech: "crates/foundling-carve/src/formats/jpeg.rs, crates/foundling-engine/src/dedup.rs, foundling-cli"
+    },
+
+    // ---------- 5. CLI & UPDATES ----------
+    {
+      id: "cli-core", ch: "cli", status: "have",
+      title: "Headless CLI (devices, scan, recover, image, unprotect, repair-video)",
+      blurb: "Works over SSH / rescue Linux; safe two-stage Ctrl-C, -v/-q/--log-file",
+      plain: "Full command-line tool needing only libc. Supports interactive questions or automation flags, clean Ctrl-C protection cleanup, '--key' / FOUNDLING_KEY unlocking, and global '-v'/'-q'/'--log-file' logging controls.",
+      limits: "CLI text is English-only (not translated into DE/FR/ES/NL).",
+      plats: { l: "Ready", m: "Untested on hardware", w: "Untested on hardware" },
+      tech: "crates/foundling-cli/src/{main,logging}.rs"
+    },
+    {
+      id: "cli-privacy", ch: "cli", status: "have",
+      title: "Zero telemetry & strict privacy",
+      blurb: "No analytics, no crash uploads, zeroized keys",
+      plain: "Zero network code in core, CLI, or helper. The GUI can open saved files you select in a separate Zynk app. Foundling itself never uploads them.",
+      limits: "Only optional network code is behind foundling-update's 'https' feature.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "docs/architecture.md"
+    },
+    {
+      id: "cli-json", ch: "cli", status: "have",
+      title: "JSON output for scripts across all CLI commands",
+      blurb: "'--json' on devices, health, info, scan, recover, image, repair-video & unprotect",
+      plain: "Every data-producing CLI command supports structured '--json' output on stdout while '--quiet' / JSON mode suppresses stderr chatter for clean automation and CI pipelines.",
+      limits: "Human-readable prompts are English-only.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-cli/src/{main,info,guard}.rs"
+    },
+    {
+      id: "cli-updates", ch: "cli", status: "partway",
+      title: "Opt-out daily update check (Windows & macOS)",
+      blurb: "Built & tested, but dormant (UPDATE_URL is None)",
+      plain: "Checks once a day over HTTPS (with a plain 'Foundling' User-Agent, no version or tracking) and shows a quiet browser link if a newer release is out.",
+      limits: "Automatic checks are disabled. The app does not display release notes. The manifest relies on HTTPS.",
+      plats: { l: "Uses package manager", m: "Dormant (UPDATE_URL=None)", w: "Dormant (UPDATE_URL=None)" },
+      tech: "crates/foundling-update/src/lib.rs, foundling-gui/src/update.rs"
+    },
+    {
+      id: "cli-resume-filters", ch: "cli", status: "have",
+      title: "CLI scan manifests, checkpoint resume & rich filters",
+      blurb: "'--save-scan'/'--from-scan', '--checkpoint'/'--resume', '--dry-run', globs/sizes/dates",
+      plain: "CLI 'scan' can save full manifests ('--save-scan') so 'recover --from-scan' skips rescanning, and checkpoint/resume content carving ('--checkpoint'/'--resume') verified by source fingerprint. Both 'scan' and 'recover' support '--only', '--exclude', '--match', '--exclude-path', '--min-size', '--max-size', '--since', '--until', '--only-intact', and 'recover' adds '--dedup' and '--dry-run'.",
+      limits: "Resume checkpoints save carving progress per 16 MiB and on Ctrl-C rather than mid-file.",
+      plats: { l: "Ready", m: "Ready", w: "Ready" },
+      tech: "crates/foundling-cli/src/{main,manifest,filter}.rs, crates/foundling-core, foundling-carve"
+    },
+    {
+      id: "cli-extras", ch: "cli", status: "have",
+      title: "Standalone 'health'/'info' commands, completions & man page",
+      blurb: "'foundling health', 'foundling info', bash/zsh/fish/PS completions & foundling(1)",
+      plain: "Adds 'foundling health' (standalone S.M.A.R.T. query), 'foundling info' (partitions, containers, volumes & encryption without scanning files), 'foundling completions' for bash/zsh/fish/PowerShell, and 'foundling man' / committed packaging/linux/foundling.1 installed by install.sh.",
+      limits: "Direct device S.M.A.R.T. / hardware probing still untested on live macOS/Windows.",
+      plats: { l: "Ready", m: "CLI ready (untested on live HW)", w: "CLI ready (untested on live HW)" },
+      tech: "crates/foundling-cli/src/{info,extras}.rs, packaging/linux/{foundling.1,completions/,install.sh}"
+    },
+
+    // ---------- 6. TESTING & RELEASE ----------
+    {
+      id: "qa-checks", ch: "quality", status: "have",
+      title: "Safe Rust, spec testkit, Linux cross-checks & benchmarks",
+      blurb: "Read-only sources, public benchmarks and translation checks",
+      plain: "Zero hand-written unsafe code in the workspace (forbid workspace-wide; deny in foundling-gui for Slint-generated code), independent test image builder, Linux real-tool cross-checks (see ci.yml for the tools installed on Linux), automated WCAG contrast & translation tests, and comparison tables.",
+      limits: "Linux-tool cross-checks skip on macOS and Windows.",
+      plats: { l: "Ready", m: "Skips Linux-tool checks", w: "Skips Linux-tool checks" },
+      tech: "foundling-testkit, .github/workflows/ci.yml, docs/comparison.md"
+    },
+    {
+      id: "qa-fuzz", ch: "quality", status: "partway",
+      title: "Fuzz targets (fuzz/) & nightly Rust toolchain",
+      blurb: "Saved crashes are replayed in CI",
+      plain: "27 cargo-fuzz targets were built and documented for hostile disk inputs, and Foundling pins a Rust nightly toolchain for gen_blocks in exFAT.",
+      limits: "The standalone fuzz harness is absent. The checked-in tests cover previous crashes.",
+      plats: { l: "Regression tests only", m: "Regression tests only", w: "Regression tests only" },
+      tech: "docs/fuzzing.md, rust-toolchain.toml, .github/workflows/ci.yml"
+    },
+    {
+      id: "qa-hardware", ch: "quality", status: "missing",
+      title: "Real-hardware QA on macOS/Windows & real camera cards",
+      blurb: "No real Mac/Win drive runs; no real Btrfs/XFS/RAID tool checks",
+      plain: "Need end-to-end tests on real Macs and Windows PCs (real drives, UAC, TCC, APFS stores), real-world camera-shot SD cards, real-tool cross-checks for Btrfs/XFS/mdadm/LVM, and real screen-reader testing (NVDA, VoiceOver, Orca).",
+      limits: "Also missing multi-TB speed and memory benchmarks.",
+      plats: { l: "Missing Btrfs/XFS/RAID real-tool", m: "Untested on real hardware", w: "Untested on real hardware" },
+      tech: "README.md, docs/architecture.md"
+    },
+    {
+      id: "qa-release", ch: "quality", status: "partway",
+      title: "Release packages",
+      blurb: "Builds for Linux, macOS and Windows",
+      plain: "The release workflow prepares downloads, checksums and package manager manifests for review. Installers are still in development.",
+      limits: "Distribution signing, notarization, platform testing and publication remain separate steps.",
+      plats: { l: "Not published", m: "Not signed/published", w: "Not signed/published" },
+      tech: "docs/architecture.md, Cargo.toml, crates/foundling-update/src/lib.rs"
+    }
+  ];
+
+  const STATUS_INFO = {
+    have: { label: "Have", pill: "pill-have", dot: "dot-have" },
+    partway: { label: "Partway", pill: "pill-partway", dot: "dot-partway" },
+    missing: { label: "Missing", pill: "pill-missing", dot: "dot-missing" },
+    promised: { label: "Promised in UI", pill: "pill-promised", dot: "dot-promised" }
+  };
+
+  const state = {
+    chapter: "all",   // "all" | chapter id
+    status: "all",    // "all" | "have" | "partway" | "missing" | "promised"
+    query: "",
+    selectedId: null,
+    theme: "auto"
+  };
+
+  function applyTheme() {
+    const root = document.documentElement;
+    const btn = document.getElementById("themeBtn");
+    if (state.theme === "auto") {
+      const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      btn.textContent = "Auto";
+    } else {
+      root.setAttribute("data-theme", state.theme);
+      btn.textContent = state.theme === "dark" ? "Dark" : "Light";
+    }
+  }
+
+  function isHaveSide(it) {
+    return it.status === "have" || it.status === "partway";
+  }
+
+  function matchesStatus(it) {
+    if (state.status === "all") return true;
+    if (state.status === "missing") return it.status === "missing" || it.status === "promised";
+    return it.status === state.status;
+  }
+
+  function matchesQuery(it) {
+    if (!state.query) return true;
+    const q = state.query.toLowerCase();
+    return (it.title + " " + it.blurb + " " + it.plain + " " + it.limits + " " + it.tech).toLowerCase().includes(q);
+  }
+
+  function matches(it) {
+    return matchesStatus(it) && matchesQuery(it);
+  }
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderStatusBar() {
+    const visibleByQuery = ITEMS.filter(matchesQuery);
+    const c = {
+      all: visibleByQuery.length,
+      have: visibleByQuery.filter(x => x.status === "have").length,
+      partway: visibleByQuery.filter(x => x.status === "partway").length,
+      missing: visibleByQuery.filter(x => x.status === "missing" || x.status === "promised").length
+    };
+    const opts = [
+      ["all", "All", c.all],
+      ["have", "Have", c.have],
+      ["partway", "Partway", c.partway],
+      ["missing", "Missing", c.missing]
+    ];
+    const bar = document.getElementById("statusBar");
+    bar.innerHTML = opts.map(([k, lbl, n]) => `
+      <button type="button" class="seg-btn ${state.status === k ? "active" : ""}" role="tab" aria-selected="${state.status === k}" data-status="${k}">
+        ${lbl}<span class="seg-count">${n}</span>
+      </button>
+    `).join("");
+    bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      state.status = b.getAttribute("data-status");
+      render();
+    }));
+  }
+
+  function renderSidebar() {
+    const sb = document.getElementById("sidebar");
+    const totalVisible = ITEMS.filter(matches).length;
+    const promisedCount = ITEMS.filter(x => x.status === "promised").length;
+
+    let html = `
+      <button type="button" class="nav-item ${state.chapter === "all" && state.status !== "promised" ? "active" : ""}" data-ch="all">
+        <span>Whole map</span>
+        <span class="nav-count">${totalVisible}</span>
+      </button>
+      <div class="nav-divider"></div>
+    `;
+
+    for (const ch of CHAPTERS) {
+      const n = ITEMS.filter(x => x.ch === ch.id && matches(x)).length;
+      const active = state.chapter === ch.id && state.status !== "promised";
+      html += `
+        <button type="button" class="nav-item ${active ? "active" : ""}" data-ch="${ch.id}">
+          <span>${esc(ch.title)}</span>
+          <span class="nav-count">${n}</span>
+        </button>
+      `;
+    }
+
+    if (promisedCount > 0) {
+      html += `
+        <div class="nav-spacer"></div>
+        <button type="button" class="promised-pill ${state.status === "promised" ? "active" : ""}" id="promisedBtn">
+          <span>&#9888; Promised in UI, not built</span>
+          <span>${promisedCount}</span>
+        </button>
+      `;
+    }
+
+    sb.innerHTML = html;
+    sb.querySelectorAll("[data-ch]").forEach(b => b.addEventListener("click", () => {
+      state.chapter = b.getAttribute("data-ch");
+      if (state.status === "promised") state.status = "all";
+      render();
+    }));
+    document.getElementById("promisedBtn")?.addEventListener("click", () => {
+      if (state.status === "promised") {
+        state.status = "all";
+      } else {
+        state.status = "promised";
+        state.chapter = "all";
+      }
+      render();
+    });
+  }
+
+  function renderCompactRow(it) {
+    const dot = STATUS_INFO[it.status].dot;
+    const scopeTag = it.scope ? `<span class="micro-tag micro-scope">${esc(it.scope)}</span>` : "";
+    const statusTag = it.status === "partway"
+      ? `<span class="micro-tag micro-partway">Partway</span>`
+      : it.status === "promised"
+        ? `<span class="micro-tag micro-promised">In UI</span>`
+        : "";
+    const tag = scopeTag || statusTag ? `<span style="display:inline-flex;gap:4px;flex-shrink:0">${scopeTag}${statusTag}</span>` : "";
+    const sel = state.selectedId === it.id ? "selected" : "";
+    return `
+      <li>
+        <button type="button" class="row-btn ${sel}" data-id="${it.id}">
+          <span class="row-left">
+            <span class="dot ${dot}" aria-hidden="true"></span>
+            <span class="row-title">${esc(it.title)}</span>
+          </span>
+          ${tag}
+        </button>
+      </li>
+    `;
+  }
+
+  function renderFocusRow(it) {
+    const dot = STATUS_INFO[it.status].dot;
+    const scopeTag = it.scope ? `<span class="micro-tag micro-scope">${esc(it.scope)}</span>` : "";
+    const statusTag = it.status === "partway"
+      ? `<span class="micro-tag micro-partway">Partway</span>`
+      : it.status === "promised"
+        ? `<span class="micro-tag micro-promised">In UI</span>`
+        : "";
+    const tag = scopeTag || statusTag ? `<span style="display:inline-flex;gap:4px;flex-shrink:0">${scopeTag}${statusTag}</span>` : "";
+    const sel = state.selectedId === it.id ? "selected" : "";
+    return `
+      <button type="button" class="focus-row ${sel}" data-id="${it.id}">
+        <span class="dot ${dot}" aria-hidden="true"></span>
+        <span class="focus-row-body">
+          <div class="focus-row-title">${esc(it.title)}</div>
+          <div class="focus-row-sub">${esc(it.blurb)}</div>
+        </span>
+        ${tag}
+      </button>
+    `;
+  }
+
+  function renderCanvas() {
+    const canvas = document.getElementById("canvas");
+    const hasPromised = ITEMS.some(x => x.status === "promised");
+    const legend = `
+      <div class="legend" aria-label="Status key">
+        <span class="legend-item"><span class="dot dot-have"></span>Have</span>
+        <span class="legend-item"><span class="dot dot-partway"></span>Partway / untested</span>
+        <span class="legend-item"><span class="dot dot-missing"></span>Missing</span>
+        ${hasPromised ? `<span class="legend-item" id="legendPromised"><span class="dot dot-promised"></span>Promised in UI</span>` : ""}
+      </div>
+    `;
+
+    if (state.chapter === "all") {
+      const visibleChs = CHAPTERS.filter(ch => ITEMS.some(it => it.ch === ch.id && matches(it)));
+      const title = state.status === "promised" ? "Promised in the desktop app, not built yet" : "Whole map";
+      const sub = state.status === "promised"
+        ? "Places where the UI promises something the code does not do yet."
+        : "Click any line for plain-English details, platform readiness, and code locations.";
+
+      if (visibleChs.length === 0) {
+        canvas.innerHTML = `<div class="empty-state">Nothing matches your current filter or search.</div>`;
+        return;
+      }
+
+      const cards = visibleChs.map(ch => {
+        const list = ITEMS.filter(it => it.ch === ch.id && matches(it));
+        const have = list.filter(isHaveSide);
+        const miss = list.filter(it => !isHaveSide(it));
+        return `
+          <section class="chapter-card">
+            <div class="chapter-top">
+              <h2>${esc(ch.title)}</h2>
+              <button type="button" class="open-ch" data-open-ch="${ch.id}">Open &rarr;</button>
+            </div>
+            ${have.length ? `
+              <div>
+                <h3 class="group-label">What we have (${have.length})</h3>
+                <ul class="item-list">${have.map(renderCompactRow).join("")}</ul>
+              </div>
+            ` : ""}
+            ${miss.length ? `
+              <div>
+                <h3 class="group-label">What we're missing (${miss.length})</h3>
+                <ul class="item-list">${miss.map(renderCompactRow).join("")}</ul>
+              </div>
+            ` : ""}
+          </section>
+        `;
+      }).join("");
+
+      canvas.innerHTML = `
+        <div class="canvas-head">
+          <div>
+            <h1>${title}</h1>
+            <p class="canvas-sub">${sub}</p>
+          </div>
+          ${legend}
+        </div>
+        <div class="chapters-grid">${cards}</div>
+      `;
+    } else {
+      const ch = CHAPTERS.find(c => c.id === state.chapter);
+      const list = ITEMS.filter(it => it.ch === ch.id && matches(it));
+      const have = list.filter(isHaveSide);
+      const miss = list.filter(it => !isHaveSide(it));
+
+      const cols = list.length === 0
+        ? `<div class="empty-state">No matching items in ${esc(ch.title)}.</div>`
+        : `
+          <div class="focus-cols">
+            <section class="focus-col">
+              <div class="focus-col-head">
+                <h2>What we have</h2>
+                <span>${have.length} item${have.length === 1 ? "" : "s"}</span>
+              </div>
+              ${have.length ? have.map(renderFocusRow).join("") : `<p class="canvas-sub">Nothing shown under current filter.</p>`}
+            </section>
+            <section class="focus-col">
+              <div class="focus-col-head">
+                <h2>What we're missing</h2>
+                <span>${miss.length} item${miss.length === 1 ? "" : "s"}</span>
+              </div>
+              ${miss.length ? miss.map(renderFocusRow).join("") : `<p class="canvas-sub">Nothing shown under current filter.</p>`}
+            </section>
+          </div>
+        `;
+
+      canvas.innerHTML = `
+        <div class="canvas-head">
+          <div>
+            <button type="button" class="back-link" id="backWhole">&larr; Whole map</button>
+            <h1>${esc(ch.title)}</h1>
+            <p class="canvas-sub">${esc(ch.sub)} &mdash; click any item for details.</p>
+          </div>
+          ${legend}
+        </div>
+        ${cols}
+      `;
+      document.getElementById("backWhole").addEventListener("click", () => {
+        state.chapter = "all";
+        render();
+      });
+    }
+
+    canvas.querySelectorAll("[data-open-ch]").forEach(b => b.addEventListener("click", () => {
+      state.chapter = b.getAttribute("data-open-ch");
+      render();
+    }));
+
+    canvas.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => {
+      openDrawer(b.getAttribute("data-id"));
+    }));
+  }
+
+  let lastTriggerId = null;
+
+  function openDrawer(id) {
+    const it = ITEMS.find(x => x.id === id);
+    if (!it) return;
+    lastTriggerId = id;
+    state.selectedId = id;
+    const ch = CHAPTERS.find(c => c.id === it.ch);
+    const info = STATUS_INFO[it.status];
+
+    const pill = document.getElementById("drawerPill");
+    pill.className = "status-pill " + info.pill;
+    pill.innerHTML = `<span class="dot ${info.dot}"></span>${info.label}`;
+
+    document.getElementById("drawerTitle").textContent = it.title;
+    document.getElementById("drawerChapter").textContent = ch.title;
+    document.getElementById("drawerPlain").textContent = it.plain;
+    document.getElementById("drawerLimits").textContent = it.limits;
+    document.getElementById("drawerTech").textContent = it.tech;
+
+    const plats = [
+      ["Linux", it.plats.l],
+      ["macOS", it.plats.m],
+      ["Windows", it.plats.w]
+    ];
+    document.getElementById("drawerPlats").innerHTML = plats.map(([name, val]) => {
+      const color = val.startsWith("Ready") ? "var(--have-fg)"
+        : (val.startsWith("Missing") || val.startsWith("Not published") || val.startsWith("Not signed") || val.startsWith("Broken")) ? "var(--missing-fg)"
+        : "var(--partway-fg)";
+      return `<div class="plat-row"><span>${name}</span><span class="plat-state" style="color:${color}">${esc(val)}</span></div>`;
+    }).join("");
+
+    document.querySelector(".topbar")?.setAttribute("inert", "");
+    document.querySelector(".shell")?.setAttribute("inert", "");
+    document.getElementById("drawer").classList.add("open");
+    document.getElementById("drawer").setAttribute("aria-hidden", "false");
+    document.getElementById("backdrop").classList.add("open");
+    document.getElementById("closeDrawer").focus();
+    renderCanvas();
+  }
+
+  function closeDrawer() {
+    const restoreId = lastTriggerId;
+    lastTriggerId = null;
+    state.selectedId = null;
+    document.getElementById("drawer").classList.remove("open");
+    document.getElementById("drawer").setAttribute("aria-hidden", "true");
+    document.getElementById("backdrop").classList.remove("open");
+    document.querySelector(".topbar")?.removeAttribute("inert");
+    document.querySelector(".shell")?.removeAttribute("inert");
+    renderCanvas();
+    if (restoreId) {
+      const btn = document.querySelector(`[data-id="${CSS.escape(restoreId)}"]`);
+      btn?.focus();
+    }
+  }
+
+  function render() {
+    renderStatusBar();
+    renderSidebar();
+    renderCanvas();
+  }
+
+  const searchInput = document.getElementById("searchInput");
+  const clearBtn = document.getElementById("clearSearch");
+  const searchKbd = document.getElementById("searchKbd");
+  searchInput.addEventListener("input", () => {
+    state.query = searchInput.value.trim();
+    clearBtn.classList.toggle("hidden", !state.query);
+    searchKbd.classList.toggle("hidden", !!state.query);
+    render();
+  });
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    state.query = "";
+    clearBtn.classList.add("hidden");
+    searchKbd.classList.remove("hidden");
+    searchInput.focus();
+    render();
+  });
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    state.theme = state.theme === "auto" ? "light" : state.theme === "light" ? "dark" : "auto";
+    applyTheme();
+  });
+
+  document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+  document.getElementById("backdrop").addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.selectedId) {
+      closeDrawer();
+    } else if (e.key === "/" && !state.selectedId && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      if (state.theme === "auto") applyTheme();
+    });
+  }
+
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>

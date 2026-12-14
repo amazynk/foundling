@@ -1,0 +1,28 @@
+[package]
+name = "foundling-apfs"
+description = "Recovery-oriented APFS reader: checkpoints, snapshots and copy-on-write leftovers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aes = { version = "0.9.4", features = ["zeroize"] }
+foundling-block.workspace = true
+foundling-core.workspace = true
+hmac = "0.13.0"
+log.workspace = true
+pbkdf2 = { version = "0.13.0", default-features = false, features = ["hmac"] }
+sha2 = "0.11.1"
+thiserror.workspace = true
+xts-mode = "0.6.0"
+zeroize = "1.9.1"
+
+[dev-dependencies]
+foundling-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

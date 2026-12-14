@@ -1,0 +1,31 @@
+# Vendored subset of compcol 0.6.11 (MIT, https://github.com/KarpelesLab/compcol)
+# with binal's local patches (BINAL_PATCHES.md). Only the codecs Foundling
+# uses are kept; see src/lib.rs and docs/THIRD-PARTY.md.
+[package]
+name = "compcol"
+version = "0.6.11"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Vendored subset of compcol: LZX, Quantum, Brotli, PPMd and RAR decoders."
+publish = false
+
+[features]
+default = []
+alloc = []
+std = ["alloc"]
+brotli = ["alloc"]
+lzx = ["alloc"]
+quantum = ["alloc"]
+ppmd = ["alloc"]
+rar3 = ["alloc", "ppmd"]
+rar5 = ["alloc"]
+
+[lints.rust]
+unsafe_code = "forbid"
+# The kept modules still test for features of codecs left out (zlib, gzip,
+# a public checksum module); those are simply off here.
+unexpected_cfgs = "allow"
+
+# Not part of Foundling's workspace (which excludes vendor/).
+[workspace]
