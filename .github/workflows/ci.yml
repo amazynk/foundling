@@ -21,7 +21,7 @@ jobs:
   fmt:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Installs the pinned nightly from rust-toolchain.toml.
       - run: rustup toolchain install
       - run: cargo fmt --all --check
@@ -34,7 +34,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Linux packages (Slint's window backends, test tools)
         if: runner.os == 'Linux'
         run: |
@@ -73,7 +73,7 @@ jobs:
     name: Parser regressions and available fuzz targets
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       - name: Replay saved crashes
@@ -94,7 +94,7 @@ jobs:
     # The package definitions, checked without building packages.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Tools
         run: |
           sudo apt-get update
