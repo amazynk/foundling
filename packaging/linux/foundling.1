@@ -1,0 +1,355 @@
+.TH FOUNDLING 1 "2026" "Foundling 0.1.0" "User Commands"
+.SH NAME
+foundling \- Find and recover lost files without ever writing to the source
+.SH SYNOPSIS
+.B foundling
+.RI [ GLOBAL\ OPTIONS ]
+.I COMMAND
+.RI [ ARGS ]
+.br
+.B foundling
+.B \-\-gui
+.RI [ GUI\ OPTIONS ]
+.SH DESCRIPTION
+Foundling is a read-only data recovery tool for memory cards, USB sticks, external/internal drives, multi-disk NAS/RAID image folders, and virtual machine disks (VHD, VHDX, VMDK, QCOW2, VDI, E01, DMG). Source drives are never written to, and recovery refuses to write onto the physical disk being recovered.
+.SH GLOBAL OPTIONS
+.TP
+.B \-v, \-\-verbose
+Show diagnostic log messages on stderr (repeat for more detail: \-v, \-vv, \-vvv)
+.TP
+.B \-q, \-\-quiet
+Suppress progress spinners and informational notes on stderr
+.TP
+.B \-\-log\-file
+Write diagnostic logs to a file
+.SH COMMANDS
+.SS devices
+List storage devices
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS health
+Check a drive's S.M.A.R.T. health report without scanning files
+.TP
+.B DEVICE
+The device to query, e.g. `/dev/sdb`
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS info
+Inspect partitions, encrypted volumes, containers, and drive metadata without scanning files
+.TP
+.B SOURCE
+A device (`/dev/sdb`), disk image, or NAS folder
+.TP
+.B \-\-mapfile
+A ddrescue mapfile for the image
+.TP
+.B \-\-deep\-search
+Search the whole source for lost volumes, not just the start
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS scan
+Find volumes (FAT, exFAT, NTFS, ext2/3/4, Btrfs, XFS, HFS+, APFS) and recoverable files on a device or image
+.TP
+.B SOURCE
+A device (`/dev/sdb`), an image file, or a folder of disk images taken from a NAS (put together as the NAS stored them)
+.TP
+.B \-\-mapfile
+A ddrescue mapfile for the image. Unrescued areas read as missing, never as zeros
+.TP
+.B \-\-deep\-search
+Search the whole source for lost volumes, not just the start
+.TP
+.B \-\-no\-orphans
+Skip the free\-space scan for folders from before a quick format (faster)
+.TP
+.B \-\-volume
+Only use the volume with this number (see `scan`)
+.TP
+.B \-\-image\-to
+Copy the device to this image file first, then scan the copy
+.TP
+.B \-\-what
+What happened. Answers that question in advance
+.TP
+.B \-\-media
+What kind of storage it is
+.TP
+.B \-\-format\-took
+How long the format took (quick = seconds, full = minutes or more)
+.TP
+.B \-\-used\-since
+Whether it was used after the loss
+.TP
+.B \-\-symptom
+For a drive that isn't working: what it does
+.TP
+.B \-\-no\-questions
+Don't ask questions. Plan from the flags given and from what the device reports
+.TP
+.B \-\-anyway
+Scan even when the plan says to stop (e.g. a drive making noises)
+.TP
+.B \-\-carve
+Always search by content (carving), even if the plan says it isn't needed
+.TP
+.B \-\-no\-carve
+Never search by content
+.TP
+.B \-\-allow\-mounted
+Work on the drive even while it's mounted or in use. Not recommended: the computer can erase (TRIM) or overwrite deleted data meanwhile
+.TP
+.B \-\-no\-protect
+Don't protect the drive (no unmount, no TRIM block, no read\-only flag)
+.TP
+.B \-\-trim\-off\-system\-wide
+Also turn TRIM off for the whole computer until Foundling finishes (Linux: pauses fstrim.timer; Windows: DisableDeleteNotify)
+.TP
+.B \-y, \-\-yes
+Don't ask before unmounting the drive
+.TP
+.B \-\-key
+Ask for the key of an encrypted volume (a BitLocker recovery key or password, a LUKS passphrase, or an APFS FileVault password) without showing it. Piped in, one line is read from standard input. Scripts can set FOUNDLING_KEY instead
+.TP
+.B \-\-veracrypt
+Try unlocking the source or its partitions as a VeraCrypt / TrueCrypt AES\-256\-XTS volume using the key from `\-\-key` or `FOUNDLING_KEY`
+.TP
+.B \-\-pim
+Custom VeraCrypt PIM (Personal Iterations Multiplier) when `\-\-veracrypt` is set
+.TP
+.B \-\-all
+Include files that aren't deleted
+.TP
+.B \-\-only
+Only include these extensions, e.g. `jpg,cr3,mp4` or `mp3,flac,eml`
+.TP
+.B \-\-exclude
+Exclude these extensions, e.g. `tmp,lnk,ini`
+.TP
+.B \-\-match
+Only include entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case\-insensitively. Repeatable
+.TP
+.B \-\-exclude\-path
+Exclude entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case\-insensitively. Repeatable
+.TP
+.B \-\-min\-size
+Only include files at least this large (e.g. `10K`, `5MiB`, `2G`)
+.TP
+.B \-\-max\-size
+Only include files at most this large (e.g. `500MB`, `4GiB`)
+.TP
+.B \-\-since
+Only include files modified or created on/after `YYYY\-MM\-DD` or `YYYY\-MM\-DDTHH:MM:SS`
+.TP
+.B \-\-until
+Only include files modified or created on/before `YYYY\-MM\-DD` or `YYYY\-MM\-DDTHH:MM:SS`
+.TP
+.B \-\-only\-intact
+Only include files supported by their records or verified content
+.TP
+.B \-\-save\-scan
+Save the complete scan results to a manifest file for `recover \-\-from\-scan`
+.TP
+.B \-\-checkpoint
+Save periodic content\-carving checkpoints to a file
+.TP
+.B \-\-resume
+Resume content carving from a previously saved checkpoint file
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS image
+Copy a device to an image file first (gently, resumable, ddrescue\-compatible map), then scan the copy. Best for SSDs and failing drives
+.TP
+.B SOURCE
+The device to copy, e.g. `/dev/sdb`
+.TP
+.B DEST
+The image file to write, on a *different* drive
+.TP
+.B \-\-map
+Map file (ddrescue format). Defaults to the image path plus `.map`
+.TP
+.B \-\-no\-scrape
+Only do the fast copy pass; leave unreadable areas for a later run
+.TP
+.B \-\-retries
+Extra passes over unreadable sectors
+.TP
+.B \-\-allow\-mounted
+Work on the drive even while it's mounted or in use. Not recommended: the computer can erase (TRIM) or overwrite deleted data meanwhile
+.TP
+.B \-\-no\-protect
+Don't protect the drive (no unmount, no TRIM block, no read\-only flag)
+.TP
+.B \-\-trim\-off\-system\-wide
+Also turn TRIM off for the whole computer until Foundling finishes (Linux: pauses fstrim.timer; Windows: DisableDeleteNotify)
+.TP
+.B \-y, \-\-yes
+Don't ask before unmounting the drive
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS unprotect
+Undo drive protections left behind by a run that was killed or crashed
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS recover
+Recover files into a folder on a *different* drive
+.TP
+.B SOURCE
+A device (`/dev/sdb`), an image file, or a folder of disk images taken from a NAS (put together as the NAS stored them)
+.TP
+.B \-\-mapfile
+A ddrescue mapfile for the image. Unrescued areas read as missing, never as zeros
+.TP
+.B \-\-deep\-search
+Search the whole source for lost volumes, not just the start
+.TP
+.B \-\-no\-orphans
+Skip the free\-space scan for folders from before a quick format (faster)
+.TP
+.B \-\-volume
+Only use the volume with this number (see `scan`)
+.TP
+.B \-\-image\-to
+Copy the device to this image file first, then scan the copy
+.TP
+.B \-\-what
+What happened. Answers that question in advance
+.TP
+.B \-\-media
+What kind of storage it is
+.TP
+.B \-\-format\-took
+How long the format took (quick = seconds, full = minutes or more)
+.TP
+.B \-\-used\-since
+Whether it was used after the loss
+.TP
+.B \-\-symptom
+For a drive that isn't working: what it does
+.TP
+.B \-\-no\-questions
+Don't ask questions. Plan from the flags given and from what the device reports
+.TP
+.B \-\-anyway
+Scan even when the plan says to stop (e.g. a drive making noises)
+.TP
+.B \-\-carve
+Always search by content (carving), even if the plan says it isn't needed
+.TP
+.B \-\-no\-carve
+Never search by content
+.TP
+.B \-\-allow\-mounted
+Work on the drive even while it's mounted or in use. Not recommended: the computer can erase (TRIM) or overwrite deleted data meanwhile
+.TP
+.B \-\-no\-protect
+Don't protect the drive (no unmount, no TRIM block, no read\-only flag)
+.TP
+.B \-\-trim\-off\-system\-wide
+Also turn TRIM off for the whole computer until Foundling finishes (Linux: pauses fstrim.timer; Windows: DisableDeleteNotify)
+.TP
+.B \-y, \-\-yes
+Don't ask before unmounting the drive
+.TP
+.B \-\-key
+Ask for the key of an encrypted volume (a BitLocker recovery key or password, a LUKS passphrase, or an APFS FileVault password) without showing it. Piped in, one line is read from standard input. Scripts can set FOUNDLING_KEY instead
+.TP
+.B \-\-veracrypt
+Try unlocking the source or its partitions as a VeraCrypt / TrueCrypt AES\-256\-XTS volume using the key from `\-\-key` or `FOUNDLING_KEY`
+.TP
+.B \-\-pim
+Custom VeraCrypt PIM (Personal Iterations Multiplier) when `\-\-veracrypt` is set
+.TP
+.B \-o, \-\-to
+Where to put recovered files. It must not be on the source device
+.TP
+.B \-\-all
+Also copy files that aren't deleted
+.TP
+.B \-\-only
+Only include these extensions, e.g. `jpg,cr3,mp4` or `mp3,flac,eml`
+.TP
+.B \-\-exclude
+Exclude these extensions, e.g. `tmp,lnk,ini`
+.TP
+.B \-\-match
+Only include entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case\-insensitively. Repeatable
+.TP
+.B \-\-exclude\-path
+Exclude entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case\-insensitively. Repeatable
+.TP
+.B \-\-min\-size
+Only include files at least this large (e.g. `10K`, `5MiB`, `2G`)
+.TP
+.B \-\-max\-size
+Only include files at most this large (e.g. `500MB`, `4GiB`)
+.TP
+.B \-\-since
+Only include files modified or created on/after `YYYY\-MM\-DD` or `YYYY\-MM\-DDTHH:MM:SS`
+.TP
+.B \-\-until
+Only include files modified or created on/before `YYYY\-MM\-DD` or `YYYY\-MM\-DDTHH:MM:SS`
+.TP
+.B \-\-only\-intact
+Only include files supported by their records or verified content
+.TP
+.B \-\-include\-overwritten
+Also restore files whose data has been reused. They will be partly or wholly someone else's data
+.TP
+.B \-\-from\-scan
+Reuse a scan manifest saved with `scan \-\-save\-scan` instead of rescanning
+.TP
+.B \-\-dedup
+Skip duplicate files whose readable content has the same SHA\-256 hash
+.TP
+.B \-\-dry\-run
+List what would be recovered without writing any files
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS repair\-video
+Repair an MP4/MOV (or Motion JPEG AVI) video that won't play because its index was never written (the camera's battery ran out, the card filled up), with the help of a video that plays, recorded on the same camera or phone with the same settings. Writes a new, repaired copy; nothing is changed
+.TP
+.B \-r, \-\-reference
+A video that plays, from the same camera or phone, same settings
+.TP
+.B BROKEN
+The video that won't play
+.TP
+.B OUT
+The repaired copy to write. It must not exist yet
+.TP
+.B \-\-allow\-same\-drive
+Allow writing the copy onto the drive the broken video is on. Don't, if you still hope to recover deleted files from that drive
+.TP
+.B \-\-json
+Output machine\-readable JSON
+.SS completions
+Print shell completion rules for bash, zsh, fish, or PowerShell
+.TP
+.B SHELL
+Target shell
+.SS man
+Print a Unix manual page (`foundling.1`) in roff format
+.SH ENVIRONMENT
+.TP
+.B FOUNDLING_KEY
+BitLocker, LUKS, VeraCrypt/TrueCrypt, or APFS FileVault passphrase for unattended unlocking.
+.TP
+.B FOUNDLING_GUI_PATH
+Override path to the desktop window binary for \fB\-\-gui\fR.
+.SH EXAMPLES
+.nf
+foundling devices
+foundling info /dev/sdb
+foundling scan card.img --save-scan card.scan.json
+foundling recover card.img --from-scan card.scan.json --only jpg,cr3 --only-intact -o /mnt/backup
+.fi
+.SH LICENSE
+MIT

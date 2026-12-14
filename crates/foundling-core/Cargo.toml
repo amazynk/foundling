@@ -1,0 +1,25 @@
+[package]
+name = "foundling-core"
+description = "Foundling's recovery model: recovered entries, extents, evidence, and restoring them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+log.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+miniz_oxide = "0.9.1"
+# Btrfs zstd-compressed files (already used by foundling-container).
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+# An LZO1X compressor written apart from `lzo`, to check it against.
+foundling-testkit.workspace = true
+
+[lints]
+workspace = true

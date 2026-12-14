@@ -1,0 +1,202 @@
+// Where to save, saving, and done.
+
+import { Theme } from "theme.slint";
+import { Ui } from "state.slint";
+import { Page, Actions, ActionBar } from "page.slint";
+import { DriveCard } from "intake.slint";
+import { Header, Label, Hint, Btn, Bar, Banner, Panel, SubHeading, Link, Modal } from "widgets.slint";
+
+component PathBox inherits Rectangle {
+    in property <string> text;
+    border-radius: 8px;
+    background: Theme.surface;
+    border-width: Theme.high-contrast ? 1px : 0px;
+    border-color: Theme.line;
+    accessible-role: AccessibleRole.text;
+    accessible-label: text;
+    HorizontalLayout {
+        padding: 8px;
+        padding-left: 12px;
+        padding-right: 12px;
+        Text {
+            text: root.text;
+            font-family: "monospace";
+            font-size: Theme.small;
+            color: Theme.ink;
+            wrap: word-wrap;
+        }
+    }
+}
+
+export component SaveScreen inherits VerticalLayout {
+    Page {
+    Header {
+        title: Ui.v-title;
+        text: Ui.v-sub;
+    }
+    if !Ui.v-saving: VerticalLayout {
+        spacing: 10px;
+        accessible-role: radio-group;
+        accessible-label: @tr("Where to save");
+        for d[i] in Ui.v-dests: DriveCard {
+            name: d.name;
+            detail: d.detail;
+            icon: d.icon;
+            tag: d.tag;
+            tone: d.tone;
+            selected: d.selected;
+            enabled: d.enabled;
+            clicked => { Ui.act("pick-target", i); }
+        }
+        if Ui.v-dests.length == 0: Banner {
+            kind: 2;
+            HorizontalLayout {
+                padding: 14px;
+                Label { text: @tr("Looking for places to save… Plug in another drive or USB stick if you have one."); color: Theme.muted; }
+            }
+        }
+        HorizontalLayout {
+            spacing: 12px;
+            alignment: start;
+            Btn {
+                text: @tr("Choose another folder…");
+                compact: true;
+                clicked => { Ui.act("choose-target", 0); }
+            }
+            VerticalLayout {
+                alignment: center;
+                Link {
+                    text: Ui.v-typing ? @tr("Hide") : @tr("Type folder path instead");
+                    clicked => { Ui.v-typing = !Ui.v-typing; }
+                }
+            }
+        }
+        if Ui.v-typing: HorizontalLayout {
+            spacing: 8px;
+            Rectangle {
+                horizontal-stretch: 1;
+                height: 36px;
+                border-radius: 8px;
+                border-width: dest-field.has-focus ? 2px : 1px;
+                border-color: dest-field.has-focus ? Theme.accent : Theme.line;
+                background: Theme.surface;
+                dest-field := TextInput {
+                    x: 12px;
+                    width: parent.width - 24px;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    single-line: true;
+                    text <=> Ui.v-typed;
+                    font-size: Theme.small;
+                    color: Theme.ink;
+                    selection-background-color: Theme.accent-soft;
+                    selection-foreground-color: Theme.ink;
+                    accessible-role: text-input;
+                    accessible-label: @tr("Folder path to save recovered files into");
+                    enabled: !Modal.open;
+                    init => { self.focus(); }
+                    accepted => { Ui.act("choose-typed-target", 0); }
+                }
+            }
+            Btn { text: @tr("Use this folder"); compact: true; enabled: Ui.v-typed != ""; clicked => { Ui.act("choose-typed-target", 0); } }
+        }
+    }
+    if !Ui.v-saving && Ui.v-path != "": PathBox { text: Ui.v-path; }
+    if Ui.v-saving: VerticalLayout {
+        spacing: 8px;
+        HorizontalLayout {
+            Text { text: Ui.v-prog-left; font-weight: 700; color: Theme.ink; font-size: Theme.body; horizontal-stretch: 1; }
+            Text { text: Ui.v-prog-right; color: Theme.ink; font-size: Theme.body; }
+        }
+        Bar { value: Ui.v-progress; accessible-label: @tr("Saving"); }
+    }
+    }
+    ActionBar {
+        if !Ui.v-saving: Btn { text: @tr("Back"); kind: 0; clicked => { Ui.act("goto-results", 0); } }
+        if !Ui.v-saving: Btn { text: @tr("Save files"); kind: 2; enabled: Ui.v-can-save; clicked => { Ui.act("save", 0); } }
+        if Ui.v-saving: Btn { text: Ui.v-cancelling ? @tr("Stopping…") : @tr("Stop saving"); enabled: !Ui.v-cancelling; clicked => { Ui.act("cancel-save", 0); } }
+        if Ui.v-saving: Hint { text: @tr("Files already saved are kept."); }
+    }
+}
+
+export component DoneScreen inherits Page {
+    // Not a fixed-width layout child: that would narrow the whole column.
+    Rectangle {
+        height: 56px;
+        Rectangle {
+            x: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 28px;
+            background: Theme.ok-soft;
+            accessible-role: none;
+            Text { text: "✓"; color: Theme.ok; font-size: 26px; font-weight: 700; }
+        }
+    }
+    Header {
+        title: Ui.d-title;
+        text: Ui.d-sub;
+    }
+    PathBox { text: Ui.d-path; }
+    if Ui.d-unreadable != "": Hint { text: Ui.d-unreadable; color: Theme.ink; }
+    if Ui.d-failed != "": Banner {
+        kind: 1;
+        HorizontalLayout {
+            padding: 14px;
+            Label { text: Ui.d-failed; font-size: Theme.small; }
+        }
+    }
+    Actions {
+        Btn { text: @tr("Open folder"); kind: 2; clicked => { Ui.act("open-folder", 0); } }
+        if Ui.d-image-copy: Btn { text: @tr("Open copy to search it"); enabled: !Ui.d-ejecting; clicked => { Ui.act("open-copied-image", 0); } }
+        if !Ui.d-image-copy && Ui.d-can-save-more: Btn { text: @tr("Save more files"); enabled: !Ui.d-ejecting; clicked => { Ui.act("goto-results", 0); } }
+    }
+    Actions {
+        if Ui.d-can-share: Btn {
+            text: @tr("Share with Zynk…");
+            compact: true;
+            app-icon: @image-url("icons/apps/zynk.png");
+            enabled: !Ui.d-ejecting && !Ui.zynk-busy;
+            clicked => { Ui.act("zynk", 0); }
+        }
+        if !Ui.d-image-copy: Btn { text: @tr("Export report…"); compact: true; enabled: !Ui.d-ejecting; clicked => { Ui.act("export-report", 0); } }
+        Btn { text: @tr("Start over"); kind: 0; compact: true; enabled: !Ui.d-ejecting; clicked => { Ui.act("start-over", 0); } }
+    }
+    VerticalLayout {
+        spacing: 14px;
+        Panel {
+            VerticalLayout {
+                padding: 14px;
+                padding-left: 16px;
+                spacing: 8px;
+                alignment: start;
+                SubHeading { text: Ui.d-drive-title; }
+                Hint { text: Ui.d-drive-text; }
+                if Ui.d-eject-error != "": Hint { text: Ui.d-eject-error; color: Theme.ink; }
+                if Ui.d-can-eject || Ui.d-ejecting: HorizontalLayout {
+                    alignment: start;
+                    Btn {
+                        text: Ui.d-ejecting ? @tr("Ejecting…") : @tr("Eject safely");
+                        compact: true;
+                        enabled: !Ui.d-ejecting;
+                        clicked => { Ui.act("eject-drive", 0); }
+                    }
+                }
+            }
+        }
+        Panel {
+            VerticalLayout {
+                padding: 14px;
+                padding-left: 16px;
+                spacing: 8px;
+                alignment: start;
+                SubHeading { text: @tr("Questions, or something didn't come back?"); }
+                Hint { text: @tr("People in the Foundling community help each other with tricky cases."); }
+                HorizontalLayout {
+                    alignment: start;
+                    Btn { text: @tr("Join the community"); compact: true; clicked => { Ui.act("community", 0); } }
+                }
+            }
+        }
+    }
+}

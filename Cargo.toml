@@ -1,0 +1,105 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/amazynk/foundling"
+authors = ["Foundling contributors"]
+rust-version = "1.101"
+
+[workspace.dependencies]
+foundling-block = { path = "crates/foundling-block" }
+foundling-carve = { path = "crates/foundling-carve" }
+foundling-core = { path = "crates/foundling-core" }
+foundling-part = { path = "crates/foundling-part" }
+foundling-exfat = { path = "crates/foundling-exfat" }
+foundling-ntfs = { path = "crates/foundling-ntfs" }
+foundling-ext = { path = "crates/foundling-ext" }
+foundling-hfs = { path = "crates/foundling-hfs" }
+foundling-apfs = { path = "crates/foundling-apfs" }
+foundling-btrfs = { path = "crates/foundling-btrfs" }
+foundling-xfs = { path = "crates/foundling-xfs" }
+foundling-fat = { path = "crates/foundling-fat" }
+foundling-image = { path = "crates/foundling-image" }
+foundling-engine = { path = "crates/foundling-engine" }
+foundling-sys = { path = "crates/foundling-sys" }
+foundling-testkit = { path = "crates/foundling-testkit" }
+foundling-api = { path = "crates/foundling-api" }
+foundling-session = { path = "crates/foundling-session" }
+foundling-ipc = { path = "crates/foundling-ipc" }
+foundling-preview = { path = "crates/foundling-preview" }
+foundling-crypt = { path = "crates/foundling-crypt" }
+foundling-container = { path = "crates/foundling-container" }
+foundling-raid = { path = "crates/foundling-raid" }
+foundling-update = { path = "crates/foundling-update" }
+foundling-vss = { path = "crates/foundling-vss" }
+
+anyhow = "1.0.104"
+ctrlc = "3.5.2"
+clap = { version = "4.6.7", features = ["derive"] }
+crc32fast = "1.5.4"
+getrandom = "0.4.3"
+# Local time (the save folder's date) on every system, without `unsafe` of our own.
+jiff = "0.2.43"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "bmp", "webp", "tiff"] }
+libc = "0.2.191"
+log = "0.4.35"
+semver = "1.0.28"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+# "Is a newer Foundling out?" (foundling-update, feature `https` only): plain
+# HTTPS with rustls and Mozilla's root certificates, no OpenSSL, no cookies.
+ureq = { version = "3.5.1", default-features = false, features = ["rustls"] }
+# Reads the translations (po/*.po) in foundling-gui's build script; the same
+# parser Slint uses for its bundled translations.
+rspolib = "0.1.2"
+# The native file dialogs (Save log…, Open a disk image…, the reference video).
+# On Linux it asks the desktop portal over D-Bus (no GTK); on macOS and Windows
+# it uses the system's own dialog.
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+slint = "1.18.1"
+slint-build = "1.18.1"
+# The system's preferred languages, as Slint itself asks for them.
+sys-locale = "0.3.2"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+
+[workspace.lints.rust]
+# The whole workspace is safe Rust. Only `foundling-sys` may opt out, and only
+# when a platform API genuinely has no safe wrapper (see docs/architecture.md).
+# `foundling-gui` uses `deny` instead, for the code Slint generates.
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# Parsers run on hostile, corrupted data: panicking on it is a bug.
+unwrap_used = "warn"
+expect_used = "warn"
+# Lists of bad-sector ranges often have one element; that is intended.
+single_range_in_vec_init = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# Slint 1.18.1 divides by the display refresh rate, which Windows reports as 0
+# on some virtual machines and Remote Desktop sessions (a crash at start). The
+# vendored copy differs from the release in one line of `frame_throttle.rs`;
+# drop this once Slint ships a fix. See vendor/README.md.
+[patch.crates-io]
+i-slint-backend-winit = { path = "vendor/i-slint-backend-winit" }
+
+# Key derivation (a million SHA-256 rounds for BitLocker, Argon2 for LUKS)
+# and decryption run in generic code instantiated in this crate: unoptimized,
+# unlocking a drive would take half a minute in a debug build.
+[profile.dev.package.foundling-crypt]
+opt-level = 3

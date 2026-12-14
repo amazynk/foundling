@@ -1,0 +1,14 @@
+# Preserve fixture bytes, shell scripts and vendored sources on every platform.
+* -text
+Cargo.lock linguist-generated
+THIRD-PARTY-LICENSES.md linguist-generated
+vendor/** linguist-vendored
+crates/foundling-gui/po/** linguist-generated
+docs/screenshots/** linguist-generated
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+/.claude export-ignore
+/.codex export-ignore
+
+# Brotli dictionaries are binary even when many entries look like text.
+*.bin binary

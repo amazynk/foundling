@@ -1,0 +1,21 @@
+[package]
+name = "foundling-xfs"
+description = "Recovery-oriented XFS reader: freed inodes, names left in folder blocks, CRC-checked metadata"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+foundling-core.workspace = true
+log.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+foundling-testkit.workspace = true
+
+[lints]
+workspace = true

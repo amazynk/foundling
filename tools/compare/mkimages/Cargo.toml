@@ -1,0 +1,13 @@
+# Builds the exFAT, NTFS and ext4 scenarios of the recovery comparison
+# (see docs/comparison.md). Not part of the Foundling workspace.
+[package]
+name = "compare-mkimages"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+foundling-testkit = { path = "../../../crates/foundling-testkit" }

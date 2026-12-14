@@ -1,0 +1,124 @@
+// Product links open in the browser. Sending saved copies is a separate,
+// explicit action on the Done screen.
+import { Theme } from "theme.slint";
+import { Ui } from "state.slint";
+import { Btn, Clickable, Hint, Link } from "widgets.slint";
+
+component Product inherits Rectangle {
+    in property <string> name;
+    in property <string> description;
+    in property <image> icon;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: name;
+    accessible-description: description;
+    accessible-action-default => { root.clicked(); }
+    min-height: 62px;
+    border-radius: Theme.radius;
+    background: hit.pressed ? Theme.accent-soft : hit.hover ? Theme.surface : transparent;
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        spacing: 14px;
+        VerticalLayout {
+            alignment: center;
+            Image { source: root.icon; width: 40px; height: 40px; accessible-role: none; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            horizontal-stretch: 1;
+            Text { text: root.name; color: Theme.ink; font-size: Theme.body; font-weight: 700; accessible-role: none; }
+            Text { text: root.description; color: Theme.muted; font-size: 13px; wrap: word-wrap; accessible-role: none; }
+        }
+        VerticalLayout {
+            alignment: center;
+            Path {
+                width: 14px;
+                height: 14px;
+                viewbox-width: 16;
+                viewbox-height: 16;
+                commands: "M3 13 L13 3 M4 3 H13 V12";
+                stroke: hit.hover ? Theme.accent : Theme.muted;
+                stroke-width: 1.6px;
+                stroke-line-cap: round;
+                stroke-line-join: round;
+            }
+        }
+    }
+    hit := Clickable { in-sheet: true; radius: Theme.radius; clicked => { root.clicked(); } }
+}
+
+export component Apps inherits VerticalLayout {
+    spacing: 4px;
+    Product {
+        name: "Zynk";
+        icon: @image-url("icons/apps/zynk.png");
+        description: @tr("Send files to a device or share a download link.");
+        clicked => { Ui.act("visit-zynk", 0); }
+    }
+    Rectangle { height: 1px; background: Theme.line; }
+    Product {
+        name: "Specular";
+        icon: @image-url("icons/apps/specular.png");
+        description: @tr("View photos, camera RAW files and videos.");
+        clicked => { Ui.act("visit-specular", 0); }
+    }
+    Product {
+        name: "Baler";
+        icon: @image-url("icons/apps/baler.png");
+        description: @tr("Pack files into an archive or unpack one.");
+        clicked => { Ui.act("visit-baler", 0); }
+    }
+    Product {
+        name: "Pagebara";
+        icon: @image-url("icons/apps/pagebara.png");
+        description: @tr("Read, edit and sign PDFs.");
+        clicked => { Ui.act("visit-pagebara", 0); }
+    }
+    Product {
+        name: "Haul";
+        icon: @image-url("icons/apps/haul.png");
+        description: @tr("Manage downloads and resume interrupted transfers.");
+        clicked => { Ui.act("visit-haul", 0); }
+    }
+    Product {
+        name: "Dozed";
+        icon: @image-url("icons/apps/dozed.png");
+        description: @tr("Pause background apps on Linux.");
+        clicked => { Ui.act("visit-dozed", 0); }
+    }
+    Rectangle { height: 1px; background: Theme.line; }
+    HorizontalLayout {
+        padding-top: 10px;
+        padding-left: 8px;
+        Link { in-sheet: true; text: "amazynk.com"; clicked => { Ui.act("visit-amazynk", 0); } }
+        Rectangle { horizontal-stretch: 1; }
+        Btn { in-sheet: true; text: @tr("Close"); clicked => { Ui.act("close-overlay", 0); } }
+    }
+}
+
+export component ZynkActions inherits VerticalLayout {
+    spacing: 12px;
+    Btn {
+        in-sheet: true;
+        text: @tr("Send to a device or contact…");
+        kind: 2;
+        enabled: !Ui.zynk-busy;
+        clicked => { Ui.act("zynk-send", 0); }
+    }
+    Btn {
+        in-sheet: true;
+        text: @tr("Share a download link…");
+        enabled: !Ui.zynk-busy;
+        clicked => { Ui.act("zynk-share", 0); }
+    }
+    if Ui.zynk-note != "": Hint { text: Ui.zynk-note; color: Theme.ink; }
+    HorizontalLayout {
+        Link { in-sheet: true; text: @tr("Get Zynk"); clicked => { Ui.act("visit-zynk", 0); } }
+        Rectangle { horizontal-stretch: 1; }
+        Btn { in-sheet: true; text: @tr("Close"); clicked => { Ui.act("close-overlay", 0); } }
+    }
+}

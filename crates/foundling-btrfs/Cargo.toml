@@ -1,0 +1,28 @@
+[package]
+name = "foundling-btrfs"
+description = "Recovery-oriented Btrfs reader: older tree roots, leftover tree blocks, checksum-verified deleted files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+foundling-core.workspace = true
+foundling-part.workspace = true
+foundling-raid.workspace = true
+log.workspace = true
+thiserror.workspace = true
+# Checksums of volumes made with `--csum sha256` or `--csum blake2`. Both are
+# already in the workspace (foundling-crypt and Argon2 use them); CRC-32C and
+# xxHash64 are implemented here.
+sha2 = "0.11.1"
+blake2 = "0.11.0"
+
+[dev-dependencies]
+foundling-testkit.workspace = true
+
+[lints]
+workspace = true

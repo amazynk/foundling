@@ -1,0 +1,160 @@
+# Foundling as a Flatpak. Build and run (from the repository root):
+#
+#   python3 flatpak-cargo-generator.py Cargo.lock -o packaging/flatpak/cargo-sources.json
+#   flatpak-builder --user --force-clean --repo=target/flatpak-repo target/flatpak-build \
+#       packaging/flatpak/com.amazynk.Foundling.yml
+#   flatpak build-bundle target/flatpak-repo target/Foundling.flatpak com.amazynk.Foundling
+#   sudo flatpak install --system target/Foundling.flatpak   # system-wide: see below
+#
+# See docs/packaging.md for build and Flathub instructions.
+#
+# How the privileged helper works here. Reading a whole drive needs root,
+# and nothing inside a sandbox can become root. So the helper, shipped in
+# this Flatpak and linked statically, runs *outside* the sandbox: the app
+# runs `pkexec`, which inside the sandbox is packaging/flatpak/host-pkexec.sh,
+# and that asks the host's pkexec through `flatpak-spawn --host` (hence
+# --talk-name=org.freedesktop.Flatpak). It refuses unless the helper on the
+# host is root-owned all the way up, which a system-wide install is and a
+# per-user install isn't. Honest consequence: this Flatpak is not a security
+# sandbox (it can run things on the host); it is a convenient way to install
+# and update Foundling on any distribution.
+
+id: com.amazynk.Foundling
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: foundling-gui
+
+finish-args:
+  # The window.
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  # The GPU, and /dev for the list of drives (the drives themselves are read
+  # by the helper, outside the sandbox).
+  - --device=all
+  # Open disk image files, save recovered files where the person chooses
+  # (other drives included), and see where cards are mounted.
+  - --filesystem=host
+  # Start the helper on the host (host-pkexec.sh).
+  - --talk-name=org.freedesktop.Flatpak
+  # Launcher progress bar and completion sound cues.
+  - --talk-name=com.canonical.Unity.LauncherEntry
+  - --socket=pulseaudio
+  # No --share=network: updates come from Flatpak, so the app's own update
+  # check is not built in (foundling-update without its `https` feature).
+
+build-options:
+  prepend-path: /run/build/foundling/rust/bin
+  env:
+    CARGO_HOME: /run/build/foundling/cargo
+    CARGO_NET_OFFLINE: 'true'
+    CARGO_TERM_COLOR: never
+
+modules:
+  - name: foundling
+    buildsystem: simple
+    build-commands:
+      # Keep the pinned compiler in the build directory, outside /app.
+      - |
+        set -eu
+        for component in rustc rust-std rust-std-musl cargo; do
+          bash "toolchain/$component/install.sh" --prefix="$PWD/rust" --disable-ldconfig
+        done
+        rustc --version
+      - cargo --offline fetch --locked --manifest-path Cargo.toml
+      - cargo --offline build --release --locked -p foundling-gui -p foundling-cli
+      # Only the helper runs on the host. Use Rust's bundled musl and
+      # linker so it needs no shared libraries from the Flatpak runtime.
+      - |
+        set -eu
+        triple="$(uname -m)-unknown-linux-musl"
+        RUSTFLAGS="-C linker=rust-lld -C link-self-contained=yes -C target-feature=+crt-static" \
+          cargo --offline build --release --locked -p foundling-helper --target "$triple"
+        helper="target/$triple/release/foundling-helper"
+        readelf -l -d "$helper" > helper-elf.txt
+        if grep -Eq 'INTERP|NEEDED' helper-elf.txt; then
+          echo "The host helper must be statically linked" >&2
+          exit 1
+        fi
+        install -Dm755 "$helper" /app/libexec/foundling/foundling-helper
+      - install -Dm755 target/release/foundling-gui /app/bin/foundling-gui
+      # The command line, beside the app (`foundling --gui` finds it there):
+      #   flatpak run --command=foundling com.amazynk.Foundling --help
+      # It runs inside the sandbox, without administrator rights: it reads
+      # disk images and drives the person may read, not protected drives.
+      - install -Dm755 target/release/foundling /app/bin/foundling
+      - install -Dm755 packaging/flatpak/host-pkexec.sh /app/bin/pkexec
+      - install -Dm644 packaging/linux/com.amazynk.Foundling.desktop /app/share/applications/com.amazynk.Foundling.desktop
+      - install -Dm644 packaging/linux/com.amazynk.Foundling.metainfo.xml /app/share/metainfo/com.amazynk.Foundling.metainfo.xml
+      - install -Dm644 packaging/icons/com.amazynk.Foundling.svg /app/share/icons/hicolor/scalable/apps/com.amazynk.Foundling.svg
+      - install -Dm644 packaging/icons/foundling-48.png /app/share/icons/hicolor/48x48/apps/com.amazynk.Foundling.png
+      - install -Dm644 packaging/icons/foundling-128.png /app/share/icons/hicolor/128x128/apps/com.amazynk.Foundling.png
+      - install -Dm644 packaging/icons/foundling-256.png /app/share/icons/hicolor/256x256/apps/com.amazynk.Foundling.png
+      - install -Dm644 LICENSE /app/share/licenses/com.amazynk.Foundling/LICENSE
+      - install -Dm644 THIRD-PARTY-LICENSES.md /app/share/licenses/com.amazynk.Foundling/THIRD-PARTY-LICENSES.md
+    sources:
+      # Local builds use the working tree. For Flathub, replace this with
+      #   - type: git
+      #     url: https://github.com/amazynk/foundling.git
+      #     tag: v0.1.0
+      #     commit: <full commit hash>
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - .codex
+          - .claude
+          - AGENTS.md
+          - CLAUDE.md
+          - target
+          - dist
+          - out
+          - docs/research
+          - .flatpak-builder
+          - docs/media
+      # Match rust-toolchain.toml. SHA-256 hashes are from the nightly channel manifest.
+      - type: archive
+        only-arches: [x86_64]
+        url: https://static.rust-lang.org/dist/2026-11-06/cargo-nightly-x86_64-unknown-linux-gnu.tar.xz
+        sha256: 871793f62a60fec58fa3ec6a9cd7bb7630085847da5537850c7a64098e23f851
+        dest: toolchain/cargo
+      - type: archive
+        only-arches: [x86_64]
+        url: https://static.rust-lang.org/dist/2026-11-06/rustc-nightly-x86_64-unknown-linux-gnu.tar.xz
+        sha256: 82e2e9bc6b6090d36f2d624d86ee61efadd985f4b35a3066ae0e282586ab6e5b
+        dest: toolchain/rustc
+      - type: archive
+        only-arches: [x86_64]
+        url: https://static.rust-lang.org/dist/2026-11-06/rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz
+        sha256: 0ad10a873c8a0ea25260b9f94a66904b6823f97c8f4212f31315195f58d9914e
+        dest: toolchain/rust-std
+      - type: archive
+        only-arches: [x86_64]
+        url: https://static.rust-lang.org/dist/2026-11-06/rust-std-nightly-x86_64-unknown-linux-musl.tar.xz
+        sha256: bac01ae481b933441efaa21df04593909d00ba7e9ecd05d6a57bd3bf75d5adff
+        dest: toolchain/rust-std-musl
+      - type: archive
+        only-arches: [aarch64]
+        url: https://static.rust-lang.org/dist/2026-11-06/cargo-nightly-aarch64-unknown-linux-gnu.tar.xz
+        sha256: 7f74d028e938bc82c79f3dad369e062ab428f3ea394a4fdce4325a83e377a696
+        dest: toolchain/cargo
+      - type: archive
+        only-arches: [aarch64]
+        url: https://static.rust-lang.org/dist/2026-11-06/rustc-nightly-aarch64-unknown-linux-gnu.tar.xz
+        sha256: cb4d47b7c10ac64055e72fc53a980658662456ed9d16070d02d3141d20498546
+        dest: toolchain/rustc
+      - type: archive
+        only-arches: [aarch64]
+        url: https://static.rust-lang.org/dist/2026-11-06/rust-std-nightly-aarch64-unknown-linux-gnu.tar.xz
+        sha256: 714c2c4e11fe1f602c34b3e60cdc7c5224c04589c7eb4080984d5a5f6d4f6209
+        dest: toolchain/rust-std
+      - type: archive
+        only-arches: [aarch64]
+        url: https://static.rust-lang.org/dist/2026-11-06/rust-std-nightly-aarch64-unknown-linux-musl.tar.xz
+        sha256: 8a972fa163d3cbfc8a9bb81952164f9ff1918b086b35ad262ab420927f42db52
+        dest: toolchain/rust-std-musl
+      # Every crate, downloaded by flatpak-builder before the (offline)
+      # build. Generated from Cargo.lock with flatpak-cargo-generator; see
+      # docs/packaging.md. Not committed: regenerate after each Cargo.lock change.
+      - cargo-sources.json

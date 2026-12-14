@@ -1,0 +1,38 @@
+[package]
+name = "foundling-engine"
+description = "Foundling's recovery engine: volume discovery, scanning and safe restore, shared by the CLI and GUI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-api.workspace = true
+foundling-block.workspace = true
+foundling-core.workspace = true
+foundling-carve.workspace = true
+foundling-crypt.workspace = true
+foundling-exfat.workspace = true
+foundling-fat.workspace = true
+foundling-hfs.workspace = true
+foundling-apfs.workspace = true
+foundling-btrfs.workspace = true
+foundling-xfs.workspace = true
+foundling-ext.workspace = true
+foundling-ntfs.workspace = true
+foundling-part.workspace = true
+foundling-raid.workspace = true
+foundling-vss.workspace = true
+log.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+flate2 = "1.1.11"
+foundling-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

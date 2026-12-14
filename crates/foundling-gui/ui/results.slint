@@ -1,0 +1,830 @@
+// What was found: tabs by kind, grouped grid, preview, and the save bar.
+
+import { ListView, ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Ui, CardData } from "state.slint";
+import { Heading, Label, Hint, Btn, Link, Check, Thumb, Seg, Banner, Clickable, FocusProbe, Modal } from "widgets.slint";
+
+component ResultCard inherits Rectangle {
+    in property <CardData> card;
+    in property <length> cell;
+    callback key-focused();
+    property <int> cid: card.id;
+    width: cell;
+    accessible-role: checkbox;
+    accessible-label: card.name + ", " + card.tag;
+    accessible-checkable: true;
+    accessible-checked: card.selected;
+    accessible-action-default => { Ui.act("toggle", card.id); }
+
+    init => {
+        if !card.has-thumb { Ui.request-thumb(card.id); }
+    }
+    changed cid => {
+        if !card.has-thumb { Ui.request-thumb(card.id); }
+    }
+
+    VerticalLayout {
+        spacing: 2px;
+        padding-bottom: 4px;
+        Rectangle {
+            height: cell * 0.75;
+            Rectangle {
+                border-radius: 8px;
+                border-width: card.active ? 2px : 0px;
+                border-color: Theme.found;
+            }
+            Thumb {
+                width: parent.width - 6px;
+                height: parent.height - 6px;
+                img: card.thumb;
+                has-img: card.has-thumb;
+                kind: card.kind;
+                snippet: card.snippet;
+                caption: card.caption;
+            }
+        }
+        Text {
+            text: card.name;
+            font-size: Theme.small;
+            color: Theme.ink;
+            overflow: elide;
+        }
+        Text {
+            text: card.tag;
+            color: Theme.tone-fg(card.tone);
+            font-size: Theme.tiny;
+            overflow: elide;
+        }
+    }
+    Clickable {
+        radius: 6px;
+        space-is-click: false;
+        key-focused => { root.key-focused(); }
+        clicked => { Ui.act("open", card.id); }
+        space-pressed => { Ui.act("toggle", card.id); }
+    }
+    // The tick box sits on top of the picture.
+    Rectangle {
+        x: 10px;
+        y: 10px;
+        width: 19px;
+        height: 19px;
+        border-radius: 5px;
+        border-width: 1.5px;
+        border-color: card.selected ? Theme.accent : Theme.muted;
+        background: card.selected ? Theme.accent : Theme.window;
+        if card.selected: Path {
+            width: 16px;
+            height: 16px;
+            viewbox-width: 14;
+            viewbox-height: 14;
+            commands: "M 3 7.5 L 6 10.5 L 11.5 4";
+            stroke: Theme.accent-ink;
+            stroke-width: 2px;
+            fill: transparent;
+        }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { Ui.act("toggle", card.id); }
+        }
+    }
+}
+
+component ResultListRow inherits Rectangle {
+    in property <CardData> card;
+    callback key-focused();
+    property <int> cid: card.id;
+    in property <bool> narrow;
+    height: 46px;
+    border-radius: 5px;
+    border-width: card.active ? 2px : 0px;
+    border-color: Theme.found;
+    background: card.active ? Theme.accent-soft : row-click.hover ? Theme.surface : Theme.window;
+    accessible-role: checkbox;
+    accessible-label: card.name + ", " + card.size + ", " + card.tag;
+    accessible-checkable: true;
+    accessible-checked: card.selected;
+    accessible-action-default => { Ui.act("toggle", card.id); }
+
+    init => {
+        if !card.has-thumb { Ui.request-thumb(card.id); }
+    }
+    changed cid => {
+        if !card.has-thumb { Ui.request-thumb(card.id); }
+    }
+
+    row-click := Clickable {
+        radius: 6px;
+        ring-offset: -1px;
+        space-is-click: false;
+        key-focused => { root.key-focused(); }
+        clicked => { Ui.act("open", card.id); }
+        space-pressed => { Ui.act("toggle", card.id); }
+    }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 10px;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 20px;
+                height: 20px;
+                border-radius: 5px;
+                border-width: 1.5px;
+                border-color: card.selected ? Theme.accent : Theme.muted;
+                background: card.selected ? Theme.accent : Theme.window;
+                if card.selected: Path {
+                    width: 14px;
+                    height: 14px;
+                    viewbox-width: 14;
+                    viewbox-height: 14;
+                    commands: "M 3 7.5 L 6 10.5 L 11.5 4";
+                    stroke: Theme.accent-ink;
+                    stroke-width: 2px;
+                    fill: transparent;
+                }
+                TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { Ui.act("toggle", card.id); }
+                }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Thumb {
+                width: 36px;
+                height: 28px;
+                img: card.thumb;
+                has-img: card.has-thumb;
+                kind: card.kind;
+                snippet: "";
+                caption: "";
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            Text {
+                text: card.name;
+                font-size: Theme.small;
+                font-weight: card.active ? 700 : 400;
+                color: Theme.ink;
+                overflow: elide;
+            }
+            if narrow: Text {
+                text: card.folder;
+                font-size: Theme.tiny;
+                color: Theme.muted;
+                overflow: elide;
+            }
+        }
+        if !narrow: Text {
+            text: card.folder;
+            font-size: Theme.small;
+            color: Theme.muted;
+            overflow: elide;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        Text {
+            text: card.size;
+            font-size: Theme.small;
+            color: Theme.muted;
+            width: 70px;
+            overflow: elide;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+        if !narrow: Text {
+            text: card.date;
+            font-size: Theme.small;
+            color: Theme.muted;
+            width: 126px;
+            overflow: elide;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+        Text {
+            text: card.tag;
+            font-size: Theme.tiny;
+            color: Theme.tone-fg(card.tone);
+            width: 98px;
+            wrap: word-wrap;
+            overflow: elide;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+    }
+}
+
+component TabButton inherits Rectangle {
+    in property <string> label;
+    in property <string> count;
+    in property <bool> selected;
+    callback clicked();
+    horizontal-stretch: 0;
+    background: hit.hover ? Theme.surface : transparent;
+    if selected: Rectangle {
+        y: parent.height - 3px;
+        height: 3px;
+        background: Theme.accent;
+    }
+    accessible-role: tab;
+    accessible-label: label + " " + count;
+    accessible-item-selected: selected;
+    accessible-action-default => { clicked(); }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-top: 7px;
+        padding-bottom: 7px;
+        spacing: 6px;
+        Text { text: label; color: selected ? Theme.accent : Theme.muted; font-weight: 700; font-size: Theme.body; vertical-alignment: center; }
+        Text { text: count; color: Theme.muted; font-size: Theme.small; vertical-alignment: center; }
+    }
+    hit := Clickable {
+        radius: 6px;
+        ring-offset: -2px;
+        clicked => { root.clicked(); }
+    }
+}
+
+// Keep the keyboard navigation for each group local to the control.
+component Segments inherits Rectangle {
+    horizontal-stretch: 0;
+    border-radius: Theme.radius;
+    background: Theme.window;
+    border-width: 1px;
+    border-color: Theme.line;
+    accessible-role: radio-group;
+    HorizontalLayout {
+        padding: 2px;
+        @children
+    }
+}
+
+component Options inherits ScrollView {
+    vertical-stretch: 0;
+    height: controls.preferred-height;
+    content-height: controls.preferred-height;
+    content-width: max(self.visible-width, controls.min-width);
+    controls := VerticalLayout {
+        width: parent.content-width;
+        height: self.preferred-height;
+        spacing: 6px;
+        padding: 5px;
+        HorizontalLayout {
+            alignment: start;
+            spacing: 12px;
+            Hint { text: @tr("Group by"); width: 86px; }
+            Segments {
+                accessible-label: @tr("Group by");
+                g0 := Seg {
+                    text: @tr("By folder");
+                    selected: Ui.r-group-by == 0;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("group-by", 0); }
+                    move-prev => { Ui.act("group-by", 2); g2.focus-me(); }
+                    move-next => { Ui.act("group-by", 1); g1.focus-me(); }
+                }
+                g1 := Seg {
+                    text: @tr("By date taken");
+                    selected: Ui.r-group-by == 1;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("group-by", 1); }
+                    move-prev => { Ui.act("group-by", 0); g0.focus-me(); }
+                    move-next => { Ui.act("group-by", 2); g2.focus-me(); }
+                }
+                g2 := Seg {
+                    text: @tr("All");
+                    selected: Ui.r-group-by == 2;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("group-by", 2); }
+                    move-prev => { Ui.act("group-by", 1); g1.focus-me(); }
+                    move-next => { Ui.act("group-by", 0); g0.focus-me(); }
+                }
+            }
+            if Ui.r-tiny-text != "": Check {
+                text: Ui.r-tiny-text;
+                checked: Ui.r-hide-tiny;
+                toggled => { Ui.act("hide-tiny", 0); }
+            }
+        }
+        HorizontalLayout {
+            alignment: start;
+            spacing: 12px;
+            Hint { text: @tr("Sort by"); width: 86px; }
+            Segments {
+                accessible-label: @tr("Sort by");
+                s0 := Seg {
+                    text: @tr("Newest");
+                    selected: Ui.r-sort == 0;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("sort-by", 0); }
+                    move-prev => { Ui.act("sort-by", 3); s3.focus-me(); }
+                    move-next => { Ui.act("sort-by", 1); s1.focus-me(); }
+                }
+                s1 := Seg {
+                    text: @tr("Oldest");
+                    selected: Ui.r-sort == 1;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("sort-by", 1); }
+                    move-prev => { Ui.act("sort-by", 0); s0.focus-me(); }
+                    move-next => { Ui.act("sort-by", 2); s2.focus-me(); }
+                }
+                s2 := Seg {
+                    text: @tr("Largest");
+                    selected: Ui.r-sort == 2;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("sort-by", 2); }
+                    move-prev => { Ui.act("sort-by", 1); s1.focus-me(); }
+                    move-next => { Ui.act("sort-by", 3); s3.focus-me(); }
+                }
+                s3 := Seg {
+                    text: @tr("Name");
+                    selected: Ui.r-sort == 3;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("sort-by", 3); }
+                    move-prev => { Ui.act("sort-by", 2); s2.focus-me(); }
+                    move-next => { Ui.act("sort-by", 0); s0.focus-me(); }
+                }
+            }
+        }
+        HorizontalLayout {
+            alignment: start;
+            spacing: 12px;
+            Hint { text: @tr("Show"); width: 86px; }
+            Segments {
+                accessible-label: @tr("Show");
+                q0 := Seg {
+                    text: @tr("All");
+                    selected: Ui.r-quality == 0;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("quality", 0); }
+                    move-prev => {
+                        if Ui.r-has-repairable { Ui.act("quality", 3); q3.focus-me(); }
+                        else if Ui.r-has-earlier { Ui.act("quality", 2); q2.focus-me(); }
+                        else { Ui.act("quality", 1); q1.focus-me(); }
+                    }
+                    move-next => { Ui.act("quality", 1); q1.focus-me(); }
+                }
+                q1 := Seg {
+                    text: @tr("Complete");
+                    selected: Ui.r-quality == 1;
+                    tab-stop: self.selected;
+                    arrow-nav: true;
+                    clicked => { Ui.act("quality", 1); }
+                    move-prev => { Ui.act("quality", 0); q0.focus-me(); }
+                    move-next => {
+                        if Ui.r-has-earlier { Ui.act("quality", 2); q2.focus-me(); }
+                        else if Ui.r-has-repairable { Ui.act("quality", 3); q3.focus-me(); }
+                        else { Ui.act("quality", 0); q0.focus-me(); }
+                    }
+                }
+                q2 := Seg {
+                    visible: Ui.r-has-earlier;
+                    width: Ui.r-has-earlier ? self.preferred-width : 0px;
+                    text: @tr("Earlier");
+                    selected: Ui.r-quality == 2;
+                    tab-stop: Ui.r-has-earlier && self.selected;
+                    arrow-nav: true;
+                    clicked => { if Ui.r-has-earlier { Ui.act("quality", 2); } }
+                    move-prev => { Ui.act("quality", 1); q1.focus-me(); }
+                    move-next => {
+                        if Ui.r-has-repairable { Ui.act("quality", 3); q3.focus-me(); }
+                        else { Ui.act("quality", 0); q0.focus-me(); }
+                    }
+                }
+                q3 := Seg {
+                    visible: Ui.r-has-repairable;
+                    width: Ui.r-has-repairable ? self.preferred-width : 0px;
+                    text: @tr("Repairable");
+                    selected: Ui.r-quality == 3;
+                    tab-stop: Ui.r-has-repairable && self.selected;
+                    arrow-nav: true;
+                    clicked => { if Ui.r-has-repairable { Ui.act("quality", 3); } }
+                    move-prev => {
+                        if Ui.r-has-earlier { Ui.act("quality", 2); q2.focus-me(); }
+                        else { Ui.act("quality", 1); q1.focus-me(); }
+                    }
+                    move-next => { Ui.act("quality", 0); q0.focus-me(); }
+                }
+            }
+        }
+    }
+}
+
+export component ResultsScreen inherits VerticalLayout {
+    property <bool> options-open;
+    property <length> gutter: root.width < 760px ? 16px : 28px;
+    property <int> focus-seq: Ui.r-focus-search;
+    changed focus-seq => { search-input.focus(); }
+
+    VerticalLayout {
+        vertical-stretch: 0;
+        alignment: start;
+        padding-top: 20px;
+        padding-left: root.gutter;
+        padding-right: root.gutter;
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 14px;
+            Heading { text: Ui.r-title; horizontal-stretch: 1; vertical-alignment: center; }
+            Rectangle {
+                width: clamp(root.width * 0.30, 160px, 310px);
+                height: 34px;
+                Image {
+                    x: 10px;
+                    width: 17px;
+                    height: 17px;
+                    source: @image-url("icons/search.svg");
+                    colorize: Theme.muted;
+                    accessible-role: none;
+                }
+                border-radius: 8px;
+                border-width: search-input.has-focus ? 2px : 1px;
+                border-color: search-input.has-focus ? Theme.accent : Theme.line;
+                background: search-input.has-focus ? Theme.window : Theme.surface;
+                search-input := TextInput {
+                    x: 34px;
+                    width: parent.width - self.x - (Ui.r-query != "" ? 70px : 10px);
+                    height: parent.height;
+                    vertical-alignment: center;
+                    single-line: true;
+                    text <=> Ui.r-query;
+                    font-size: Theme.small;
+                    color: Theme.ink;
+                    selection-background-color: Theme.accent-soft;
+                    selection-foreground-color: Theme.ink;
+                    accessible-role: text-input;
+                    accessible-label: @tr("Search found files");
+                    enabled: !Modal.open;
+                    edited => { Ui.search-changed(self.text); }
+                    key-pressed(e) => {
+                        if e.text == Key.Escape && Ui.r-query != "" {
+                            Ui.r-query = "";
+                            Ui.search-changed("");
+                            return accept;
+                        }
+                        return reject;
+                    }
+                }
+                if search-input.text == "": Text {
+                    x: 34px;
+                    width: parent.width - self.x - 10px;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    text: Ui.is-macos ? @tr("Search files… (⌘F)") : @tr("Search files… (Ctrl+F)");
+                    font-size: Theme.small;
+                    color: Theme.muted;
+                    overflow: elide;
+                    accessible-role: none;
+                }
+                if Ui.r-query != "": Link {
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    x: parent.width - self.width - 10px;
+                    y: (parent.height - self.height) / 2;
+                    text: @tr("Clear");
+                    clicked => {
+                        Ui.r-query = "";
+                        Ui.search-changed("");
+                        search-input.focus();
+                    }
+                }
+            }
+        }
+        Hint { text: Ui.r-sub; font-size: 14px; }
+        HorizontalLayout {
+            spacing: 12px;
+            // A drive can contain more file types than fit on one line.
+            ScrollView {
+                height: 46px;
+                content-height: self.visible-height;
+                content-width: max(self.visible-width, tabs.preferred-width);
+                tabs := HorizontalLayout {
+                    width: parent.content-width;
+                    height: parent.content-height;
+                    spacing: 4px;
+                    alignment: start;
+                    accessible-role: tab-list;
+                    for t[i] in Ui.r-tabs: TabButton {
+                        label: t.label;
+                        count: t.count;
+                        selected: t.selected;
+                        clicked => { Ui.act("tab", i); }
+                    }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Rectangle {
+                    property <bool> active: root.options-open || Ui.r-quality != 0 || Ui.r-group-by != 0 || Ui.r-sort != 0;
+                    background: active ? Theme.accent-soft : filters.hover ? Theme.surface : Theme.window;
+                    border-radius: Theme.radius;
+                    border-width: 1px;
+                    border-color: active ? Theme.accent : Theme.line;
+                    height: 32px;
+                    accessible-role: button;
+                    accessible-label: @tr("Filter and sort");
+                    accessible-expandable: true;
+                    accessible-expanded: root.options-open;
+                    accessible-action-default => { root.options-open = !root.options-open; }
+                    HorizontalLayout {
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        spacing: 7px;
+                        VerticalLayout {
+                            alignment: center;
+                            Image {
+                                source: @image-url("icons/filters.svg");
+                                width: 16px;
+                                height: 16px;
+                                colorize: active ? Theme.accent : Theme.ink;
+                            }
+                        }
+                        Text {
+                            text: @tr("Filter and sort");
+                            font-size: Theme.small;
+                            color: active ? Theme.accent : Theme.ink;
+                            vertical-alignment: center;
+                        }
+                    }
+                    filters := Clickable {
+                        radius: Theme.radius;
+                        clicked => { root.options-open = !root.options-open; }
+                    }
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                Segments {
+                    accessible-label: @tr("View");
+                    v0 := Seg {
+                        text: @tr("Grid");
+                        selected: Ui.r-view-mode == 0;
+                        tab-stop: self.selected;
+                        arrow-nav: true;
+                        clicked => { Ui.act("view-mode", 0); }
+                        move-prev => { Ui.act("view-mode", 1); v1.focus-me(); }
+                        move-next => { Ui.act("view-mode", 1); v1.focus-me(); }
+                    }
+                    v1 := Seg {
+                        text: @tr("List");
+                        selected: Ui.r-view-mode == 1;
+                        tab-stop: self.selected;
+                        arrow-nav: true;
+                        clicked => { Ui.act("view-mode", 1); }
+                        move-prev => { Ui.act("view-mode", 0); v0.focus-me(); }
+                        move-next => { Ui.act("view-mode", 0); v0.focus-me(); }
+                    }
+                }
+            }
+        }
+        if root.options-open: Options { }
+    }
+    Rectangle { height: 1px; background: Theme.line; }
+    HorizontalLayout {
+        padding-left: root.gutter;
+        spacing: 14px;
+        vertical-stretch: 1;
+        VerticalLayout {
+            padding-top: 14px;
+            horizontal-stretch: 1;
+            spacing: 4px;
+            if Ui.r-view-mode == 1 && !Ui.r-empty: HorizontalLayout {
+                padding-left: 86px;
+                padding-right: 22px;
+                padding-bottom: 2px;
+                spacing: 10px;
+                Text { text: @tr("Name"); font-size: Theme.tiny; font-weight: 700; color: Theme.muted; horizontal-stretch: 2; }
+                if !list.narrow: Text { text: @tr("Folder"); font-size: Theme.tiny; font-weight: 700; color: Theme.muted; horizontal-stretch: 2; }
+                Text { text: @tr("Size"); font-size: Theme.tiny; font-weight: 700; color: Theme.muted; width: 70px; horizontal-alignment: right; }
+                if !list.narrow: Text { text: @tr("Date"); font-size: Theme.tiny; font-weight: 700; color: Theme.muted; width: 126px; horizontal-alignment: right; }
+                Text { text: @tr("Status"); font-size: Theme.tiny; font-weight: 700; color: Theme.muted; width: 98px; horizontal-alignment: right; }
+            }
+            list := ListView {
+                property <bool> narrow: root.width < 970px;
+                property <length> gap: 10px;
+                property <length> avail: self.visible-width - 19px;
+                property <int> cols: max(1, floor((avail + gap) / (124px + gap)));
+                property <length> cell: (avail - (cols - 1) * gap) / cols;
+                vertical-stretch: 1;
+                content-y <=> Ui.r-scroll;
+                accessible-label: @tr("Found files");
+                // The area on screen, for the keyboard tour (see `FocusProbe`).
+                property <Point> probe: self.absolute-position;
+                property <length> probe-width: self.visible-width;
+                property <length> probe-height: self.visible-height;
+                function report-bounds() {
+                    FocusProbe.view-x = self.probe.x;
+                    FocusProbe.view-y = self.probe.y;
+                    FocusProbe.view-width = self.probe-width;
+                    FocusProbe.view-height = self.probe-height;
+                }
+                changed probe => { report-bounds(); }
+                changed probe-width => { report-bounds(); }
+                changed probe-height => { report-bounds(); }
+                init => { report-bounds(); Ui.cols-changed(cols); }
+                changed cols => { Ui.cols-changed(cols); }
+                // Only the rows on screen exist, so Tab can only reach those. A
+                // control Tab moves to is scrolled into view with part of the
+                // next row showing, so that row exists for the next Tab.
+                function reveal(abs-y: length, h: length) {
+                    self.content-y = Ui.reveal-y(self.content-y, self.visible-height, self.content-height, abs-y - self.absolute-position.y, h);
+                }
+                for row in Ui.r-rows: VerticalLayout {
+                    padding-bottom: row.header ? 8px : Ui.r-view-mode == 1 ? 1px : 12px;
+                    padding-top: row.header && row.group > 0 ? 12px : 0px;
+                    if row.header: HorizontalLayout {
+                        spacing: 10px;
+                        alignment: start;
+                        if Ui.r-group-by != 2: Rectangle {
+                            width: 24px;
+                            height: 22px;
+                            border-radius: 5px;
+                            background: col-click.hover ? Theme.surface : transparent;
+                            accessible-role: button;
+                            accessible-label: row.collapsed ? @tr("Expand {}", row.title) : @tr("Collapse {}", row.title);
+                            accessible-action-default => { Ui.act("collapse-group", row.group); }
+                            Text {
+                                text: row.collapsed ? "▸" : "▾";
+                                color: Theme.muted;
+                                font-size: Theme.small;
+                            }
+                            col-click := Clickable {
+                                radius: 5px;
+                                key-focused => { list.reveal(self.absolute-position.y, self.height); }
+                                clicked => { Ui.act("collapse-group", row.group); }
+                            }
+                        }
+                        Text { text: row.title; font-weight: 700; color: Theme.ink; font-size: Theme.body; vertical-alignment: center; overflow: elide; }
+                        Hint { text: row.count; }
+                        Link {
+                            key-focused => { list.reveal(self.absolute-position.y, self.height); }
+                            text: row.all-selected ? @tr("Deselect all") : @tr("Select all");
+                            accessible-label: row.all-selected ? @tr("Deselect all in {}", row.title) : @tr("Select all in {}", row.title);
+                            clicked => { Ui.act("toggle-group", row.group); }
+                        }
+                    }
+                    if !row.header && Ui.r-view-mode == 0: HorizontalLayout {
+                        padding-left: 5px;
+                        spacing: list.gap;
+                        alignment: start;
+                        for c in row.cards: ResultCard {
+                            card: c;
+                            cell: list.cell;
+                            key-focused => { list.reveal(self.absolute-position.y, self.height); }
+                        }
+                    }
+                    if !row.header && Ui.r-view-mode == 1: VerticalLayout {
+                        padding-right: 12px;
+                        for c in row.cards: ResultListRow {
+                            narrow: list.narrow;
+                            card: c;
+                            key-focused => { list.reveal(self.absolute-position.y, self.height); }
+                        }
+                    }
+                }
+            }
+            if Ui.r-empty: VerticalLayout {
+                vertical-stretch: 1;
+                alignment: start;
+                padding-top: 12px;
+                spacing: 8px;
+                if Ui.r-query != "" || Ui.r-quality != 0: HorizontalLayout {
+                    spacing: 10px;
+                    alignment: start;
+                    Hint { text: @tr("No files match this filter."); }
+                    Link { text: @tr("Clear filter"); clicked => { Ui.act("reset-filter", 0); } }
+                }
+            }
+        }
+        Rectangle { width: 1px; background: Theme.line; }
+        preview := ScrollView {
+            width: clamp(root.width * 0.31, 260px, 354px);
+            content-width: self.visible-width;
+            content-height: details.preferred-height;
+            accessible-role: groupbox;
+            accessible-label: @tr("Preview");
+            details := VerticalLayout {
+                width: preview.visible-width;
+                height: self.preferred-height;
+                padding: 18px;
+                spacing: 12px;
+                alignment: start;
+                if !Ui.p-has: Hint { text: Ui.r-empty ? @tr("Nothing of this kind to show.") : @tr("Click a file to preview it here before saving. Space selects it."); }
+                if Ui.p-has: Rectangle {
+                    height: (preview.width - 36px) * 0.67;
+                    Thumb {
+                        width: 100%;
+                        height: 100%;
+                        img: Ui.p-card.thumb;
+                        has-img: Ui.p-card.has-thumb;
+                        kind: Ui.p-card.kind;
+                        snippet: Ui.p-card.snippet;
+                        caption: Ui.p-card.caption;
+                        big: true;
+                    }
+                    if Ui.p-can-lightbox: Rectangle {
+                        width: 100%;
+                        height: 100%;
+                        accessible-role: button;
+                        accessible-label: @tr("Inspect larger");
+                        accessible-action-default => { Ui.act("lightbox-open", Ui.p-card.id); }
+                        Clickable {
+                            radius: 6px;
+                            clicked => { Ui.act("lightbox-open", Ui.p-card.id); }
+                        }
+                    }
+                }
+                if Ui.p-has: Text { text: Ui.p-name; font-weight: 700; color: Theme.ink; wrap: word-wrap; font-size: Theme.body; }
+                if Ui.p-has: VerticalLayout {
+                    spacing: 4px;
+                    for f in Ui.p-facts: HorizontalLayout {
+                        spacing: 12px;
+                        Text { text: f.key; color: Theme.muted; font-size: Theme.small; width: 92px; wrap: word-wrap; }
+                        Text { text: f.value; color: Theme.ink; font-size: Theme.small; wrap: word-wrap; horizontal-stretch: 1; }
+                    }
+                }
+                if Ui.p-has && Ui.p-note != "": Hint { text: Ui.p-note; }
+                if Ui.p-has: Banner {
+                    HorizontalLayout {
+                        padding: 10px;
+                        padding-left: 12px;
+                        Label { text: Ui.p-say; font-size: Theme.small; }
+                    }
+                }
+                if Ui.p-has && Ui.p-can-lightbox && Ui.p-repairable: HorizontalLayout {
+                    alignment: start;
+                    Link { text: @tr("Inspect larger…"); clicked => { Ui.act("lightbox-open", Ui.p-card.id); } }
+                }
+                if Ui.p-has: HorizontalLayout {
+                    alignment: start;
+                    spacing: 12px;
+                    Btn { text: Ui.p-select; compact: true; clicked => { Ui.act("toggle-single", Ui.p-card.id); } }
+                    if Ui.p-can-lightbox && !Ui.p-repairable: Link {
+                        text: @tr("Inspect larger…");
+                        clicked => { Ui.act("lightbox-open", Ui.p-card.id); }
+                    }
+                    if Ui.p-repairable: Btn {
+                        text: @tr("Repair…");
+                        compact: true;
+                        accessible-description: @tr("Rebuild this video with the help of a video that plays");
+                        clicked => { Ui.act("repair-open", Ui.p-card.id); }
+                    }
+                }
+            }
+        }
+    }
+    Rectangle {
+        height: 1px;
+        background: Theme.line;
+    }
+    HorizontalLayout {
+        padding-left: root.gutter;
+        padding-right: root.gutter;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        spacing: 10px;
+        accessible-role: groupbox;
+        accessible-label: @tr("Selection");
+        VerticalLayout {
+            alignment: center;
+            Text { text: Ui.r-sel-count; font-weight: 700; color: Theme.ink; font-size: Theme.body; }
+            Hint { text: Ui.r-sel-size; }
+        }
+        ScrollView {
+            height: 42px;
+            content-width: max(self.visible-width, commands.preferred-width);
+            content-height: self.visible-height;
+            commands := HorizontalLayout {
+                height: parent.content-height;
+                width: parent.content-width;
+                alignment: end;
+                padding: 5px;
+                spacing: 2px;
+                if Ui.r-repairable-count > 1: Btn {
+                    text: @tr("Repair all videos…");
+                    kind: 0;
+                    compact: true;
+                    clicked => { Ui.act("repair-all-open", 0); }
+                }
+                Btn { text: @tr("Select complete"); compact: true; kind: 0; enabled: Ui.r-has-intact; clicked => { Ui.act("select-intact", 0); } }
+                Btn { text: @tr("Export list…"); compact: true; kind: 0; enabled: Ui.r-has-any; clicked => { Ui.act("export-report", 0); } }
+                Btn { text: @tr("Clear"); compact: true; kind: 0; enabled: Ui.r-can-save; clicked => { Ui.act("clear", 0); } }
+            }
+        }
+        Btn { text: @tr("Save…"); kind: 2; forward: true; enabled: Ui.r-can-save; clicked => { Ui.act("to-save", 0); } }
+    }
+}

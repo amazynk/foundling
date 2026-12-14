@@ -1,0 +1,48 @@
+// "Harbour blue". One place for every colour, light and dark.
+// It follows the system's light/dark setting unless `force` says otherwise.
+
+import { Palette } from "std-widgets.slint";
+import "../fonts/AtkinsonHyperlegible-Regular.ttf";
+import "../fonts/AtkinsonHyperlegible-Bold.ttf";
+
+export global Theme {
+    // 0 follows the system, 1 light, 2 dark.
+    in-out property <int> force: 0;
+    in-out property <bool> high-contrast: false;
+    in-out property <bool> reduced-motion: false;
+    out property <bool> dark: force == 2 || (force == 0 && Palette.color-scheme == ColorScheme.dark);
+
+    out property <color> desk: high-contrast ? (dark ? #000000 : #F2F2F2) : (dark ? #343942 : #E6E9EE);
+    out property <color> window: high-contrast ? (dark ? #000000 : #FFFFFF) : (dark ? #1C1E23 : #FFFFFF);
+    out property <color> surface: high-contrast ? (dark ? #121212 : #F4F4F4) : (dark ? #252930 : #F4F6F9);
+    out property <color> line: high-contrast ? (dark ? #D0D7E2 : #1A1A1A) : (dark ? #3D424B : #DCE0E6);
+    out property <color> ink: high-contrast ? (dark ? #FFFFFF : #000000) : (dark ? #F1F3F7 : #20242C);
+    out property <color> muted: high-contrast ? (dark ? #E2E8F0 : #1F242D) : (dark ? #ADB6C6 : #545E6E);
+    out property <color> accent: high-contrast ? (dark ? #99C2FF : #003399) : (dark ? #90B7FF : #2455AE);
+    out property <color> accent-ink: high-contrast ? (dark ? #000000 : #FFFFFF) : (dark ? #0A1630 : #FFFFFF);
+    out property <color> accent-soft: high-contrast ? (dark ? #0B1D3A : #E4ECFF) : (dark ? #2A3B59 : #E5EEFF);
+    out property <color> found: high-contrast ? (dark ? #FFD166 : #663C00) : (dark ? #E8B04E : #8E590A);
+    out property <color> found-soft: high-contrast ? (dark ? #2B1F00 : #FFF3D6) : (dark ? #3A2D14 : #F7E8CB);
+    out property <color> bad: high-contrast ? (dark ? #FF9E99 : #8C1010) : (dark ? #EA7A6F : #A93C34);
+    out property <color> bad-soft: high-contrast ? (dark ? #330D0D : #FFE6E6) : (dark ? #3E201C : #F5DCD8);
+    out property <color> ok: high-contrast ? (dark ? #7CE8A6 : #0B4F24) : (dark ? #6CC28E : #287047);
+    out property <color> ok-soft: high-contrast ? (dark ? #092917 : #E4F7EA) : (dark ? #173525 : #DAEEDF);
+    out property <color> scrim: dark ? #000000a0 : #0a141673;
+
+    out property <string> font: "Atkinson Hyperlegible";
+    out property <length> body: 15px;
+    out property <length> small: 13px;
+    out property <length> tiny: 12px;
+    out property <length> h1: 29px;
+    out property <length> h2: 20px;
+    out property <length> h3: 16px;
+    out property <length> radius: 7px;
+
+    // Tone index used by tags and marks: 0 neutral, 1 found, 2 bad, 3 ok.
+    public pure function tone-fg(t: int) -> color {
+        return t == 1 ? found : t == 2 ? bad : t == 3 ? ok : muted;
+    }
+    public pure function tone-bg(t: int) -> color {
+        return t == 1 ? found-soft : t == 2 ? bad-soft : t == 3 ? ok-soft : surface;
+    }
+}

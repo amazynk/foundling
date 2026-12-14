@@ -1,0 +1,31 @@
+[package]
+name = "foundling-testkit"
+description = "Builds realistic damaged filesystem images (delete, overwrite, quick format) for Foundling's tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+crc32fast.workspace = true
+jpeg-encoder = "0.7.1"
+log.workspace = true
+md-5 = "0.11.0"
+miniz_oxide = "0.9.1"
+# Btrfs images with SHA-256 and BLAKE2b checksums (both already in the workspace).
+sha2 = "0.11.1"
+blake2 = "0.11.0"
+# WOFF2 test fonts: the Brotli encoder of the vendored compcol (MIT, see
+# docs/THIRD-PARTY.md).
+compcol = { path = "../../vendor/compcol", features = ["brotli"] }
+# RAR archives of every generation, really compressed (encoders, AES).
+rars = { version = "0.10.0", default-features = false, features = ["write", "encryption"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

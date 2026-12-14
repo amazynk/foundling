@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Foundling
+GenericName=File Recovery
+Comment=Get back deleted photos and files from memory cards, USB sticks and drives
+Exec=foundling-gui -- %f
+# packaging/icons/com.amazynk.Foundling.svg, installed into
+# share/icons/hicolor/scalable/apps/ by install.sh and the Flatpak.
+Icon=com.amazynk.Foundling
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=recover;recovery;undelete;restore;deleted;photos;SD card;memory card;USB stick;formatted;
+StartupNotify=true
+MimeType=application/x-raw-disk-image;application/vnd.efi.img;application/x-cd-image;application/x-qemu-disk;application/x-virtualbox-vdi;application/x-virtualbox-vhd;application/x-virtualbox-vhdx;application/x-virtualbox-vmdk;application/x-apple-diskimage;
+Actions=Demo;
+
+[Desktop Action Demo]
+Name=Try Demo Mode
+Exec=foundling-gui --demo

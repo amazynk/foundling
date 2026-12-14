@@ -1,0 +1,23 @@
+[package]
+name = "foundling-ext"
+description = "Recovery-oriented ext2/ext3/ext4 reader: deleted inodes, journal copies, lingering extent blocks, backup superblocks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+foundling-core.workspace = true
+log.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+flate2 = "1.1.11"
+foundling-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

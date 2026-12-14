@@ -1,0 +1,28 @@
+cask "foundling" do
+  version "@VERSION@"
+  sha256 "@SHA256@"
+
+  url "https://github.com/amazynk/foundling/releases/download/v#{version}/Foundling-#{version}-macos.dmg"
+  name "Foundling"
+  desc "Data recovery app for everyday users"
+  homepage "https://amazynk.com/foundling/"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on macos: ">= :big_sur"
+
+  app "Foundling.app"
+  binary "#{appdir}/Foundling.app/Contents/MacOS/foundling"
+  manpage "#{appdir}/Foundling.app/Contents/Resources/foundling.1"
+
+  zap trash: [
+    "~/Library/Application Support/Foundling",
+    "~/Library/Caches/com.amazynk.Foundling",
+    "~/Library/Logs/Foundling",
+    "~/Library/Preferences/com.amazynk.Foundling.plist",
+    "~/Library/Saved Application State/com.amazynk.Foundling.savedState",
+  ]
+end

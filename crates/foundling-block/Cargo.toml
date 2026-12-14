@@ -1,0 +1,23 @@
+[package]
+name = "foundling-block"
+description = "Read-only, status-aware block sources and ddrescue-compatible sector maps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+log.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Only for the O_DIRECT and EINVAL constants: no FFI calls.
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Foundling app icon. MIT. See docs/packaging.md for exports. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     role="img" aria-labelledby="title description" width="256" height="256" viewBox="0 0 256 256">
+  <title id="title">Foundling</title>
+  <desc id="description">A white memory card with gold contacts and a photograph of the sun setting over a mountain lake.</desc>
+
+  <defs>
+    <!-- Harbour blue tile -->
+    <path id="base" d="M96 20H160C186 20 199 20 211 27C218.5 31 225 37.5 229 45
+          C236 57 236 70 236 96V160C236 186 236 199 229 211C225 218.5 218.5 225 211 229
+          C199 236 186 236 160 236H96C70 236 57 236 45 229C37.5 225 31 218.5 27 211
+          C20 199 20 186 20 160V96C20 70 20 57 27 45C31 37.5 37.5 31 45 27C57 20 70 20 96 20Z"/>
+    <linearGradient id="sea" x1=".24" y1="0" x2=".72" y2="1">
+      <stop stop-color="#2c7ff6"/>
+      <stop offset=".5" stop-color="#144cc3"/>
+      <stop offset="1" stop-color="#0b256e"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#5b79af"/>
+      <stop offset=".34" stop-color="#c9def9"/>
+      <stop offset=".82" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".2" cy=".06" r=".83">
+      <stop stop-color="#78dcff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#48acff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".45"/>
+      <stop offset=".38" stop-color="#ffffff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#071d57" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="cast-shadow" x="-.3" y="-.3" width="1.6" height="1.6">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="edge-shadow" x="-.2" y="-.2" width="1.4" height="1.4">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <linearGradient id="face" x1=".32" y1="0" x2=".57" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fffdfa"/>
+      <stop offset="1" stop-color="#ccdef8"/>
+    </linearGradient>
+
+    <!-- Photograph, drawn on a 100-unit grid -->
+    <linearGradient id="sky" x1=".3" y1="0" x2=".3" y2=".94">
+      <stop stop-color="#3a90ea"/>
+      <stop offset=".35" stop-color="#93d5fc"/>
+      <stop offset=".78" stop-color="#ffeec5"/>
+      <stop offset="1" stop-color="#ff975d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="68" cy="37" r="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff7bc"/>
+      <stop offset=".56" stop-color="#ffefba" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe1a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2=".02" y2="1">
+      <stop stop-color="#ffd18c"/>
+      <stop offset=".17" stop-color="#80dbff"/>
+      <stop offset="1" stop-color="#0a67c1"/>
+    </linearGradient>
+    <radialGradient id="reflection" cx="68" cy="64" r="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffb13c" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffd36a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1=".5" y1="0" x2=".5" y2=".95">
+      <stop stop-color="#ffcb30"/>
+      <stop offset=".57" stop-color="#ff9415"/>
+      <stop offset="1" stop-color="#f84807"/>
+    </linearGradient>
+    <linearGradient id="peaks" x1=".5" y1="0" x2=".56" y2="1">
+      <stop stop-color="#2a66bd"/>
+      <stop offset="1" stop-color="#193c88"/>
+    </linearGradient>
+
+    <!-- Card shell and recessed contacts -->
+    <path id="card" d="M100 46H178Q188 46 188 56V81L185 84V99L188 102V196
+           Q188 206 178 206H78Q68 206 68 196V78Q68 74 71 71L93 49Q96 46 100 46Z"/>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#5d8ac7"/>
+      <stop offset=".08" stop-color="#b4c9f5"/>
+      <stop offset=".88" stop-color="#acc9ec"/>
+      <stop offset="1" stop-color="#417bc4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".18" y1="0" x2=".76" y2="1">
+      <stop stop-color="#df8114"/>
+      <stop offset=".22" stop-color="#ffbe2c"/>
+      <stop offset=".4" stop-color="#ffdf6f"/>
+      <stop offset=".57" stop-color="#ffec9e"/>
+      <stop offset=".67" stop-color="#ffd548"/>
+      <stop offset="1" stop-color="#f09a16"/>
+    </linearGradient>
+    <linearGradient id="recess" x1="0" y1="0" x2=".22" y2="1">
+      <stop stop-color="#102651"/>
+      <stop offset="1" stop-color="#395789"/>
+    </linearGradient>
+    <g id="pin">
+      <rect y=".6" width="11.5" height="27" rx="2.7" fill="white"/>
+      <rect width="11.5" height="27" rx="2.7" fill="url(#recess)"/>
+      <rect x="1.1" y="2.1" width="9.3" height="23.6" rx="1.55" fill="#ba6719"/>
+      <rect x="1.1" y="2.5" width="9.3" height="22.2" rx="1.45" fill="url(#gold)"/>
+      <path d="M1.5 21V4Q1.5 3 2.6 3H8.9Q10 3 10 4V6" fill="none" stroke="#fff2c8" stroke-opacity=".68" stroke-width=".7"/>
+    </g>
+    <clipPath id="label"><rect x="76" y="91" width="104" height="101" rx="7"/></clipPath>
+  </defs>
+
+  <use xlink:href="#base" y="2" fill="#0a2460" opacity=".24" filter="url(#edge-shadow)"/>
+  <use xlink:href="#base" fill="url(#sea)"/>
+  <use xlink:href="#base" fill="url(#light)"/>
+  <use xlink:href="#base" stroke="url(#rim)" transform="translate(.768 .768) scale(.994)" stroke-width="1.4" fill="none"/>
+
+  <g transform="rotate(-11 128 128)">
+    <use xlink:href="#card" transform="translate(-1.5 9)" fill="#081e51" opacity=".65" filter="url(#cast-shadow)"/>
+    <use xlink:href="#card" y="5" fill="#081843" opacity=".58" filter="url(#edge-shadow)"/>
+    <use xlink:href="#card" y="4" fill="url(#edge)"/>
+    <use xlink:href="#card" fill="url(#face)"/>
+    <use xlink:href="#card" fill="none" stroke="#fff" opacity=".78" stroke-width="1.2"/>
+    <path d="M185.2 85L187 84V97L185.2 99Z" fill="#93b5e7"/>
+
+    <g transform="translate(96 55)">
+      <use xlink:href="#pin"/>
+      <use xlink:href="#pin" x="14.5"/>
+      <use xlink:href="#pin" x="29"/>
+      <use xlink:href="#pin" x="43.5"/>
+      <use xlink:href="#pin" x="58"/>
+      <use xlink:href="#pin" x="72.5"/>
+    </g>
+
+    <rect x="75.45" y="90.3" width="105.1" height="102.7" rx="7.55" fill="url(#lip)"/>
+    <g clip-path="url(#label)">
+      <g transform="translate(76 91) scale(1.04 1.01)">
+        <path fill="url(#sky)" d="M-1-1H101V70H-1Z"/>
+        <path fill="url(#glow)" d="M-1-1H101V70H-1Z"/>
+        <circle cx="68" cy="34" r="19.5" fill="url(#sun)"/>
+
+        <!-- Snow line and distant ridges -->
+        <path fill="#a99bc3" d="M-1 62L41 34L56 49L63 46L74 53L82 47L94 35L101 36V68H-1Z"/>
+        <path fill="#718fce" d="M-1 52L28 32L36 36L43 32L51 44L60 50L67 57L79 65H-1Z"/>
+        <path fill="url(#peaks)" d="M-1 41L8 35L14 28L19 25L26 15L36 29L41 33L49 46L55 48L70 65H-1Z"/>
+        <path fill="#548cd2" d="M26 15L36 29L41 33L49 46L55 48L70 65L47 54L40 44L34 41L24 29Z"/>
+        <path fill="#bce6ff" d="M8 35L14 28L19 25L26 15L24 29L17 41L17.5 34L11 39Z"/>
+        <path fill="#fff9ec" d="M14 28L19 25L26 15L36 29L41 33L47 43L36 34L32 33L27 27L24 30L21 28L16 32L17 29L8 35Z"/>
+        <path fill="#21539c" d="M101 35L95 41L90 44L85 52L77 54L69 60L55 65L101 67Z"/>
+
+        <!-- Narrow the patches of reflected light towards the shore. -->
+        <path fill="url(#lake)" d="M-1 63H101V101H-1Z"/>
+        <path fill="url(#reflection)" d="M36 63H97V101H36Z"/>
+        <g fill="none" stroke-linecap="round" stroke="#fff4c3">
+          <path stroke-width="2.2" d="M46 64.2H86M56 68H73M62 72H77M65 80H72"/>
+          <path stroke-width="1.35" d="M77 68H80M54 76H68M60 84H65M42 80H49"/>
+        </g>
+
+        <!-- Headlands and pines -->
+        <path fill="#174b8b" d="M-1 45L12 50L18 50L29 58L38 60L52 66L-1 67Z"/>
+        <path fill="#10376b" d="M-1 55L14 61L30 71L42 74L-1 76Z"/>
+        <path fill="#0d3366" d="M101 61L92 66L85 71L76 74L101 75Z"/>
+        <g fill="#0b244f">
+          <path d="M101 67L91 70L86 80L79 85L62 96L52 101H101Z"/>
+          <path d="M93 50L88 65L90 64L86 75L89 74L83 86H101V75L96 64L98 65Z"/>
+        </g>
+        <g fill="#081e47">
+          <path d="M-1 71L12 78L20 79L29 84L40 87L48 93L67 101H-1Z"/>
+          <path d="M12 44L7 60L9 59L5 69L8 68L2 81H22L16 68L19 69L15 59L17 60Z"/>
+          <path d="M27 58L23 70L25 69L21 78L23 77L19 87H35L31 77L33 78L29 69L31 70Z"/>
+        </g>
+
+        <path d="M33.5 10q4.3 0 6.3 4 2-4 6.8-4m-4.9 8q2.6 0 4 2.8 1.4-2.8 4.3-2.8"
+              fill="none" stroke="#1b4a87" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+      </g>
+    </g>
+  </g>
+</svg>

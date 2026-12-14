@@ -1,0 +1,234 @@
+// Search, and the "already erased" answer for SSDs.
+
+import { Theme } from "theme.slint";
+import { Ui } from "state.slint";
+import { Page, Actions, ActionBar } from "page.slint";
+import { Header, Label, Hint, Btn, Bar, Banner, Panel, Count, Thumb, Heading, SubHeading, Eyebrow } from "widgets.slint";
+
+export component SearchScreen inherits Page {
+    Header {
+        eyebrow: Ui.s-eyebrow;
+        title: Ui.s-head;
+        text: Ui.s-sub;
+    }
+    if Ui.s-error != "": Banner {
+        kind: 3;
+        accessible-label: Ui.s-error;
+        VerticalLayout {
+            padding: 14px;
+            spacing: 10px;
+            Label { text: Ui.s-error; }
+            Actions {
+                Btn { text: @tr("Start over"); compact: true; clicked => { Ui.act("start-over", 0); } }
+                Btn { text: @tr("Get help"); compact: true; kind: 0; clicked => { Ui.act("help", 0); } }
+            }
+        }
+    }
+    // Protection: a live checklist, then one line once it's done.
+    Panel {
+        accessible-role: groupbox;
+        accessible-label: Ui.s-prot-title;
+        VerticalLayout {
+            padding: 12px;
+            padding-left: 14px;
+            spacing: 6px;
+            if !Ui.s-prot-done: Text { text: Ui.s-prot-title; font-weight: 700; color: Theme.ink; font-size: Theme.body; }
+            if !Ui.s-prot-done: VerticalLayout {
+                spacing: 4px;
+                for p in Ui.s-prot: HorizontalLayout {
+                    spacing: 10px;
+                    accessible-role: AccessibleRole.text;
+                    accessible-label: p.text + " " + p.note;
+                    Text { text: p.mark; width: 16px; horizontal-alignment: center; font-weight: 700; color: Theme.tone-fg(p.tone); font-size: Theme.body; }
+                    VerticalLayout {
+                        Text { text: p.text; color: Theme.ink; font-size: Theme.body; wrap: word-wrap; }
+                        if p.note != "": Hint { text: p.note; }
+                    }
+                }
+            }
+            if Ui.s-prot-done: HorizontalLayout {
+                spacing: 10px;
+                Text { text: Ui.s-prot-tone == 3 ? "✓" : "!"; width: 16px; horizontal-alignment: center; font-weight: 700; color: Theme.tone-fg(Ui.s-prot-tone); font-size: Theme.body; }
+                Label { text: Ui.s-prot-summary; font-size: Theme.small; }
+            }
+        }
+    }
+    // Read trouble or worse health: inline, never a modal.
+    if Ui.s-trouble-show: Banner {
+        kind: Ui.s-trouble-bad ? 3 : 1;
+        accessible-label: Ui.s-trouble-title;
+        accessible-description: Ui.s-trouble-text;
+        VerticalLayout {
+            padding: 14px;
+            padding-left: 16px;
+            spacing: 6px;
+            Text { text: Ui.s-trouble-title; font-weight: 700; color: Ui.s-trouble-bad ? Theme.bad : Theme.ink; font-size: Theme.body; wrap: word-wrap; }
+            if Ui.s-trouble-text != "": Label { text: Ui.s-trouble-text; font-size: Theme.small; }
+            if Ui.s-trouble-size != "": Hint { text: Ui.s-trouble-size; color: Theme.ink; }
+            if Ui.s-trouble-ask: Actions {
+                padding-top: 4px;
+                Btn { text: @tr("Stop and copy it first"); kind: 2; compact: true; clicked => { Ui.act("stop-copy", 0); } }
+                Btn { text: @tr("Keep going"); compact: true; clicked => { Ui.act("keep-going", 0); } }
+            }
+        }
+    }
+    if Ui.s-gone: Banner {
+        kind: 1;
+        accessible-role: AccessibleRole.text;
+        accessible-label: Ui.s-gone-title + " " + Ui.s-gone-text;
+        VerticalLayout {
+            padding: 14px;
+            spacing: 4px;
+            Text { text: Ui.s-gone-title; font-weight: 700; color: Theme.ink; font-size: Theme.body; }
+            Label { text: Ui.s-gone-text; }
+        }
+    }
+    if Ui.s-paused && !Ui.s-gone: Banner {
+        HorizontalLayout {
+            padding: 14px;
+            Label { text: @tr("Paused. The drive stays protected. Press Resume to carry on from here."); }
+        }
+    }
+    if Ui.s-confirm: Banner {
+        kind: 2;
+        HorizontalLayout {
+            padding: 14px;
+            spacing: 16px;
+            VerticalLayout {
+                spacing: 2px;
+                alignment: center;
+                Text { text: @tr("Stop searching?"); font-weight: 700; color: Theme.ink; font-size: Theme.body; }
+                Label { text: Ui.s-confirm-text; }
+            }
+            VerticalLayout {
+                alignment: center;
+                Actions {
+                    Btn { text: @tr("Keep searching"); clicked => { Ui.act("keep", 0); } }
+                    Btn { text: @tr("Stop and show files"); kind: 2; clicked => { Ui.act("stop-now", 0); } }
+                }
+            }
+        }
+    }
+    if Ui.s-show-progress: VerticalLayout {
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 12px;
+            Text { text: Ui.s-prog-title; font-weight: 700; color: Theme.ink; font-size: Theme.body; horizontal-stretch: 1; }
+            Text { text: Ui.s-prog-right; color: Theme.ink; font-size: Theme.body; }
+        }
+        Bar { value: Ui.s-progress; accessible-label: Ui.s-prog-title; }
+        if Ui.s-prog-hint != "": Hint { text: Ui.s-prog-hint; }
+    }
+    if Ui.s-counts.length > 0: HorizontalLayout {
+        spacing: 28px;
+        alignment: start;
+        for c in Ui.s-counts: Count { value: c.value; label: c.label; }
+    }
+    // Not a layout, so a long strip can't make the page wider; it's clipped.
+    if Ui.s-strip.length > 0: Rectangle {
+        height: 72px;
+        clip: true;
+        accessible-role: list;
+        accessible-label: @tr("Most recently found");
+        for t[i] in Ui.s-strip: Thumb {
+            x: i * 104px;
+            y: 0;
+            width: 96px;
+            height: 72px;
+            img: t.thumb;
+            has-img: t.has-thumb;
+            snippet: t.snippet;
+            caption: t.caption;
+            kind: t.kind;
+        }
+    }
+    Actions {
+        if Ui.s-finished: Btn { text: @tr("See what we found"); kind: 2; clicked => { Ui.act("see-results", 0); } }
+        if Ui.s-running: Btn { text: Ui.s-paused ? @tr("Resume") : @tr("Pause"); enabled: !Ui.s-gone; clicked => { Ui.act("pause", 0); } }
+        if Ui.s-running: Btn { text: @tr("Stop"); enabled: !Ui.s-confirm; clicked => { Ui.act("ask-stop", 0); } }
+        Btn { text: Ui.s-details ? @tr("Hide details") : @tr("Details"); kind: 0; clicked => { Ui.s-details = !Ui.s-details; } }
+        if Ui.s-running: Hint { text: @tr("The computer stays awake until this is done."); }
+    }
+    if Ui.s-details: Rectangle {
+        border-radius: 8px;
+        background: Theme.surface;
+        VerticalLayout {
+            padding: 12px;
+            Text {
+                text: Ui.s-log;
+                font-family: "monospace";
+                font-size: 12px;
+                color: Theme.muted;
+                wrap: word-wrap;
+            }
+        }
+    }
+}
+
+component InfoBox inherits Panel {
+    in property <string> title;
+    in property <[string]> lines;
+    horizontal-stretch: 1;
+    VerticalLayout {
+        padding: 14px;
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 8px;
+        alignment: start;
+        SubHeading { text: title; }
+        for l in lines: Label { text: "•  " + l; font-size: Theme.small; }
+        @children
+    }
+}
+
+export component ErasedScreen inherits VerticalLayout {
+    Page {
+    content-max: 720px;
+    Header {
+        eyebrow: Ui.e-eyebrow;
+        title: @tr("This SSD has already erased its deleted files");
+        text: @tr("Foundling looked at 512 spots in the free space. Almost all of them were blank, which is what an SSD does to deleted files to keep itself fast.");
+    }
+    Panel {
+        VerticalLayout {
+            padding: 14px;
+            padding-left: 16px;
+            spacing: 4px;
+            Text { text: Ui.e-percent; font-size: 38px; font-weight: 700; color: Theme.ink; }
+            Label { text: @tr("of the free space is blank. A searchable drive usually shows 20–60%."); font-size: Theme.small; }
+        }
+    }
+    VerticalLayout {
+        spacing: 14px;
+        InfoBox {
+            title: @tr("What this means");
+            lines: [
+                @tr("Files deleted before today can't be brought back from this drive, by Foundling or anyone."),
+                @tr("It isn't something you did wrong. SSDs do this automatically."),
+                @tr("Files that are still on the drive are fine."),
+            ];
+        }
+    }
+    VerticalLayout {
+        spacing: 14px;
+        InfoBox {
+            title: @tr("Where else to look");
+            lines: [
+                @tr("Cloud backups: Google Photos, iCloud, OneDrive, Dropbox"),
+                @tr("The original camera or phone, or its memory card"),
+                @tr("Email attachments and chats where you shared them"),
+                @tr("Time Machine, File History or other backups"),
+            ];
+        }
+        InfoBox {
+            title: @tr("Be careful");
+            Label { text: @tr("Recovery labs can't undo this either. Be wary of anyone who promises otherwise and asks for money first."); font-size: Theme.small; }
+        }
+    }
+    }
+    ActionBar {
+        Btn { text: @tr("Start over"); kind: 2; clicked => { Ui.act("start-over", 0); } }
+        Btn { text: @tr("Search anyway"); clicked => { Ui.act("anyway", 0); } }
+        Hint { text: Ui.e-hint; horizontal-stretch: 1; }
+    }
+}

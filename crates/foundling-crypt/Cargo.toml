@@ -1,0 +1,36 @@
+[package]
+name = "foundling-crypt"
+description = "Read-only access to BitLocker and LUKS encrypted volumes, given their key"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+# RustCrypto, pure Rust. AES uses the CPU's AES instructions when it has them.
+aes = { version = "0.9.4", features = ["zeroize"] }
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc", "zeroize"] }
+base64ct = { version = "1.8.3", features = ["alloc"] }
+ccm = "0.6.1"
+crc32fast.workspace = true
+hmac = "0.13.0"
+pbkdf2 = { version = "0.13.0", default-features = false, features = ["hmac"] }
+sha1 = "0.11.0"
+sha2 = "0.11.1"
+xts-mode = "0.6.0"
+zeroize = "1.9.1"
+
+[dev-dependencies]
+flate2 = "1.1.11"
+foundling-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "foundling-preview"
+description = "Safe thumbnails and previews of recovered files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+foundling-core.workspace = true
+image.workspace = true
+miniz_oxide = "0.9.1"
+zune-core = "0.5.3"
+zune-jpeg = "0.5.15"
+
+[dev-dependencies]
+foundling-testkit.workspace = true
+jpeg-encoder = "0.7.1"
+
+[lints]
+workspace = true

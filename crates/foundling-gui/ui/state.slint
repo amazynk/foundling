@@ -1,0 +1,376 @@
+// Everything the Rust side shows, and the one way clicks get back to it.
+
+export enum Screen { happened, drive, plan, search, erased, results, save, done }
+
+export struct DriveRow {
+    name: string,
+    detail: string,
+    // 0 card, 1 stick, 2 SSD, 3 hard drive, 4 computer, 5 image
+    icon: int,
+    tag: string,
+    tone: int,
+    system: bool,
+    selected: bool,
+    // "Wearing out" / "Failing", or empty.
+    health: string,
+    health-tone: int,
+    health-note: string,
+}
+
+export struct PlanStepRow {
+    number: int,
+    title: string,
+    body: string,
+    // 0 protect (expandable), 1 copy first (toggle), 2 plain
+    kind: int,
+    recommended: bool,
+}
+
+export struct ProtRow {
+    text: string,
+    note: string,
+    mark: string,
+    tone: int,
+}
+
+export struct CountRow {
+    value: string,
+    label: string,
+}
+
+export struct CardData {
+    id: int,
+    name: string,
+    folder: string,
+    size: string,
+    date: string,
+    tag: string,
+    tone: int,
+    // 0 photo, 1 video, 2 sound, 3 document, 4 archive, 5 other
+    kind: int,
+    thumb: image,
+    has-thumb: bool,
+    // The first lines of a document, shown when there is no picture.
+    snippet: string,
+    // A video's length or a document's pages, on the picture.
+    caption: string,
+    selected: bool,
+    active: bool,
+}
+
+export struct ResultRow {
+    header: bool,
+    title: string,
+    count: string,
+    note: string,
+    group: int,
+    all-selected: bool,
+    collapsed: bool,
+    cards: [CardData],
+}
+
+export struct TabRow {
+    label: string,
+    count: string,
+    selected: bool,
+}
+
+export struct Fact {
+    key: string,
+    value: string,
+}
+
+export struct DestRow {
+    name: string,
+    detail: string,
+    icon: int,
+    tag: string,
+    tone: int,
+    enabled: bool,
+    selected: bool,
+}
+
+export global Ui {
+    // The person's zoom (Ctrl +/-), 1 = normal.
+    in property <float> zoom: 1;
+    in property <Screen> screen: Screen.happened;
+    in property <int> step: 0;
+    // Steps before this index can be clicked to go back.
+    in property <int> back-limit: 0;
+    in property <string> error;
+    in property <string> error-hint;
+    in property <string> error-action;
+    in property <string> toast;
+    in property <string> window-title: "Foundling";
+    in property <bool> sound-on: true;
+    in property <bool> drop-hover: false;
+    in property <bool> is-macos;
+    in property <bool> native-menu;
+    in property <bool> is-windows;
+    in property <bool> need-admin;
+
+    // What happened, one question at a time.
+    // The question on screen: 0 what happened, 1 saved since, 2 when, 3 what matters.
+    in property <int> question: 0;
+    // "Question q-number of q-count", counting only the ones that apply.
+    in property <int> q-number: 1;
+    in property <int> q-count: 4;
+    // The question on screen has an answer, so Continue works.
+    in property <bool> q-answered;
+    in property <int> what: -1;
+    in property <int> when: -1;
+    in property <int> used: -1;
+    in property <[bool]> matters: [true, false, false, false];
+
+    // Drive
+    in property <[DriveRow]> drives;
+    in property <bool> drive-picked;
+    // Nothing in the list can be searched (empty, or only the startup drive).
+    in property <bool> no-pickable;
+    in property <string> system-why;
+    in-out property <bool> why-open;
+    in-out property <bool> phones-open;
+    // Phones: what to do instead (the drive screen and its sheet).
+    in property <string> phone-title;
+    in property <[string]> phone-steps;
+    // Show it open: a phone is plugged in, or the person said it was one.
+    in property <bool> phone-likely;
+    in property <bool> phone-detected;
+    // Open a disk image: the typed path (when no file dialog can be shown).
+    in-out property <string> image-path;
+    in-out property <bool> image-typing;
+    in property <bool> opening-image;
+    in property <bool> image-only-mode;
+    in property <bool> unprotecting;
+
+    // Plan
+    in property <bool> plan-ready;
+    in property <string> plan-error;
+    in property <string> plan-eyebrow;
+    in property <string> plan-headline;
+    in property <string> plan-explanation;
+    in property <int> plan-outlook;
+    in property <string> gauge-path;
+    in property <[string]> plan-advice;
+    in property <[PlanStepRow]> plan-steps;
+    in property <[string]> protect-more;
+    in-out property <bool> protect-more-open;
+    in property <bool> copy-first;
+    in property <bool> copy-possible;
+    in property <string> copy-image-path;
+    in-out property <bool> copy-typing;
+    in-out property <string> copy-typed;
+    in property <string> plan-estimate;
+    in property <bool> plan-proceed: true;
+    in property <string> plan-blocked;
+    in property <bool> plan-health-show;
+    in property <int> plan-health-kind: 1;
+    in property <string> plan-health-title;
+    in property <[string]> plan-health-details;
+    in property <string> plan-health-advice;
+    in property <bool> opt-include-live;
+    in property <bool> opt-include-overwritten;
+    in-out property <bool> plan-more-open;
+
+    // Search
+    in property <string> s-eyebrow;
+    in property <string> s-head;
+    in property <string> s-sub;
+    in property <string> s-prot-title;
+    in property <[ProtRow]> s-prot;
+    in property <bool> s-prot-done;
+    in property <string> s-prot-summary;
+    in property <int> s-prot-tone: 3;
+    in property <bool> s-show-progress;
+    in property <string> s-prog-title;
+    in property <string> s-prog-right;
+    in property <string> s-prog-hint;
+    in property <float> s-progress;
+    in property <[CountRow]> s-counts;
+    in property <[CardData]> s-strip;
+    in property <bool> s-running;
+    in property <bool> s-paused;
+    in property <bool> s-confirm;
+    in property <string> s-confirm-text;
+    in property <bool> s-gone;
+    in property <string> s-gone-title;
+    in property <string> s-gone-text;
+    in property <bool> s-finished;
+    in property <string> s-error;
+    in property <bool> s-trouble-show;
+    in property <bool> s-trouble-bad;
+    in property <string> s-trouble-title;
+    in property <string> s-trouble-text;
+    in property <string> s-trouble-size;
+    in property <bool> s-trouble-ask;
+    in-out property <bool> s-details;
+    in property <string> s-log;
+
+    // Erased
+    in property <string> e-eyebrow;
+    in property <string> e-percent;
+    in property <string> e-hint;
+
+    // Results
+    in property <string> r-title;
+    in property <string> r-sub;
+    in property <[TabRow]> r-tabs;
+    in property <int> r-group-by;
+    in property <int> r-quality;
+    in property <int> r-sort;
+    in property <int> r-view-mode;
+    in-out property <string> r-query;
+    in-out property <int> r-focus-search;
+    in property <bool> r-has-earlier;
+    in property <bool> r-has-repairable;
+    in property <int> r-repairable-count;
+    in property <bool> r-has-intact;
+    in property <bool> r-has-any;
+    in property <string> r-tiny-text;
+    in property <bool> r-hide-tiny: true;
+    in property <[ResultRow]> r-rows;
+    // The grid's scroll position (the tour eases it for the demo video).
+    in-out property <length> r-scroll;
+    in property <bool> r-empty;
+    in property <bool> p-has;
+    in property <CardData> p-card;
+    in property <string> p-name;
+    in property <[Fact]> p-facts;
+    in property <string> p-say;
+    // About the preview itself: where its picture comes from, damage.
+    in property <string> p-note;
+    in property <string> p-select;
+    // The previewed video won't play as it is and can be repaired.
+    in property <bool> p-repairable;
+    in property <bool> p-can-lightbox;
+
+    // Lightbox (overlay 10)
+    in property <string> lb-name;
+    in property <string> lb-tag;
+    in property <int> lb-tone;
+    in property <string> lb-pos;
+    in property <string> lb-note;
+    in property <image> lb-image;
+    in property <bool> lb-has-image;
+    in property <string> lb-text;
+    in property <bool> lb-loading;
+    in property <float> lb-zoom;
+    in property <string> lb-zoom-label;
+    in property <bool> lb-has-prev;
+    in property <bool> lb-has-next;
+    in property <string> lb-select;
+
+    // Repairing a video (overlay 8): 0 explain, 1 choosing, 2 working,
+    // 3 done, 4 failed, 5 nowhere to save.
+    in property <int> rp-stage;
+    in property <string> rp-title;
+    in property <string> rp-text;
+    in property <string> rp-hint;
+    in property <[string]> rp-notes;
+    in property <float> rp-progress;
+    in property <string> rp-progress-text;
+    in property <bool> rp-cancelling;
+    in property <string> rp-path;
+    // No file window: the reference's path is typed instead.
+    in-out property <bool> rp-typing;
+    in-out property <string> rp-typed;
+    in property <string> r-sel-count;
+    in property <string> r-sel-size;
+    in property <bool> r-can-save;
+
+    // Save
+    in property <string> v-title;
+    in property <string> v-sub;
+    in property <[DestRow]> v-dests;
+    in property <string> v-path;
+    in property <bool> v-can-save;
+    in property <bool> v-saving;
+    in property <bool> v-cancelling;
+    in-out property <bool> v-typing;
+    in-out property <string> v-typed;
+    in property <float> v-progress;
+    in property <string> v-prog-left;
+    in property <string> v-prog-right;
+
+    // Done
+    in property <string> d-title;
+    in property <string> d-sub;
+    in property <string> d-path;
+    in property <string> d-failed;
+    in property <string> d-unreadable;
+    in property <string> d-drive-title;
+    in property <string> d-drive-text;
+    in property <bool> d-can-eject;
+    in property <bool> d-ejecting;
+    in property <bool> d-ejected;
+    in property <bool> d-can-save-more: true;
+    in property <bool> d-image-copy;
+    in property <bool> d-can-share;
+    in property <bool> zynk-busy;
+    in property <string> zynk-note;
+    in property <string> d-eject-error;
+
+    // Standalone video repair (overlay 11): 0 setup, 1 working, 2 done, 3 failed.
+    in property <int> rf-stage;
+    in property <string> rf-title;
+    in property <string> rf-text;
+    in property <string> rf-broken;
+    in property <string> rf-reference;
+    in property <string> rf-target;
+    in property <bool> rf-can-start;
+    in property <float> rf-progress;
+    in property <string> rf-progress-text;
+    in property <bool> rf-cancelling;
+    in property <string> rf-result-path;
+    in property <[string]> rf-notes;
+    in-out property <bool> rf-typing;
+    in-out property <string> rf-typed-broken;
+    in-out property <string> rf-typed-reference;
+    in-out property <string> rf-typed-target;
+
+    // Overlays: 0 none, 1 community, 2 help, 3 asking for permission, 4 no permission,
+    // 5 carry on the last search, 6 files on a phone, 7 about, 8 repairing a video,
+    // 9 confirm closing mid-save or mid-repair, 10 photo/document lightbox,
+    // 11 standalone video repair, 12 Amazynk apps, 13 choose how to share saved copies
+    in property <int> overlay;
+    in property <string> help-text;
+    // The run's log, as of opening Get help: the latest lines, a line about
+    // how many there are and where the file is, and where "Save log…" put
+    // a copy when no save dialog could be shown ("" otherwise).
+    in property <string> help-log;
+    in property <string> help-log-info;
+    in property <string> help-log-saved;
+    in property <bool> has-discord;
+    in property <string> noadmin-title;
+    in property <string> noadmin-text;
+    in property <string> resume-title;
+    in property <string> resume-text;
+    in property <bool> resume-waiting;
+    in property <string> close-confirm-title;
+    in property <string> close-confirm-text;
+
+    // About, preferences, and the update notice.
+    in property <string> version;
+    in property <int> theme-pref;
+    in property <int> contrast-pref;
+    in property <int> lang-pref;
+    // This build can check for updates: show the setting.
+    in property <bool> update-setting;
+    in property <bool> update-on;
+    // A newer Foundling is out ("" when not, or the notice was closed).
+    in property <string> update-version;
+    in property <string> update-url;
+
+    // Every click: a name and an optional number.
+    callback act(string, int);
+    // A card became visible and has no picture yet.
+    callback request-thumb(int);
+    // The results grid's width now fits this many columns.
+    callback cols-changed(int);
+    callback search-changed(string);
+    // Where to scroll the results grid so a control Tab moved to is in view,
+    // with a little of the next row showing (see `view::reveal_y`):
+    // (content-y, visible height, content height, control's top in the
+    // visible area, control's height) -> new content-y.
+    pure callback reveal-y(length, length, length, length, length) -> length;
+}

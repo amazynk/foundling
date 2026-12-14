@@ -1,0 +1,170 @@
+#compdef foundling
+
+_foundling() {
+    local -a commands
+    commands=(
+        'devices:List storage devices'
+        'health:Check a drive'\''s S.M.A.R.T. health report without scanning files'
+        'info:Inspect partitions, encrypted volumes, containers, and drive metadata without scanning files'
+        'scan:Find volumes (FAT, exFAT, NTFS, ext2/3/4, Btrfs, XFS, HFS+, APFS) and recoverable files on a device or image'
+        'image:Copy a device to an image file first (gently, resumable, ddrescue-compatible map), then scan the copy. Best for SSDs and failing drives'
+        'unprotect:Undo drive protections left behind by a run that was killed or crashed'
+        'recover:Recover files into a folder on a *different* drive'
+        'repair-video:Repair an MP4/MOV (or Motion JPEG AVI) video that won'\''t play because its index was never written (the camera'\''s battery ran out, the card filled up), with the help of a video that plays, recorded on the same camera or phone with the same settings. Writes a new, repaired copy; nothing is changed'
+        'completions:Print shell completion rules for bash, zsh, fish, or PowerShell'
+        'man:Print a Unix manual page (`foundling.1`) in roff format'
+    )
+    _arguments -C \
+        '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+        '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+        '--log-file[Write logs to file]:file:_files' \
+        '(--cli)--gui[Open the graphical app]' \
+        '(--gui)--cli[Force command-line mode]' \
+        '1:command:->cmd' \
+        '*::arg:->args'
+    case "$state" in
+        cmd) _describe -t commands 'foundling commands' commands ;;
+        args) case "$line[1]" in
+            devices) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            health) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            info) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '--mapfile[A ddrescue mapfile for the image]:value:_files' \
+                '--deep-search[Search the whole source for lost volumes, not just the start]' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            scan) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '--mapfile[A ddrescue mapfile for the image. Unrescued areas read as missing, never as zeros]:value:_files' \
+                '--deep-search[Search the whole source for lost volumes, not just the start]' \
+                '--no-orphans[Skip the free-space scan for folders from before a quick format (faster)]' \
+                '--volume[Only use the volume with this number (see `scan`)]:value:_files' \
+                '--image-to[Copy the device to this image file first, then scan the copy]:value:_files' \
+                '--what[What happened. Answers that question in advance]:value:_files' \
+                '--media[What kind of storage it is]:value:_files' \
+                '--format-took[How long the format took (quick = seconds, full = minutes or more)]:value:_files' \
+                '--used-since[Whether it was used after the loss]:value:_files' \
+                '--symptom[For a drive that isn t working: what it does]:value:_files' \
+                '--no-questions[Don t ask questions. Plan from the flags given and from what the device reports]' \
+                '--anyway[Scan even when the plan says to stop (e.g. a drive making noises)]' \
+                '--carve[Always search by content (carving), even if the plan says it isn t needed]' \
+                '--no-carve[Never search by content]' \
+                '--allow-mounted[Work on the drive even while it s mounted or in use. Not recommended: the computer can erase (TRIM) or overwrite deleted data meanwhile]' \
+                '--no-protect[Don t protect the drive (no unmount, no TRIM block, no read-only flag)]' \
+                '--trim-off-system-wide[Also turn TRIM off for the whole computer until Foundling finishes (Linux: pauses fstrim.timer; Windows: DisableDeleteNotify)]' \
+                '(-y --yes)'{-y,--yes}'[Don t ask before unmounting the drive]' \
+                '--key[Ask for the key of an encrypted volume (a BitLocker recovery key or password, a LUKS passphrase, or an APFS FileVault password) without showing it. Piped in, one line is read from standard input. Scripts can set FOUNDLING_KEY instead]' \
+                '--veracrypt[Try unlocking the source or its partitions as a VeraCrypt / TrueCrypt AES-256-XTS volume using the key from `--key` or `FOUNDLING_KEY`]' \
+                '--pim[Custom VeraCrypt PIM (Personal Iterations Multiplier) when `--veracrypt` is set]:value:_files' \
+                '--all[Include files that aren t deleted]' \
+                '--only[Only include these extensions, e.g. `jpg,cr3,mp4` or `mp3,flac,eml`]:value:_files' \
+                '--exclude[Exclude these extensions, e.g. `tmp,lnk,ini`]:value:_files' \
+                '--match[Only include entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case-insensitively. Repeatable]:value:_files' \
+                '--exclude-path[Exclude entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case-insensitively. Repeatable]:value:_files' \
+                '--min-size[Only include files at least this large (e.g. `10K`, `5MiB`, `2G`)]:value:_files' \
+                '--max-size[Only include files at most this large (e.g. `500MB`, `4GiB`)]:value:_files' \
+                '--since[Only include files modified or created on/after `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`]:value:_files' \
+                '--until[Only include files modified or created on/before `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`]:value:_files' \
+                '--only-intact[Only include intact files (`Recoverability::Full`)]' \
+                '--save-scan[Save the complete scan results to a manifest file for `recover --from-scan`]:value:_files' \
+                '--checkpoint[Save periodic content-carving checkpoints to a file]:value:_files' \
+                '--resume[Resume content carving from a previously saved checkpoint file]:value:_files' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            image) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '--map[Map file (ddrescue format). Defaults to the image path plus `.map`]:value:_files' \
+                '--no-scrape[Only do the fast copy pass; leave unreadable areas for a later run]' \
+                '--retries[Extra passes over unreadable sectors]:value:_files' \
+                '--allow-mounted[Work on the drive even while it s mounted or in use. Not recommended: the computer can erase (TRIM) or overwrite deleted data meanwhile]' \
+                '--no-protect[Don t protect the drive (no unmount, no TRIM block, no read-only flag)]' \
+                '--trim-off-system-wide[Also turn TRIM off for the whole computer until Foundling finishes (Linux: pauses fstrim.timer; Windows: DisableDeleteNotify)]' \
+                '(-y --yes)'{-y,--yes}'[Don t ask before unmounting the drive]' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            unprotect) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            recover) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '--mapfile[A ddrescue mapfile for the image. Unrescued areas read as missing, never as zeros]:value:_files' \
+                '--deep-search[Search the whole source for lost volumes, not just the start]' \
+                '--no-orphans[Skip the free-space scan for folders from before a quick format (faster)]' \
+                '--volume[Only use the volume with this number (see `scan`)]:value:_files' \
+                '--image-to[Copy the device to this image file first, then scan the copy]:value:_files' \
+                '--what[What happened. Answers that question in advance]:value:_files' \
+                '--media[What kind of storage it is]:value:_files' \
+                '--format-took[How long the format took (quick = seconds, full = minutes or more)]:value:_files' \
+                '--used-since[Whether it was used after the loss]:value:_files' \
+                '--symptom[For a drive that isn t working: what it does]:value:_files' \
+                '--no-questions[Don t ask questions. Plan from the flags given and from what the device reports]' \
+                '--anyway[Scan even when the plan says to stop (e.g. a drive making noises)]' \
+                '--carve[Always search by content (carving), even if the plan says it isn t needed]' \
+                '--no-carve[Never search by content]' \
+                '--allow-mounted[Work on the drive even while it s mounted or in use. Not recommended: the computer can erase (TRIM) or overwrite deleted data meanwhile]' \
+                '--no-protect[Don t protect the drive (no unmount, no TRIM block, no read-only flag)]' \
+                '--trim-off-system-wide[Also turn TRIM off for the whole computer until Foundling finishes (Linux: pauses fstrim.timer; Windows: DisableDeleteNotify)]' \
+                '(-y --yes)'{-y,--yes}'[Don t ask before unmounting the drive]' \
+                '--key[Ask for the key of an encrypted volume (a BitLocker recovery key or password, a LUKS passphrase, or an APFS FileVault password) without showing it. Piped in, one line is read from standard input. Scripts can set FOUNDLING_KEY instead]' \
+                '--veracrypt[Try unlocking the source or its partitions as a VeraCrypt / TrueCrypt AES-256-XTS volume using the key from `--key` or `FOUNDLING_KEY`]' \
+                '--pim[Custom VeraCrypt PIM (Personal Iterations Multiplier) when `--veracrypt` is set]:value:_files' \
+                '(-o --to)'{-o,--to}'[Where to put recovered files. It must not be on the source device]:value:_files' \
+                '--all[Also copy files that aren t deleted]' \
+                '--only[Only include these extensions, e.g. `jpg,cr3,mp4` or `mp3,flac,eml`]:value:_files' \
+                '--exclude[Exclude these extensions, e.g. `tmp,lnk,ini`]:value:_files' \
+                '--match[Only include entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case-insensitively. Repeatable]:value:_files' \
+                '--exclude-path[Exclude entries whose path (or filename if the pattern has no `/`) matches this glob (`*`, `?`), case-insensitively. Repeatable]:value:_files' \
+                '--min-size[Only include files at least this large (e.g. `10K`, `5MiB`, `2G`)]:value:_files' \
+                '--max-size[Only include files at most this large (e.g. `500MB`, `4GiB`)]:value:_files' \
+                '--since[Only include files modified or created on/after `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`]:value:_files' \
+                '--until[Only include files modified or created on/before `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`]:value:_files' \
+                '--only-intact[Only include intact files (`Recoverability::Full`)]' \
+                '--include-overwritten[Also restore files whose data has been reused. They will be partly or wholly someone else s data]' \
+                '--from-scan[Reuse a scan manifest saved with `scan --save-scan` instead of rescanning]:value:_files' \
+                '--dedup[Skip duplicate files whose readable content has the same SHA-256 hash]' \
+                '--dry-run[List what would be recovered without writing any files]' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            repair-video) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '(-r --reference)'{-r,--reference}'[A video that plays, from the same camera or phone, same settings]:value:_files' \
+                '--allow-same-drive[Allow writing the copy onto the drive the broken video is on. Don t, if you still hope to recover deleted files from that drive]' \
+                '--json[Output machine-readable JSON]' \
+                '*:path:_files' && return 0 ;;
+            completions) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '1:shell:(bash zsh fish powershell)' && return 0 ;;
+            man) _arguments \
+                '(-v --verbose)'{-v,--verbose}'[Verbose diagnostic output]' \
+                '(-q --quiet)'{-q,--quiet}'[Suppress stderr progress output]' \
+                '--log-file[Write logs to file]:file:_files' \
+                '*:path:_files' && return 0 ;;
+        esac ;;
+    esac
+}
+_foundling "$@"

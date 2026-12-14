@@ -1,0 +1,41 @@
+[package]
+name = "foundling-cli"
+description = "Foundling data recovery, command-line interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "foundling"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+ctrlc.workspace = true
+foundling-block.workspace = true
+foundling-container.workspace = true
+foundling-core.workspace = true
+foundling-engine.workspace = true
+jiff.workspace = true
+rpassword = "7.5.5"
+zeroize = "1.9.1"
+foundling-image.workspace = true
+foundling-raid.workspace = true
+log.workspace = true
+foundling-sys.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+flate2 = "1.1.11"
+foundling-apfs.workspace = true
+foundling-crypt.workspace = true
+foundling-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

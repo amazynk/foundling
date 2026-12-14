@@ -1,0 +1,274 @@
+// The recovery path follows the current screen. Only earlier, safe steps
+// are buttons. In a narrow window the icons keep their labels as tooltips.
+import { ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Ui, Screen } from "state.slint";
+import { Clickable } from "widgets.slint";
+
+component SidebarItem inherits Rectangle {
+    in property <string> text;
+    in property <image> icon;
+    in property <string> tip;
+    in property <bool> enabled: true;
+    in property <bool> compact;
+    in property <bool> current;
+    in property <bool> done;
+    in property <bool> step;
+    callback clicked();
+
+    property <bool> hover: enabled && hit.hover;
+    property <color> foreground: current ? Theme.accent : hover || done || !step ? Theme.ink : Theme.muted;
+    min-height: compact ? 34px : step ? 42px : 36px;
+    border-radius: Theme.radius;
+    background: current || (enabled && hit.pressed) ? Theme.accent-soft : hover ? Theme.desk : transparent;
+    border-width: current && Theme.high-contrast ? 1px : 0px;
+    border-color: Theme.accent;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-description: tip;
+    accessible-enabled: enabled;
+    accessible-action-default => { if enabled { clicked(); } }
+    HorizontalLayout {
+        padding-left: compact ? 0px : 12px;
+        padding-right: compact ? 0px : 10px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        alignment: compact ? center : stretch;
+        spacing: 11px;
+        VerticalLayout {
+            alignment: center;
+            Image {
+                source: icon;
+                colorize: current || hover ? foreground : Theme.muted;
+                width: 19px;
+                height: 19px;
+                accessible-role: none;
+            }
+        }
+        if !compact: Text {
+            text: root.text;
+            font-size: step ? Theme.body : 14px;
+            font-weight: current ? 700 : 400;
+            color: foreground;
+            wrap: word-wrap;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+            accessible-role: none;
+        }
+        if done && !compact: VerticalLayout {
+            alignment: center;
+            Image {
+                source: @image-url("icons/check.svg");
+                width: 16px;
+                height: 16px;
+                colorize: Theme.accent;
+                accessible-role: none;
+            }
+        }
+    }
+    hit := Clickable {
+        enabled: root.enabled;
+        radius: Theme.radius;
+        clicked => { root.clicked(); }
+    }
+    Tooltip { text: @markdown("\{compact ? root.text : root.tip}"); }
+}
+
+component BrandLink inherits Rectangle {
+    in property <bool> compact;
+    in property <string> name;
+    in property <string> label;
+    in property <image> icon;
+    in property <color> tint: Theme.ink;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { clicked(); }
+    min-height: 34px;
+    border-radius: Theme.radius;
+    background: hit.pressed ? Theme.accent-soft : hit.hover ? Theme.desk : transparent;
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: center;
+        VerticalLayout {
+            alignment: center;
+            Image {
+                source: root.icon;
+                colorize: Theme.high-contrast ? Theme.ink : root.tint;
+                width: 19px;
+                height: 19px;
+                accessible-role: none;
+            }
+        }
+        if !compact: Text {
+            text: root.name;
+            color: hit.hover ? Theme.ink : Theme.muted;
+            vertical-alignment: center;
+            font-weight: 600;
+            font-size: 13px;
+            accessible-role: none;
+        }
+    }
+    hit := Clickable { radius: Theme.radius; clicked => { root.clicked(); } }
+    Tooltip { text: @markdown("\{root.label}"); }
+}
+
+component AppsLink inherits BrandLink {
+    name: "Amazynk";
+    label: @tr("More from Amazynk");
+    icon: @image-url("icons/amazynk.svg");
+    clicked => { Ui.act("apps", 0); }
+}
+
+component DiscordLink inherits BrandLink {
+    name: "Discord";
+    label: @tr("Join the Foundling community on Discord");
+    icon: @image-url("icons/discord.svg");
+    tint: Theme.dark ? #A5AEFF : #5865F2;
+    clicked => { Ui.act("open-discord", 0); }
+}
+
+component SectionTitle inherits HorizontalLayout {
+    in property <string> title;
+    padding-left: 12px;
+    padding-bottom: 8px;
+    Text { text: title; font-size: Theme.small; font-weight: 700; color: Theme.muted; }
+}
+
+export component Sidebar inherits Rectangle {
+    in property <bool> compact;
+    width: compact ? 64px : 232px;
+    background: Theme.surface;
+    ScrollView {
+        y: 0;
+        height: root.height - brands.height;
+        content-width: self.visible-width;
+        content-height: max(self.visible-height, column.preferred-height);
+        column := VerticalLayout {
+            width: root.width;
+            height: parent.content-height;
+            padding-left: compact ? 10px : 12px;
+            padding-right: compact ? 10px : 12px;
+            padding-top: compact ? 7px : 22px;
+            padding-bottom: compact ? 4px : 8px;
+            HorizontalLayout {
+                alignment: compact ? center : start;
+                padding-left: compact ? 0px : 8px;
+                padding-bottom: compact ? 6px : 30px;
+                spacing: 9px;
+                accessible-role: banner;
+                Image {
+                    width: 36px;
+                    height: 36px;
+                    source: @image-url("../../../packaging/icons/com.amazynk.Foundling.svg");
+                    accessible-role: none;
+                }
+                if !compact: Text {
+                    text: "Foundling";
+                    color: Theme.ink;
+                    font-size: 20px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+
+            VerticalLayout {
+                accessible-role: navigation;
+                accessible-label: @tr("Steps");
+                spacing: compact ? 1px : 2px;
+                if !compact: SectionTitle { title: @tr("File recovery"); }
+                for s[i] in [
+                    { label: @tr("What happened"), icon: @image-url("icons/history.svg") },
+                    { label: @tr("Choose drive"), icon: @image-url("icons/drive.svg") },
+                    { label: @tr("Review plan"), icon: @image-url("icons/plan.svg") },
+                    { label: @tr("Search"), icon: @image-url("icons/search.svg") },
+                    { label: @tr("Found files"), icon: @image-url("icons/files.svg") },
+                    { label: @tr("Save files"), icon: @image-url("icons/save.svg") },
+                ]: SidebarItem {
+                    compact: root.compact;
+                    step: true;
+                    text: s.label;
+                    icon: s.icon;
+                    current: i == Ui.step;
+                    done: i < Ui.step;
+                    enabled: i < Ui.back-limit;
+                    accessible-label: self.current ? @tr("Step {}: {}, current step", i + 1, s.label)
+                        : self.done ? @tr("Step {}: {}, done", i + 1, s.label)
+                        : @tr("Step {}: {}", i + 1, s.label);
+                    clicked => { Ui.act("goto", i); }
+                }
+            }
+
+            if Ui.screen == Screen.happened: VerticalLayout {
+                padding-top: compact ? 6px : 22px;
+                padding-bottom: compact ? 0px : 10px;
+                if !compact: SectionTitle { title: @tr("Other tools"); }
+                if compact: Rectangle { height: 1px; background: Theme.line; }
+                SidebarItem {
+                    compact: root.compact;
+                    text: @tr("Repair a video…");
+                    tip: @tr("Repair a video file…");
+                    icon: @image-url("icons/video.svg");
+                    clicked => { Ui.act("repair-file-open", 0); }
+                }
+                SidebarItem {
+                    compact: root.compact;
+                    text: @tr("Create disk image…");
+                    tip: @tr("Copy a drive to an image…");
+                    icon: @image-url("icons/copy.svg");
+                    clicked => { Ui.act("image-only-start", 0); }
+                }
+                SidebarItem {
+                    compact: root.compact;
+                    text: Ui.unprotecting ? @tr("Undoing protections…") : @tr("Undo protection");
+                    tip: @tr("Undo leftover protections");
+                    icon: @image-url("icons/shield.svg");
+                    enabled: !Ui.unprotecting;
+                    clicked => { Ui.act("unprotect", 0); }
+                }
+            }
+
+            Rectangle { vertical-stretch: 1; min-height: compact ? 4px : 10px; }
+            Rectangle { height: 1px; background: Theme.line; }
+            VerticalLayout {
+                vertical-stretch: 0;
+                padding-top: compact ? 4px : 8px;
+                spacing: 1px;
+                SidebarItem {
+                    compact: root.compact;
+                    text: @tr("Get help");
+                    icon: @image-url("icons/help.svg");
+                    tip: @tr("A summary to share, without file names or personal details, and the full log of this run");
+                    clicked => { Ui.act("help", 0); }
+                }
+                SidebarItem {
+                    compact: root.compact;
+                    text: @tr("About");
+                    icon: @image-url("icons/info.svg");
+                    tip: @tr("Which version this is, its licence, and checking for updates");
+                    clicked => { Ui.act("about", 0); }
+                }
+            }
+        }
+    }
+    // Keep both links in view even if the navigation above needs to scroll.
+    brands := VerticalLayout {
+        x: compact ? 10px : 12px;
+        y: parent.height - self.height;
+        width: parent.width - self.x * 2;
+        height: compact ? 92px : 56px;
+        padding-bottom: 10px;
+        spacing: 8px;
+        Rectangle { height: 1px; background: Theme.line; }
+        if !root.compact: HorizontalLayout {
+            spacing: 4px;
+            AppsLink { }
+            DiscordLink { }
+        }
+        if root.compact: VerticalLayout {
+            spacing: 2px;
+            AppsLink { compact: true; }
+            DiscordLink { compact: true; }
+        }
+    }
+}

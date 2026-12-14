@@ -1,0 +1,36 @@
+[package]
+name = "foundling-container"
+description = "Read-only guest disks from virtual machine disks and disk image containers (VHD, VHDX, VMDK, QCOW2, VDI, E01, DMG, sparse images, split raw)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+log.workspace = true
+thiserror.workspace = true
+# zlib / raw DEFLATE: QCOW2, VMDK stream grains, E01 chunks, DMG UDZO.
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"] }
+# DMG UDBZ (the default backend is the pure-Rust libbz2-rs-sys).
+bzip2 = "0.6.1"
+# DMG ULFO.
+lzfse_rust = "0.2.1"
+# DMG ULMO (XZ-framed LZMA2).
+lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz"] }
+# QCOW2 compression type 1.
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+# The `blkx` tables inside a DMG's XML property list.
+base64 = "0.23.1"
+
+[dev-dependencies]
+foundling-testkit.workspace = true
+md-5 = "0.11.0"
+serde_json.workspace = true
+sha2 = "0.11.1"
+tempfile.workspace = true
+
+[lints]
+workspace = true

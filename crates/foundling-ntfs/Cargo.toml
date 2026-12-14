@@ -1,0 +1,22 @@
+[package]
+name = "foundling-ntfs"
+description = "Recovery-oriented NTFS reader: deleted MFT records, lost folders, records left over from a quick format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+foundling-block.workspace = true
+foundling-core.workspace = true
+log.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+foundling-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

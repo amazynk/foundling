@@ -1,0 +1,19 @@
+[package]
+name = "foundling-api"
+description = "The messages between Foundling's window and the part that reads drives"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+zeroize = "1.9.1"
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

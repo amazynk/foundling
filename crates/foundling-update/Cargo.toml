@@ -1,0 +1,28 @@
+[package]
+name = "foundling-update"
+description = "Asks whether a newer Foundling is out, privately and without ever getting in the way"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+# Actually ask over the network (HTTPS, rustls). Without it every check
+# answers `Skipped(NotBuiltIn)` and the crate pulls in no network code:
+# right for distribution packages and the Flatpak, whose package manager
+# does the updating. The release workflow builds the Windows and macOS
+# downloads with it.
+https = ["dep:ureq"]
+
+[dependencies]
+log.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq = { workspace = true, optional = true }
+
+[lints]
+workspace = true

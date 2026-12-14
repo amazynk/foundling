@@ -1,0 +1,1186 @@
+// The window, navigation, current screen and sheets.
+
+import { AboutSlint, Palette, TextEdit, ScrollView } from "std-widgets.slint";
+import { Theme } from "theme.slint";
+import { Ui, Screen, DriveRow, PlanStepRow, ProtRow, CountRow, CardData, ResultRow, TabRow, Fact, DestRow } from "state.slint";
+import { Btn, Label, Hint, Clickable, Banner, Link, Check, Seg, Tag, Modal, FocusProbe, Bar } from "widgets.slint";
+import { Apps, ZynkActions } from "apps.slint";
+import { Sidebar } from "sidebar.slint";
+import { HappenedScreen, DriveScreen, PlanScreen } from "intake.slint";
+import { SearchScreen, ErasedScreen } from "search.slint";
+import { ResultsScreen } from "results.slint";
+import { SaveScreen, DoneScreen } from "save.slint";
+import { Unlock, UnlockSheet } from "unlock.slint";
+
+export { Unlock, FocusProbe }
+export { Theme, Ui, Screen, DriveRow, PlanStepRow, ProtRow, CountRow, CardData, ResultRow, TabRow, Fact, DestRow }
+
+// "A newer Foundling is out": a quiet note in the title bar, not a dialog.
+component UpdateNotice inherits Rectangle {
+    horizontal-stretch: 0;
+    border-radius: 8px;
+    background: Theme.accent-soft;
+    accessible-role: groupbox;
+    accessible-label: @tr("Foundling {} is out", Ui.update-version);
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 4px;
+        spacing: 8px;
+        Text {
+            text: @tr("Foundling {} is out", Ui.update-version);
+            color: Theme.ink;
+            font-size: Theme.small;
+            vertical-alignment: center;
+        }
+        VerticalLayout {
+            alignment: center;
+            Link {
+                text: @tr("See what's new");
+                clicked => { Ui.act("open-update", 0); }
+            }
+        }
+        // Close: an image-only button.
+        Rectangle {
+            width: 26px;
+            border-radius: 6px;
+            background: close.hover ? Theme.surface : transparent;
+            accessible-role: button;
+            accessible-label: @tr("Hide this notice");
+            accessible-action-default => { Ui.act("hide-update", 0); }
+            Path {
+                width: 10px;
+                height: 10px;
+                viewbox-width: 10;
+                viewbox-height: 10;
+                commands: "M 1 1 L 9 9 M 9 1 L 1 9";
+                stroke: Theme.muted;
+                stroke-width: 1.6px;
+                stroke-line-cap: round;
+                fill: transparent;
+            }
+            close := Clickable {
+                radius: 6px;
+                clicked => { Ui.act("hide-update", 0); }
+            }
+        }
+    }
+}
+
+component Sheet inherits Rectangle {
+    in property <string> title;
+    in property <string> text;
+    in property <length> cap-height: 10000px;
+    height: min(lay.preferred-height, root.cap-height);
+    clip: true;
+    background: Theme.window;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: Theme.line;
+    drop-shadow-blur: 30px;
+    drop-shadow-color: #00000040;
+    accessible-role: groupbox;
+    accessible-label: title;
+    // Swallow clicks so they don't close the sheet.
+    TouchArea { }
+    scroll := ScrollView {
+        width: 100%;
+        height: 100%;
+        content-width: self.visible-width;
+        content-height: lay.preferred-height;
+        lay := VerticalLayout {
+            width: scroll.visible-width;
+            padding: 22px;
+            spacing: 14px;
+            Text { text: title; font-size: 18px; font-weight: 700; color: Theme.ink; wrap: word-wrap; }
+            if text != "": Label { text: root.text; color: Theme.muted; font-size: 14px; }
+            @children
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: Ui.window-title;
+    // The app icon (packaging/icons), drawn at whatever size the system wants.
+    icon: @image-url("../../../packaging/icons/com.amazynk.Foundling.svg");
+    preferred-width: 1120px;
+    preferred-height: 820px;
+    // Kept the same on screen at any zoom, so zooming in can't push the
+    // window past the edge of the screen.
+    min-width: 760px / Ui.zoom;
+    min-height: 560px / Ui.zoom;
+    background: Theme.window;
+    default-font-family: Theme.font;
+    default-font-size: Theme.body;
+
+    // A sheet or the unlock dialog is open: only its controls take focus.
+    property <bool> help-available: !Unlock.open && (Ui.overlay == 0 || Ui.overlay == 1 || Ui.overlay == 2 || Ui.overlay == 7 || Ui.overlay == 12);
+    property <bool> modal: Ui.overlay != 0 || Unlock.open;
+    init => { Modal.open = self.modal; }
+    changed modal => { Modal.open = self.modal; }
+
+    MenuBar {
+        visible: Ui.native-menu;
+        Menu {
+            title: @tr("File");
+            MenuItem {
+                title: @tr("Open a disk image…");
+                shortcut: @keys(Control + O);
+                enabled: !Ui.opening-image && !Ui.v-saving && !Ui.s-running && !Ui.d-ejecting && Ui.overlay == 0;
+                activated => { Ui.act("open-image", 0); }
+            }
+            MenuItem {
+                title: @tr("Open a NAS image folder…");
+                enabled: !Ui.opening-image && !Ui.v-saving && !Ui.s-running && !Ui.d-ejecting && Ui.overlay == 0;
+                activated => { Ui.act("open-image-folder", 0); }
+            }
+            MenuSeparator { }
+            MenuItem {
+                title: @tr("Start over");
+                enabled: !Ui.v-saving && !Ui.s-running && !Ui.d-ejecting && Ui.overlay == 0;
+                activated => { Ui.act("start-over", 0); }
+            }
+        }
+        Menu {
+            title: @tr("Tools");
+            MenuItem {
+                title: @tr("Repair a video file…");
+                enabled: !Ui.v-saving && !Ui.s-running && !Ui.d-ejecting && Ui.overlay == 0;
+                activated => { Ui.act("repair-file-open", 0); }
+            }
+            MenuItem {
+                title: @tr("Copy a drive to an image…");
+                enabled: !Ui.v-saving && !Ui.s-running && !Ui.d-ejecting && Ui.overlay == 0;
+                activated => { Ui.act("image-only-start", 0); }
+            }
+            MenuItem {
+                title: @tr("Undo leftover protections");
+                enabled: !Ui.unprotecting && !Ui.v-saving && !Ui.s-running && !Ui.d-ejecting && Ui.overlay == 0 && !Unlock.open;
+                activated => { Ui.act("unprotect", 0); }
+            }
+        }
+        Menu {
+            title: @tr("View");
+            MenuItem {
+                title: @tr("Zoom in");
+                activated => { Ui.act("zoom", 1); }
+            }
+            MenuItem {
+                title: @tr("Zoom out");
+                activated => { Ui.act("zoom", -1); }
+            }
+            MenuItem {
+                title: @tr("Actual size");
+                activated => { Ui.act("zoom", 0); }
+            }
+        }
+        Menu {
+            title: @tr("Help");
+            MenuItem {
+                title: @tr("Get help");
+                enabled: root.help-available;
+                activated => { Ui.act("help", 0); }
+            }
+            MenuItem {
+                title: @tr("Foundling community");
+                enabled: root.help-available;
+                activated => { Ui.act("community", 0); }
+            }
+            MenuItem {
+                title: @tr("More from Amazynk");
+                enabled: root.help-available;
+                activated => { Ui.act("apps", 0); }
+            }
+            MenuSeparator { }
+            MenuItem {
+                title: @tr("About Foundling");
+                enabled: root.help-available;
+                activated => { Ui.act("about", 0); }
+            }
+        }
+    }
+
+    // Ctrl/Cmd with + or - zooms everything, Ctrl/Cmd+0 goes back to normal.
+    // Keys nothing else wanted bubble up to here.
+    zoom-keys := FocusScope {
+        width: 100%;
+        height: 100%;
+        init => { self.focus(); }
+        key-pressed(e) => {
+            if !e.modifiers.control || e.modifiers.alt {
+                return reject;
+            }
+            if e.text == "+" || e.text == "=" {
+                Ui.act("zoom", 1);
+                return accept;
+            }
+            if e.text == "-" || e.text == "_" {
+                Ui.act("zoom", -1);
+                return accept;
+            }
+            if e.text == "0" {
+                Ui.act("zoom", 0);
+                return accept;
+            }
+            if Ui.screen == Screen.results && !root.modal {
+                if e.text == "f" || e.text == "F" {
+                    Ui.r-focus-search += 1;
+                    return accept;
+                }
+                if e.text == "a" || e.text == "A" {
+                    Ui.act(e.modifiers.shift ? "clear" : "select-all", 0);
+                    return accept;
+                }
+            }
+            return reject;
+        }
+
+        sidebar := Sidebar {
+            x: 0;
+            compact: zoom-keys.width < 880px || (Ui.screen == Screen.results && zoom-keys.width < 1240px);
+        }
+        Rectangle { x: sidebar.width; width: 1px; background: Theme.line; }
+        VerticalLayout {
+            x: sidebar.width + 1px;
+            width: parent.width - self.x;
+            height: parent.height;
+            horizontal-stretch: 1;
+            if Ui.update-version != "": HorizontalLayout {
+                padding: 8px;
+                alignment: center;
+                UpdateNotice { min-height: 32px; }
+            }
+            // The screen
+            Rectangle {
+                vertical-stretch: 1;
+                accessible-role: main;
+                if Ui.screen == Screen.happened: HappenedScreen { }
+                if Ui.screen == Screen.drive: DriveScreen { }
+                if Ui.screen == Screen.plan: PlanScreen { }
+                if Ui.screen == Screen.search: SearchScreen { }
+                if Ui.screen == Screen.erased: ErasedScreen { }
+                // At extreme zoom keep the browser usable by panning, even
+                // when the window is smaller than the two panes together.
+                if Ui.screen == Screen.results: ScrollView {
+                    content-width: max(self.visible-width, 632px);
+                    content-height: max(self.visible-height, 550px);
+                    ResultsScreen {
+                        width: parent.content-width;
+                        height: parent.content-height;
+                        // The search page may have taken focus with it. Make
+                        // keyboard shortcuts work before the first Tab.
+                        init => { if !root.modal { zoom-keys.focus(); } }
+                    }
+                }
+                if Ui.screen == Screen.save: SaveScreen { }
+                if Ui.screen == Screen.done: DoneScreen { }
+            }
+        }
+
+    // Sheets. Escape closes them (except while the system asks for
+    // permission); Tab stays inside them (see `Modal`).
+    if Ui.overlay != 0: Rectangle {
+        property <int> ov: Ui.overlay;
+        changed ov => { if self.ov != 0 { sheet-keys.focus(); } }
+        background: Theme.scrim;
+        TouchArea {
+            clicked => {
+                if Ui.overlay != 3 && !(Ui.overlay == 8 && Ui.rp-stage == 1) { Ui.act("close-overlay", 0); }
+            }
+        }
+        // Around the sheet, so Escape reaches it from any control inside.
+        sheet-keys := FocusScope {
+            focus-on-tab-navigation: false;
+            init => { self.focus(); }
+            key-pressed(e) => {
+                if e.text == Key.Escape && Ui.overlay != 3 && !(Ui.overlay == 8 && Ui.rp-stage == 1) {
+                    Ui.act("close-overlay", 0);
+                    return accept;
+                }
+                if Ui.overlay == 10 && !e.modifiers.control && !e.modifiers.alt {
+                    if e.text == Key.LeftArrow {
+                        Ui.act("lightbox-step", -1);
+                        return accept;
+                    }
+                    if e.text == Key.RightArrow {
+                        Ui.act("lightbox-step", 1);
+                        return accept;
+                    }
+                    if e.text == " " {
+                        Ui.act("lightbox-toggle", 0);
+                        return accept;
+                    }
+                    if e.text == "+" || e.text == "=" {
+                        Ui.act("lightbox-zoom", 1);
+                        return accept;
+                    }
+                    if e.text == "-" || e.text == "_" {
+                        Ui.act("lightbox-zoom", -1);
+                        return accept;
+                    }
+                    if e.text == "0" {
+                        Ui.act("lightbox-zoom", 0);
+                        return accept;
+                    }
+                }
+                return reject;
+            }
+            if Ui.overlay == 12: Sheet {
+                width: min(510px, parent.width - 32px);
+                cap-height: parent.height - 32px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: @tr("More from Amazynk");
+                Apps { }
+            }
+            if Ui.overlay == 13: Sheet {
+                width: min(470px, parent.width - 32px);
+                cap-height: parent.height - 32px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: @tr("Share saved files with Zynk");
+                text: @tr("You choose which saved copies to open in Zynk. Review them there before sending or creating a link.");
+                ZynkActions { }
+            }
+            if Ui.overlay == 1: Sheet {
+                width: min(460px, parent.width - 32px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: @tr("Foundling community");
+                text: @tr("Ask questions, share what worked, and help others get their files back. The community lives on Discord.");
+                if !Ui.has-discord: Hint { text: @tr("The invite link is coming soon. Until then, Get help gives you a summary you can share wherever you ask."); }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    Btn { in-sheet: true; text: @tr("Close"); clicked => { Ui.act("close-overlay", 0); } }
+                    Btn { in-sheet: true; text: @tr("Open Discord"); kind: 2; enabled: Ui.has-discord; clicked => { Ui.act("open-discord", 0); } }
+                }
+            }
+            if Ui.overlay == 2: Sheet {
+                width: min(860px, parent.width - 32px);
+                height: min(parent.height - 32px, 900px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: @tr("Get help");
+                text: @tr("Copy this summary into the community chat. It describes your situation without any file names or personal details.");
+                Rectangle {
+                    border-radius: 8px;
+                    background: Theme.surface;
+                    // The focus ring of a text you can select and copy.
+                    border-width: summary.has-focus ? 2px : 0px;
+                    border-color: Theme.accent;
+                    HorizontalLayout {
+                        padding: 10px;
+                        summary := TextInput {
+                            accessible-role: text-input;
+                            text: Ui.help-text;
+                            read-only: true;
+                            single-line: false;
+                            wrap: word-wrap;
+                            font-family: "monospace";
+                            font-size: 12px;
+                            color: Theme.ink;
+                            selection-background-color: Theme.accent-soft;
+                            selection-foreground-color: Theme.ink;
+                            accessible-label: @tr("Summary");
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    Btn { in-sheet: true; text: @tr("Community"); compact: true; clicked => { Ui.act("community", 0); } }
+                    Btn {
+                        in-sheet: true;
+                        text: @tr("Copy summary");
+                        kind: 2;
+                        compact: true;
+                        clicked => {
+                            summary.select-all();
+                            summary.copy();
+                            Ui.act("copied", 0);
+                        }
+                    }
+                }
+                Rectangle { height: 1px; background: Theme.line; }
+                Text { text: @tr("Full log"); font-size: 15px; font-weight: 700; color: Theme.ink; }
+                Hint {
+                    text: @tr("Everything Foundling did this time, with the details someone needs to find out what went wrong. It contains file and folder names and drive details such as serial numbers, so read it before you share it.");
+                }
+                Rectangle {
+                    vertical-stretch: 1;
+                    min-height: 90px;
+                    border-radius: 8px;
+                    background: Theme.surface;
+                    border-width: log-view.has-focus ? 2px : 0px;
+                    border-color: Theme.accent;
+                    log-scroll := ScrollView {
+                        content-width: max(self.visible-width, log-view.preferred-width + 20px);
+                        content-height: max(self.visible-height, log-view.preferred-height + 20px);
+                        // Newest lines first in view.
+                        init => { self.content-y = min(0px, self.visible-height - self.content-height); }
+                        changed content-height => { self.content-y = min(0px, self.visible-height - self.content-height); }
+                        changed visible-height => { self.content-y = min(0px, self.visible-height - self.content-height); }
+                        log-view := TextInput {
+                            accessible-role: text-input;
+                            x: 10px;
+                            y: 10px;
+                            width: self.preferred-width;
+                            height: self.preferred-height;
+                            text: Ui.help-log;
+                            read-only: true;
+                            single-line: false;
+                            wrap: no-wrap;
+                            font-family: "monospace";
+                            font-size: 11px;
+                            color: Theme.ink;
+                            selection-background-color: Theme.accent-soft;
+                            selection-foreground-color: Theme.ink;
+                            accessible-label: @tr("Log");
+                        }
+                    }
+                }
+                Hint { text: Ui.help-log-info; }
+                if Ui.help-log-saved != "": HorizontalLayout {
+                    spacing: 10px;
+                    Hint { text: @tr("Saved a copy as {}", Ui.help-log-saved); horizontal-stretch: 1; }
+                    Btn { in-sheet: true; text: @tr("Open folder"); compact: true; clicked => { Ui.act("open-saved-log-folder", 0); } }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    Btn { in-sheet: true; text: @tr("Open log folder"); kind: 0; compact: true; clicked => { Ui.act("open-log-folder", 0); } }
+                    Rectangle { horizontal-stretch: 1; }
+                    Btn {
+                        in-sheet: true;
+                        text: @tr("Copy log");
+                        compact: true;
+                        clicked => {
+                            log-view.select-all();
+                            log-view.copy();
+                            log-view.clear-selection();
+                            Ui.act("log-copied", 0);
+                        }
+                    }
+                    Btn { in-sheet: true; text: @tr("Save log…"); compact: true; clicked => { Ui.act("save-log", 0); } }
+                    Btn { in-sheet: true; text: @tr("Close"); kind: 2; compact: true; clicked => { Ui.act("close-overlay", 0); } }
+                }
+            }
+            if Ui.overlay == 3: Sheet {
+                width: min(460px, parent.width - 32px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: @tr("Asking for permission…");
+                text: @tr("Your computer is showing its own password window. Foundling uses the permission only to lock the drive and read it. Nothing is written to it.");
+            }
+            if Ui.overlay == 4: Sheet {
+                width: Ui.is-macos ? min(540px, parent.width - 32px) : min(460px, parent.width - 32px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: Ui.noadmin-title;
+                text: Ui.noadmin-text;
+                if Ui.is-macos: Hint {
+                    text: @tr("On a Mac, Foundling may also need Full Disk Access in System Settings → Privacy & Security before macOS lets it read a drive.");
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    if Ui.is-macos: Btn { in-sheet: true; text: @tr("Open System Settings"); clicked => { Ui.act("open-privacy-settings", 0); } }
+                    Btn { in-sheet: true; text: @tr("Go back"); clicked => { Ui.act("close-overlay", 0); } }
+                    Btn { in-sheet: true; text: @tr("Search anyway"); kind: 2; clicked => { Ui.act("search-unprotected", 0); } }
+                }
+            }
+            if Ui.overlay == 5: Sheet {
+                width: min(500px, parent.width - 32px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: Ui.resume-title;
+                text: Ui.resume-text;
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    if !Ui.resume-waiting: Btn { in-sheet: true; text: @tr("Start a new search"); clicked => { Ui.act("start-fresh", 0); } }
+                    if !Ui.resume-waiting: Btn { in-sheet: true; text: @tr("Carry on"); kind: 2; clicked => { Ui.act("carry-on", 0); } }
+                    if Ui.resume-waiting: Btn { in-sheet: true; text: @tr("Forget that search"); clicked => { Ui.act("start-fresh", 0); } }
+                }
+            }
+            if Ui.overlay == 6: Sheet {
+                width: min(560px, parent.width - 32px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: Ui.phone-title;
+                text: @tr("Phones can't be searched for deleted files from a computer. These usually work instead:");
+                VerticalLayout {
+                    spacing: 8px;
+                    for t[i] in Ui.phone-steps: Label { text: (i + 1) + ".  " + t; font-size: Theme.small; }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    Btn { in-sheet: true; text: @tr("Got it"); kind: 2; clicked => { Ui.act("close-overlay", 0); } }
+                }
+            }
+            if Ui.overlay == 8: Sheet {
+                width: min(540px, parent.width - 32px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: Ui.rp-title;
+                // Said again when it changes (repairing, then the result).
+                Label {
+                    text: Ui.rp-text;
+                    color: Theme.muted;
+                    font-size: 14px;
+                    accessible-live-region: polite;
+                }
+                if Ui.rp-hint != "": Label {
+                    text: Ui.rp-hint;
+                    font-size: Theme.small;
+                    accessible-live-region: polite;
+                }
+                if Ui.rp-stage == 2: VerticalLayout {
+                    spacing: 6px;
+                    Bar { value: Ui.rp-progress; accessible-label: @tr("Repairing"); }
+                    Hint { text: Ui.rp-progress-text; }
+                }
+                if Ui.rp-path != "": Rectangle {
+                    border-radius: 8px;
+                    background: Theme.surface;
+                    accessible-role: AccessibleRole.text;
+                    accessible-label: Ui.rp-path;
+                    HorizontalLayout {
+                        padding: 8px;
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        Text { text: Ui.rp-path; font-family: "monospace"; font-size: Theme.small; color: Theme.ink; wrap: word-wrap; }
+                    }
+                }
+                for n in Ui.rp-notes: Label { text: n; font-size: Theme.small; }
+                if (Ui.rp-stage == 0 || Ui.rp-stage == 4) && Ui.rp-typing: HorizontalLayout {
+                    spacing: 8px;
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        height: 36px;
+                        border-radius: 8px;
+                        border-width: rp-field.has-focus ? 2px : 1px;
+                        border-color: rp-field.has-focus ? Theme.accent : Theme.line;
+                        background: Theme.surface;
+                        rp-field := TextInput {
+                            x: 12px;
+                            width: parent.width - 24px;
+                            height: parent.height;
+                            vertical-alignment: center;
+                            single-line: true;
+                            text <=> Ui.rp-typed;
+                            font-size: Theme.small;
+                            color: Theme.ink;
+                            selection-background-color: Theme.accent-soft;
+                            selection-foreground-color: Theme.ink;
+                            accessible-role: text-input;
+                            accessible-label: @tr("Path of the video that plays");
+                            init => { self.focus(); }
+                            accepted => { Ui.act("repair-typed", 0); }
+                        }
+                    }
+                    Btn { in-sheet: true; text: @tr("Use this video"); compact: true; enabled: Ui.rp-typed != ""; clicked => { Ui.act("repair-typed", 0); } }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    if Ui.rp-stage == 0: Btn { in-sheet: true; text: @tr("Cancel"); clicked => { Ui.act("close-overlay", 0); } }
+                    if Ui.rp-stage == 0: Btn { in-sheet: true; text: @tr("Choose a video…"); kind: 2; clicked => { Ui.act("repair-choose", 0); } }
+                    if Ui.rp-stage == 2: Btn {
+                        in-sheet: true;
+                        text: Ui.rp-cancelling ? @tr("Stopping…") : @tr("Stop");
+                        enabled: !Ui.rp-cancelling;
+                        clicked => { Ui.act("repair-stop", 0); }
+                    }
+                    if Ui.rp-stage == 3 && Ui.rp-path != "": Btn { in-sheet: true; text: @tr("Open folder"); clicked => { Ui.act("repair-open-folder", 0); } }
+                    if Ui.rp-stage == 3: Btn { in-sheet: true; text: @tr("Done"); kind: 2; clicked => { Ui.act("close-overlay", 0); } }
+                    if Ui.rp-stage == 4: Btn { in-sheet: true; text: @tr("Close"); clicked => { Ui.act("close-overlay", 0); } }
+                    if Ui.rp-stage == 4: Btn { in-sheet: true; text: @tr("Choose another video…"); kind: 2; clicked => { Ui.act("repair-choose", 0); } }
+                    if Ui.rp-stage == 5: Btn { in-sheet: true; text: @tr("Close"); kind: 2; clicked => { Ui.act("close-overlay", 0); } }
+                }
+            }
+            if Ui.overlay == 7: Sheet {
+                width: min(540px, parent.width - 32px);
+                cap-height: parent.height - 32px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: @tr("About Foundling");
+                text: @tr("Version {}. Free software that helps you get deleted and lost files back, without ever writing to the drive you're recovering.", Ui.version);
+                Hint { text: @tr("You can use, share and change Foundling under the MIT License."); }
+                Rectangle { height: 1px; background: Theme.line; }
+                HorizontalLayout {
+                    spacing: 12px;
+                    Text { text: @tr("Appearance"); font-size: Theme.small; color: Theme.muted; width: 92px; vertical-alignment: center; }
+                    Rectangle {
+                        horizontal-stretch: 0;
+                        border-radius: 9px;
+                        border-width: 1px;
+                        border-color: Theme.line;
+                        accessible-role: radio-group;
+                        accessible-label: @tr("Appearance");
+                        HorizontalLayout {
+                            padding: 2px;
+                            th0 := Seg {
+                                in-sheet: true;
+                                text: @tr("System");
+                                selected: Ui.theme-pref == 0;
+                                tab-stop: self.selected;
+                                arrow-nav: true;
+                                clicked => { Ui.act("set-theme", 0); }
+                                move-prev => { Ui.act("set-theme", 2); th2.focus-me(); }
+                                move-next => { Ui.act("set-theme", 1); th1.focus-me(); }
+                            }
+                            th1 := Seg {
+                                in-sheet: true;
+                                text: @tr("Light");
+                                selected: Ui.theme-pref == 1;
+                                tab-stop: self.selected;
+                                arrow-nav: true;
+                                clicked => { Ui.act("set-theme", 1); }
+                                move-prev => { Ui.act("set-theme", 0); th0.focus-me(); }
+                                move-next => { Ui.act("set-theme", 2); th2.focus-me(); }
+                            }
+                            th2 := Seg {
+                                in-sheet: true;
+                                text: @tr("Dark");
+                                selected: Ui.theme-pref == 2;
+                                tab-stop: self.selected;
+                                arrow-nav: true;
+                                clicked => { Ui.act("set-theme", 2); }
+                                move-prev => { Ui.act("set-theme", 1); th1.focus-me(); }
+                                move-next => { Ui.act("set-theme", 0); th0.focus-me(); }
+                            }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 12px;
+                    Text { text: @tr("Contrast"); font-size: Theme.small; color: Theme.muted; width: 92px; vertical-alignment: center; }
+                    Rectangle {
+                        horizontal-stretch: 0;
+                        border-radius: 9px;
+                        border-width: 1px;
+                        border-color: Theme.line;
+                        accessible-role: radio-group;
+                        accessible-label: @tr("Contrast");
+                        HorizontalLayout {
+                            padding: 2px;
+                            co0 := Seg {
+                                in-sheet: true;
+                                text: @tr("System");
+                                selected: Ui.contrast-pref == 0;
+                                tab-stop: self.selected;
+                                arrow-nav: true;
+                                clicked => { Ui.act("set-contrast", 0); }
+                                move-prev => { Ui.act("set-contrast", 2); co2.focus-me(); }
+                                move-next => { Ui.act("set-contrast", 1); co1.focus-me(); }
+                            }
+                            co1 := Seg {
+                                in-sheet: true;
+                                text: @tr("Standard");
+                                selected: Ui.contrast-pref == 1;
+                                tab-stop: self.selected;
+                                arrow-nav: true;
+                                clicked => { Ui.act("set-contrast", 1); }
+                                move-prev => { Ui.act("set-contrast", 0); co0.focus-me(); }
+                                move-next => { Ui.act("set-contrast", 2); co2.focus-me(); }
+                            }
+                            co2 := Seg {
+                                in-sheet: true;
+                                text: @tr("High");
+                                selected: Ui.contrast-pref == 2;
+                                tab-stop: self.selected;
+                                arrow-nav: true;
+                                clicked => { Ui.act("set-contrast", 2); }
+                                move-prev => { Ui.act("set-contrast", 1); co1.focus-me(); }
+                                move-next => { Ui.act("set-contrast", 0); co0.focus-me(); }
+                            }
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 12px;
+                    VerticalLayout {
+                        alignment: start;
+                        padding-top: 6px;
+                        Text { text: @tr("Language"); font-size: Theme.small; color: Theme.muted; width: 92px; }
+                    }
+                    Rectangle {
+                        horizontal-stretch: 0;
+                        border-radius: 9px;
+                        border-width: 1px;
+                        border-color: Theme.line;
+                        accessible-role: radio-group;
+                        accessible-label: @tr("Language");
+                        VerticalLayout {
+                            padding: 2px;
+                            spacing: 2px;
+                            HorizontalLayout {
+                                la0 := Seg {
+                                    in-sheet: true;
+                                    text: @tr("System");
+                                    selected: Ui.lang-pref == 0;
+                                    tab-stop: self.selected;
+                                    arrow-nav: true;
+                                    clicked => { Ui.act("set-lang", 0); }
+                                    move-prev => { Ui.act("set-lang", 5); la5.focus-me(); }
+                                    move-next => { Ui.act("set-lang", 1); la1.focus-me(); }
+                                }
+                                la1 := Seg {
+                                    in-sheet: true;
+                                    text: "English";
+                                    selected: Ui.lang-pref == 1;
+                                    tab-stop: self.selected;
+                                    arrow-nav: true;
+                                    clicked => { Ui.act("set-lang", 1); }
+                                    move-prev => { Ui.act("set-lang", 0); la0.focus-me(); }
+                                    move-next => { Ui.act("set-lang", 2); la2.focus-me(); }
+                                }
+                                la2 := Seg {
+                                    in-sheet: true;
+                                    text: "Deutsch";
+                                    selected: Ui.lang-pref == 2;
+                                    tab-stop: self.selected;
+                                    arrow-nav: true;
+                                    clicked => { Ui.act("set-lang", 2); }
+                                    move-prev => { Ui.act("set-lang", 1); la1.focus-me(); }
+                                    move-next => { Ui.act("set-lang", 3); la3.focus-me(); }
+                                }
+                            }
+                            HorizontalLayout {
+                                la3 := Seg {
+                                    in-sheet: true;
+                                    text: "Español";
+                                    selected: Ui.lang-pref == 3;
+                                    tab-stop: self.selected;
+                                    arrow-nav: true;
+                                    clicked => { Ui.act("set-lang", 3); }
+                                    move-prev => { Ui.act("set-lang", 2); la2.focus-me(); }
+                                    move-next => { Ui.act("set-lang", 4); la4.focus-me(); }
+                                }
+                                la4 := Seg {
+                                    in-sheet: true;
+                                    text: "Français";
+                                    selected: Ui.lang-pref == 4;
+                                    tab-stop: self.selected;
+                                    arrow-nav: true;
+                                    clicked => { Ui.act("set-lang", 4); }
+                                    move-prev => { Ui.act("set-lang", 3); la3.focus-me(); }
+                                    move-next => { Ui.act("set-lang", 5); la5.focus-me(); }
+                                }
+                                la5 := Seg {
+                                    in-sheet: true;
+                                    text: "Nederlands";
+                                    selected: Ui.lang-pref == 5;
+                                    tab-stop: self.selected;
+                                    arrow-nav: true;
+                                    clicked => { Ui.act("set-lang", 5); }
+                                    move-prev => { Ui.act("set-lang", 4); la4.focus-me(); }
+                                    move-next => { Ui.act("set-lang", 0); la0.focus-me(); }
+                                }
+                            }
+                        }
+                    }
+                }
+                Check {
+                    in-sheet: true;
+                    text: @tr("Play a sound when a long job finishes or needs you");
+                    checked: Ui.sound-on;
+                    toggled => { Ui.act("sound-toggle", Ui.sound-on ? 0 : 1); }
+                }
+                if Ui.update-setting: Check {
+                    in-sheet: true;
+                    text: @tr("Check once a day whether a newer Foundling is out");
+                    checked: Ui.update-on;
+                    toggled => { Ui.act("update-check", Ui.update-on ? 0 : 1); }
+                }
+                if Ui.update-setting: Hint { text: @tr("Foundling only asks which version is the newest. Nothing about you or your files is sent."); }
+                if Ui.update-version != "": HorizontalLayout {
+                    spacing: 10px;
+                    Label { text: @tr("Foundling {} is out.", Ui.update-version); horizontal-stretch: 1; }
+                    Link { in-sheet: true; text: @tr("See what's new"); font-size: Theme.body; clicked => { Ui.act("open-update", 0); } }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    Rectangle {
+                        width: 144px;
+                        background: Palette.background;
+                        border-radius: 8px;
+                        VerticalLayout { AboutSlint { } }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    VerticalLayout {
+                        alignment: center;
+                        Btn { in-sheet: true; text: @tr("Close"); kind: 2; clicked => { Ui.act("close-overlay", 0); } }
+                    }
+                }
+            }
+            if Ui.overlay == 9: Sheet {
+                width: min(460px, parent.width - 32px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: Ui.close-confirm-title;
+                text: Ui.close-confirm-text;
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    Btn { in-sheet: true; text: @tr("Stop and close"); clicked => { Ui.act("confirm-close", 0); } }
+                    Btn { in-sheet: true; text: @tr("Keep going"); kind: 2; clicked => { Ui.act("close-overlay", 0); } }
+                }
+            }
+            if Ui.overlay == 10: Sheet {
+                width: min(parent.width - 48px, 1180px);
+                height: min(parent.height - 48px, 840px);
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: Ui.lb-name;
+                HorizontalLayout {
+                    spacing: 10px;
+                    Tag { text: Ui.lb-tag; tone: Ui.lb-tone; }
+                    if Ui.lb-pos != "": Hint { text: Ui.lb-pos; }
+                    Rectangle { horizontal-stretch: 1; }
+                    if Ui.lb-loading: Hint { text: @tr("Loading full resolution…"); }
+                }
+                Rectangle {
+                    vertical-stretch: 1;
+                    min-height: 220px;
+                    border-radius: 8px;
+                    background: Theme.surface;
+                    clip: true;
+                    if Ui.lb-has-image: lb-view := ScrollView {
+                        width: 100%;
+                        height: 100%;
+                        content-width: Ui.lb-zoom <= 0.01 ? self.visible-width : self.visible-width * Ui.lb-zoom;
+                        content-height: Ui.lb-zoom <= 0.01 ? self.visible-height : self.visible-height * Ui.lb-zoom;
+                        Image {
+                            width: lb-view.content-width;
+                            height: lb-view.content-height;
+                            source: Ui.lb-image;
+                            image-fit: contain;
+                        }
+                    }
+                    if !Ui.lb-has-image && Ui.lb-text != "": lb-text-view := ScrollView {
+                        width: 100%;
+                        height: 100%;
+                        content-width: self.visible-width;
+                        content-height: max(self.visible-height, lb-doc.preferred-height + 24px);
+                        lb-doc := TextInput {
+                            x: 16px;
+                            y: 12px;
+                            width: lb-text-view.visible-width - 32px;
+                            height: self.preferred-height;
+                            text: Ui.lb-text;
+                            read-only: true;
+                            single-line: false;
+                            wrap: word-wrap;
+                            font-size: Theme.small;
+                            color: Theme.ink;
+                            selection-background-color: Theme.accent-soft;
+                            selection-foreground-color: Theme.ink;
+                            accessible-role: text-input;
+                            accessible-label: Ui.lb-name;
+                        }
+                    }
+                    if !Ui.lb-has-image && Ui.lb-text == "": VerticalLayout {
+                        alignment: center;
+                        padding: 20px;
+                        Hint {
+                            text: Ui.lb-loading ? @tr("Loading full resolution…") : @tr("No larger preview is available for this file.");
+                            horizontal-alignment: center;
+                        }
+                    }
+                }
+                if Ui.lb-note != "": Hint { text: Ui.lb-note; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Btn {
+                        in-sheet: true;
+                        compact: true;
+                        text: @tr("Previous");
+                        enabled: Ui.lb-has-prev;
+                        clicked => { Ui.act("lightbox-step", -1); }
+                    }
+                    Btn {
+                        in-sheet: true;
+                        compact: true;
+                        text: @tr("Next");
+                        enabled: Ui.lb-has-next;
+                        clicked => { Ui.act("lightbox-step", 1); }
+                    }
+                    if Ui.lb-has-image: Btn {
+                        in-sheet: true;
+                        compact: true;
+                        text: "−";
+                        accessible-label: @tr("Zoom out");
+                        enabled: Ui.lb-zoom > 0.01;
+                        clicked => { Ui.act("lightbox-zoom", -1); }
+                    }
+                    if Ui.lb-has-image: Btn {
+                        in-sheet: true;
+                        compact: true;
+                        text: Ui.lb-zoom-label;
+                        accessible-label: @tr("Reset zoom to fit");
+                        enabled: Ui.lb-zoom > 0.01;
+                        clicked => { Ui.act("lightbox-zoom", 0); }
+                    }
+                    if Ui.lb-has-image: Btn {
+                        in-sheet: true;
+                        compact: true;
+                        text: "+";
+                        accessible-label: @tr("Zoom in");
+                        enabled: Ui.lb-zoom < 2.99;
+                        clicked => { Ui.act("lightbox-zoom", 1); }
+                    }
+                    Rectangle { horizontal-stretch: 1; }
+                    Btn {
+                        in-sheet: true;
+                        compact: true;
+                        text: Ui.lb-select;
+                        clicked => { Ui.act("lightbox-toggle", 0); }
+                    }
+                    Btn {
+                        in-sheet: true;
+                        compact: true;
+                        text: @tr("Close");
+                        kind: 2;
+                        clicked => { Ui.act("close-overlay", 0); }
+                    }
+                }
+            }
+            if Ui.overlay == 11: Sheet {
+                width: min(580px, parent.width - 32px);
+                cap-height: parent.height - 32px;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: Ui.rf-title;
+                Label {
+                    text: Ui.rf-text;
+                    color: Theme.muted;
+                    font-size: 14px;
+                    accessible-live-region: polite;
+                }
+                if Ui.rf-stage == 0: VerticalLayout {
+                    spacing: 10px;
+                    // Broken video
+                    HorizontalLayout {
+                        spacing: 10px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 2px;
+                            Text { text: @tr("Broken video"); font-size: Theme.small; font-weight: 700; color: Theme.ink; }
+                            Label {
+                                text: Ui.rf-broken != "" ? Ui.rf-broken : @tr("Not chosen yet");
+                                font-size: Theme.small;
+                                color: Ui.rf-broken != "" ? Theme.ink : Theme.muted;
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Btn { in-sheet: true; compact: true; text: @tr("Choose…"); clicked => { Ui.act("repair-file-pick-broken", 0); } }
+                        }
+                    }
+                    // Reference video
+                    HorizontalLayout {
+                        spacing: 10px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 2px;
+                            Text { text: @tr("Working video from the same camera"); font-size: Theme.small; font-weight: 700; color: Theme.ink; }
+                            Label {
+                                text: Ui.rf-reference != "" ? Ui.rf-reference : @tr("Not chosen yet");
+                                font-size: Theme.small;
+                                color: Ui.rf-reference != "" ? Theme.ink : Theme.muted;
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Btn { in-sheet: true; compact: true; text: @tr("Choose…"); clicked => { Ui.act("repair-file-pick-reference", 0); } }
+                        }
+                    }
+                    // Destination folder
+                    HorizontalLayout {
+                        spacing: 10px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 2px;
+                            Text { text: @tr("Save repaired copy in"); font-size: Theme.small; font-weight: 700; color: Theme.ink; }
+                            Label {
+                                text: Ui.rf-target != "" ? Ui.rf-target : @tr("Default folder");
+                                font-size: Theme.small;
+                                color: Ui.rf-target != "" ? Theme.ink : Theme.muted;
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Btn { in-sheet: true; compact: true; text: @tr("Choose…"); clicked => { Ui.act("repair-file-pick-target", 0); } }
+                        }
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        Link {
+                            in-sheet: true;
+                            text: Ui.rf-typing ? @tr("Hide") : @tr("Type paths instead");
+                            clicked => { Ui.rf-typing = !Ui.rf-typing; }
+                        }
+                    }
+                    if Ui.rf-typing: VerticalLayout {
+                        spacing: 6px;
+                        Text { text: @tr("Broken video path"); font-size: Theme.small; color: Theme.muted; }
+                        Rectangle {
+                            height: 34px;
+                            border-radius: 8px;
+                            border-width: rf-b-in.has-focus ? 2px : 1px;
+                            border-color: rf-b-in.has-focus ? Theme.accent : Theme.line;
+                            background: Theme.surface;
+                            rf-b-in := TextInput {
+                                x: 10px;
+                                width: parent.width - 20px;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                single-line: true;
+                                text <=> Ui.rf-typed-broken;
+                                font-size: Theme.small;
+                                color: Theme.ink;
+                                selection-background-color: Theme.accent-soft;
+                                selection-foreground-color: Theme.ink;
+                                accessible-role: text-input;
+                                accessible-label: @tr("Broken video path");
+                                init => { self.focus(); }
+                                accepted => { rf-r-in.focus(); }
+                            }
+                        }
+                        Text { text: @tr("Reference video path"); font-size: Theme.small; color: Theme.muted; }
+                        Rectangle {
+                            height: 34px;
+                            border-radius: 8px;
+                            border-width: rf-r-in.has-focus ? 2px : 1px;
+                            border-color: rf-r-in.has-focus ? Theme.accent : Theme.line;
+                            background: Theme.surface;
+                            rf-r-in := TextInput {
+                                x: 10px;
+                                width: parent.width - 20px;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                single-line: true;
+                                text <=> Ui.rf-typed-reference;
+                                font-size: Theme.small;
+                                color: Theme.ink;
+                                selection-background-color: Theme.accent-soft;
+                                selection-foreground-color: Theme.ink;
+                                accessible-role: text-input;
+                                accessible-label: @tr("Reference video path");
+                                accepted => { rf-t-in.focus(); }
+                            }
+                        }
+                        Text { text: @tr("Destination folder path"); font-size: Theme.small; color: Theme.muted; }
+                        Rectangle {
+                            height: 34px;
+                            border-radius: 8px;
+                            border-width: rf-t-in.has-focus ? 2px : 1px;
+                            border-color: rf-t-in.has-focus ? Theme.accent : Theme.line;
+                            background: Theme.surface;
+                            rf-t-in := TextInput {
+                                x: 10px;
+                                width: parent.width - 20px;
+                                height: parent.height;
+                                vertical-alignment: center;
+                                single-line: true;
+                                text <=> Ui.rf-typed-target;
+                                font-size: Theme.small;
+                                color: Theme.ink;
+                                selection-background-color: Theme.accent-soft;
+                                selection-foreground-color: Theme.ink;
+                                accessible-role: text-input;
+                                accessible-label: @tr("Destination folder path");
+                                accepted => { Ui.act("repair-file-apply-typed", 0); }
+                            }
+                        }
+                        HorizontalLayout {
+                            alignment: end;
+                            Btn { in-sheet: true; compact: true; text: @tr("Use these paths"); clicked => { Ui.act("repair-file-apply-typed", 0); } }
+                        }
+                    }
+                }
+                if Ui.rf-stage == 1: VerticalLayout {
+                    spacing: 6px;
+                    Bar { value: Ui.rf-progress; accessible-label: @tr("Repairing"); }
+                    Hint { text: Ui.rf-progress-text; }
+                }
+                if Ui.rf-stage == 2 && Ui.rf-result-path != "": Rectangle {
+                    border-radius: 8px;
+                    background: Theme.surface;
+                    accessible-role: AccessibleRole.text;
+                    accessible-label: Ui.rf-result-path;
+                    HorizontalLayout {
+                        padding: 8px;
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        Text { text: Ui.rf-result-path; font-family: "monospace"; font-size: Theme.small; color: Theme.ink; wrap: word-wrap; }
+                    }
+                }
+                for n in Ui.rf-notes: Label { text: n; font-size: Theme.small; }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    if Ui.rf-stage == 0: Btn { in-sheet: true; text: @tr("Cancel"); clicked => { Ui.act("close-overlay", 0); } }
+                    if Ui.rf-stage == 0: Btn { in-sheet: true; text: @tr("Repair video"); kind: 2; enabled: Ui.rf-can-start; clicked => { Ui.act("repair-file-start", 0); } }
+                    if Ui.rf-stage == 1: Btn {
+                        in-sheet: true;
+                        text: Ui.rf-cancelling ? @tr("Stopping…") : @tr("Stop");
+                        enabled: !Ui.rf-cancelling;
+                        clicked => { Ui.act("repair-file-stop", 0); }
+                    }
+                    if Ui.rf-stage == 2 && Ui.rf-result-path != "": Btn { in-sheet: true; text: @tr("Open folder"); clicked => { Ui.act("repair-file-open-folder", 0); } }
+                    if Ui.rf-stage == 2: Btn { in-sheet: true; text: @tr("Repair another"); clicked => { Ui.act("repair-file-again", 0); } }
+                    if Ui.rf-stage == 2: Btn { in-sheet: true; text: @tr("Done"); kind: 2; clicked => { Ui.act("close-overlay", 0); } }
+                    if Ui.rf-stage == 3: Btn { in-sheet: true; text: @tr("Close"); clicked => { Ui.act("close-overlay", 0); } }
+                    if Ui.rf-stage == 3: Btn { in-sheet: true; text: @tr("Try again"); kind: 2; clicked => { Ui.act("repair-file-again", 0); } }
+                }
+            }
+        }
+    }
+
+    if Unlock.open: UnlockSheet { }
+
+    if Ui.drop-hover: Rectangle {
+        y: 16px;
+        x: (parent.width - self.width) / 2;
+        width: min(drop_lbl.preferred-width + 36px, parent.width - 32px);
+        height: drop_lbl.preferred-height + 20px;
+        border-radius: 10px;
+        border-width: 2px;
+        border-color: Theme.accent;
+        background: Theme.accent-soft;
+        accessible-role: AccessibleRole.text;
+        accessible-label: @tr("Drop a disk image, NAS folder, or broken video here");
+        drop_lbl := Text {
+            text: @tr("Drop a disk image, NAS folder, or broken video here");
+            color: Theme.ink;
+            font-size: 14px;
+            font-weight: 700;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+        }
+    }
+
+    if Ui.toast != "": Rectangle {
+        y: parent.height - self.height - 18px;
+        x: (parent.width - self.width) / 2;
+        width: min(t.preferred-width + 32px, parent.width - 32px);
+        height: t.preferred-height + 18px;
+        border-radius: 9px;
+        background: Theme.ink;
+        accessible-role: AccessibleRole.text;
+        accessible-label: Ui.toast;
+        // Read out when it appears, without interrupting.
+        accessible-live-region: polite;
+        t := Text {
+            text: Ui.toast;
+            color: Theme.window;
+            font-size: 14px;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+        }
+    }
+    }
+}
