@@ -64,7 +64,7 @@ jobs:
           # Never restore the build account's UID onto an elevated helper.
           tar --owner=0 --group=0 --numeric-owner -C target/stage -czf "target/$name.tar.gz" "$name"
           tar --numeric-owner -tvzf "target/$name.tar.gz" | awk '$2 != "0/0" { bad=1 } END {exit bad}'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux
           path: target/foundling-*-linux-x86_64.tar.gz
@@ -97,7 +97,7 @@ jobs:
           bundle: Foundling-${{ needs.version.outputs.version }}.flatpak
           cache-key: flatpak-builder-${{ github.sha }}
           upload-artifact: false
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flatpak
           path: Foundling-*.flatpak
@@ -125,7 +125,7 @@ jobs:
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
           APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
         run: sh packaging/macos/ci-package.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos
           path: target/macos/Foundling-*-macos.dmg
@@ -148,7 +148,7 @@ jobs:
       - name: Build, sign, installer
         shell: pwsh
         run: ./packaging/windows/build.ps1 -Arch x64
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: target/installer/Foundling-*-windows-x64-setup.exe
@@ -168,12 +168,12 @@ jobs:
         run: |
           python3 packaging/release.py dist manifests
           (cd dist && sha256sum --check SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: package-manifests
           path: manifests/
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: downloads
           path: dist/
