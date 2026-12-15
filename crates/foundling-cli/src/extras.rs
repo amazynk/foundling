@@ -250,7 +250,7 @@ fn roff_escape(s: &str) -> String {
 
 /// Render a Unix roff man page for `foundling(1)`.
 pub fn render_man(cmd: &Command) -> String {
-    let ver = cmd.get_version().unwrap_or("0.1.0");
+    let ver = cmd.get_version().unwrap_or(env!("CARGO_PKG_VERSION"));
     let mut out = String::new();
     let _ = writeln!(out, ".TH FOUNDLING 1 \"2026\" \"Foundling {ver}\" \"User Commands\"");
     let _ = writeln!(out, ".SH NAME");

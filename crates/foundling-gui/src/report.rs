@@ -178,14 +178,19 @@ fn build_json(s: &AppState) -> Result<String, String> {
     serde_json::to_string_pretty(&report).map_err(|e| format!("couldn't format JSON report: {e}"))
 }
 
-/// Write the report file safely with private permissions on Unix.
+/// Replace only a regular file. A separate, private file in this directory
+/// keeps even an existing hard link from redirecting a write to its target.
 pub fn write_file(path: &Path, content: &str) -> std::io::Result<()> {
-    let mut o = std::fs::OpenOptions::new();
-    o.write(true).create(true).truncate(true);
-    #[cfg(unix)]
-    std::os::unix::fs::OpenOptionsExt::mode(&mut o, 0o600);
-    let mut f = o.open(path)?;
-    f.write_all(content.as_bytes())
+    let parent = path.parent().ok_or(std::io::ErrorKind::InvalidInput)?;
+    match path.symlink_metadata() {
+        Ok(m) if !m.is_file() => return Err(std::io::ErrorKind::InvalidInput.into()),
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
+        _ => {}
+    }
+    let mut report = tempfile::NamedTempFile::new_in(parent)?;
+    report.write_all(content.as_bytes())?;
+    report.persist(path).map_err(|e| e.error)?;
+    Ok(())
 }
 
 #[cfg(test)]
@@ -195,10 +200,30 @@ mod tests {
     use crate::state::SaveResult;
     use foundling_api::{ItemId, ItemState, Message, SaveFailure};
 
+    #[test]
+    fn report_replaces_only_the_chosen_file() -> std::io::Result<()> {
+        let dir = tempfile::tempdir()?;
+        let original = dir.path().join("original");
+        let export = dir.path().join("report.csv");
+        std::fs::write(&original, "keep")?;
+        std::fs::hard_link(&original, &export)?;
+        write_file(&export, "new")?;
+        assert_eq!(std::fs::read_to_string(&export)?, "new");
+        #[cfg(unix)]
+        {
+            std::fs::remove_file(&export)?;
+            std::os::unix::fs::symlink(&original, &export)?;
+            assert!(write_file(&export, "lost").is_err());
+        }
+        assert_eq!(std::fs::read_to_string(original)?, "keep");
+        Ok(())
+    }
+
     fn sample_state() -> AppState {
         let mut s = AppState::new();
         s.items = vec![
             FoundItem {
+                volume_offset: None,
                 id: ItemId(1),
                 kind: FileKind::Photo,
                 name: "a \"quoted\", pic.jpg".into(),
@@ -216,6 +241,7 @@ mod tests {
                 name_only: false,
             },
             FoundItem {
+                volume_offset: None,
                 id: ItemId(2),
                 kind: FileKind::Video,
                 name: "clip.mp4".into(),

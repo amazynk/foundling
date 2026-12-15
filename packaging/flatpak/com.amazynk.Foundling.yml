@@ -97,7 +97,7 @@ modules:
       # Local builds use the working tree. For Flathub, replace this with
       #   - type: git
       #     url: https://github.com/amazynk/foundling.git
-      #     tag: v0.1.0
+      #     tag: v0.2.0
       #     commit: <full commit hash>
       - type: dir
         path: ../..

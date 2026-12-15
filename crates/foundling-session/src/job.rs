@@ -78,6 +78,7 @@ fn report_section(
         let listing = &r.sections[sec].listing;
         if let Some(e) = listing.get(eid) {
             let mut item = items::found_item(id, listing, e, None);
+            item.volume_offset = Some(r.sections[sec].base);
             mark_unreadable(&mut item, e, r.sections[sec].base, &sh.reads);
             // A movie whose camera never wrote its index: it won't play as is.
             if item.kind == FileKind::Video && !item.repairable && items::lacks_index(&**v.source(), e) {
@@ -162,6 +163,7 @@ pub struct Results {
     /// The drives being recovered (not image files; several for storage
     /// made of several disks): nothing is saved onto them.
     pub source_drives: Vec<PathBuf>,
+    pub reading_system: bool,
 }
 
 impl Results {
@@ -239,8 +241,15 @@ impl JobShared {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SystemSearch {
+    Quick,
+    Deep,
+}
+
 #[derive(Debug)]
 pub struct JobParams {
+    pub system: Option<SystemSearch>,
     pub start: StartScan,
     /// Who the job reads for: files a disk image refers to must be theirs too.
     pub caller: crate::Caller,
@@ -359,6 +368,7 @@ fn protect_now(path: &Path, guards: &Mutex<Vec<Guard>>, events: &Events) -> prot
 struct DeviceReconnect {
     identity: DriveIdentity,
     path: Mutex<PathBuf>,
+    system: Option<SystemSearch>,
     protect: bool,
     guards: Arc<Mutex<Vec<Guard>>>,
     events: Events,
@@ -377,6 +387,9 @@ impl Reconnect for DeviceReconnect {
             log::debug!("reconnect: {:?} isn't back yet", self.identity);
             return None;
         };
+        if !source_allowed(&protect::usage(&d.path), self.system) {
+            return None;
+        }
         let f = drives::open_source(&d.path)
             .inspect_err(|e| log::warn!("reconnect: {:?} is back but won't open: {}", d.path, io_detail(e)))
             .ok()?;
@@ -475,6 +488,13 @@ pub fn run(p: &JobParams, sh: &JobShared) {
     }
 }
 
+fn source_allowed(usage: &protect::Usage, system: Option<SystemSearch>) -> bool {
+    match system {
+        None => !usage.system,
+        Some(_) => usage.checked && usage.system,
+    }
+}
+
 /// Returns whether it stopped early.
 fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<bool, Message> {
     let start = &p.start;
@@ -489,6 +509,7 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
         let rc = DeviceReconnect {
             identity: identity.clone(),
             path: Mutex::new(d.path.clone()),
+            system: p.system,
             protect: start.protect,
             guards: sh.guards.clone(),
             events: ev.clone(),
@@ -522,6 +543,17 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
         None => Vec::new(),
     };
     let plan = plan::engine_plan(&start.answers, kind, &facts);
+    if p.system.is_some() {
+        // Never turn a regular search, a multi-disk set, an image or an
+        // unverified device into an unprotected search.
+        if !is_device
+            || device.as_ref().is_none_or(|d| d.path != *path)
+            || plan.summary != Message::SystemDrive
+            || start.protect
+        {
+            return Err(Message::SystemDriveRefused);
+        }
+    }
     log::info!(
         "job on {path:?}: device {is_device}, kind {kind:?}, facts {facts:?}; plan: outlook {:?}, image first {}, \
          carving {:?}, deep {}, orphan scan {}",
@@ -537,8 +569,8 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
 
     for drive in &drives_read {
         let usage = protect::usage(drive);
-        if usage.system {
-            log::warn!("refusing: {drive:?} holds the running system: {usage:?}");
+        if !source_allowed(&usage, p.system) {
+            log::warn!("refusing: {drive:?} usage incompatible with requested search: {usage:?}");
             return Err(Message::SystemDriveRefused);
         }
     }
@@ -551,7 +583,11 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
             }
         }
     }
-    lock(&p.results).source_drives = drives_read.clone();
+    {
+        let mut results = lock(&p.results);
+        results.source_drives = drives_read.clone();
+        results.reading_system = p.system.is_some();
+    }
     if ctl.checkpoint().is_break() {
         return Ok(true);
     }
@@ -586,6 +622,7 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
             let rc = DeviceReconnect {
                 identity: identity.clone(),
                 path: Mutex::new(path.clone()),
+                system: p.system,
                 protect: start.protect,
                 guards: sh.guards.clone(),
                 events: ev.clone(),
@@ -613,6 +650,34 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
         return Ok(false);
     }
 
+    search_source(p, sh, batch, SearchSource { src, kind, facts, plan, ckpt })
+}
+
+/// An already opened, read-only source. All device and permission checks
+/// stay in work(), before the first read.
+struct SearchSource {
+    src: SharedSource,
+    kind: DriveKind,
+    facts: MediaFacts,
+    plan: foundling_engine::triage::Plan,
+    ckpt: resume::Checkpointer,
+}
+
+fn search_source(
+    p: &JobParams,
+    sh: &JobShared,
+    batch: &RefCell<Batch<'_>>,
+    input: SearchSource,
+) -> Result<bool, Message> {
+    let SearchSource { src, kind, facts, mut plan, ckpt } = input;
+    let start = &p.start;
+    let ev = &sh.events;
+    let ctl = &*sh.ctl;
+    let resumed_done = start.resume.as_ref().map_or(0, |r| r.done);
+    if let Some(mode) = p.system {
+        plan.discover.deep = false;
+        plan.scan.orphan_scan = mode == SystemSearch::Deep;
+    }
     // A deep search reads the whole drive looking for lost volumes: show it
     // as reading the file system, and let Stop end it.
     let deep = plan.discover.deep;
@@ -651,12 +716,18 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
     // Encrypted volumes: ask for their keys, then search what's inside.
     let (inside, stopped) = crate::unlock::unlock_all(&src, &d.locked, &sh.keys, ctl, ev);
     vols.extend(inside);
-    if stopped {
+    if stopped || ctl.checkpoint().is_break() {
         return Ok(true);
     }
     // Searching a drive that's all still locked by content finds only noise.
     let all_locked = vols.is_empty() && !d.locked.is_empty();
-    let carve = plan::carving(&plan, !vols.is_empty()) && !all_locked;
+    let carve = match p.system {
+        Some(_) if all_locked => return Err(Message::StaysLocked),
+        Some(SystemSearch::Quick) if vols.is_empty() => return Err(Message::SystemRecordsUnavailable),
+        Some(SystemSearch::Quick) => false,
+        Some(SystemSearch::Deep) => true,
+        None => plan::carving(&plan, !vols.is_empty()) && !all_locked,
+    };
     log::info!(
         "{} volumes opened; search by content: {carve} (plan says {:?}, file system found {})",
         vols.len(),
@@ -679,7 +750,8 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
         conclusive: blank.conclusive(),
         mostly_blank: blank.mostly_blank(),
     });
-    let stop = stop_for_blank(&blank, kind, &facts, p.force);
+    // A blank sample says nothing about snapshots and resident files.
+    let stop = p.system.is_none() && stop_for_blank(&blank, kind, &facts, p.force);
     log::info!(
         "quick check: {blank:?}: {}% blank, conclusive {}, mostly blank {}; drive erases by itself (TRIM): {}; \
          search anyway {}; stopping here: {stop}",
@@ -758,7 +830,9 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
 
     // Search the free space by content.
     ev.send(Event::Phase { phase: Phase::ContentSearch });
-    let matters = &start.answers.matters;
+    // On this computer the intake choice only prioritizes the results tab.
+    // Without file records the content pass can be the sole copy of a file.
+    let matters: &[_] = if p.system.is_some() { &[] } else { &start.answers.matters };
     let mut jobs: Vec<(usize, SharedSource, SearchSpace)> = Vec::new();
     {
         let mut r = lock(&p.results);
@@ -800,6 +874,7 @@ fn work(p: &JobParams, sh: &JobShared, batch: &RefCell<Batch<'_>>) -> Result<boo
             && items::wanted(e, false)
         {
             let mut item = items::found_item(id, listing, e, f.carved.camera.as_deref());
+            item.volume_offset = (!vols.is_empty()).then_some(r.sections[sec].base);
             mark_unreadable(&mut item, e, r.sections[sec].base, &sh.reads);
             drop(r);
             batch.borrow_mut().push(item);
@@ -1003,6 +1078,100 @@ fn copy(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Enter directly below the device/permission boundary. This never makes
+    // a disk image a valid input to the StartSystem command.
+    fn system_fixture(data: Vec<u8>, mode: SystemSearch) -> Result<(Vec<FoundItem>, Results), Message> {
+        use foundling_api::{Answers, DriveId, UsedSince, WhatHappened, WhenHappened};
+        let answers = Answers {
+            what: WhatHappened::Deleted,
+            when: WhenHappened::Today,
+            used_since: UsedSince::No,
+            matters: vec![FileKind::Photo],
+        };
+        let kind = DriveKind::InternalSsd;
+        let facts = MediaFacts::default();
+        let plan = plan::engine_plan(&answers, kind, &facts);
+        let src: SharedSource = Arc::new(foundling_block::MemSource::new(data));
+        let (tx, rx) = std::sync::mpsc::channel();
+        let sh = JobShared::new(Events::new(tx), None);
+        let p = JobParams {
+            start: StartScan::system(DriveId("fixture".into()), answers),
+            system: Some(mode),
+            caller: crate::Caller::Unrestricted,
+            force: false,
+            results: Arc::default(),
+        };
+        let ckpt = resume::Checkpointer::new(sh.events.clone(), resume::fingerprint(&*src, None));
+        let batch = RefCell::new(Batch::new(&sh.events));
+        let stopped = search_source(&p, &sh, &batch, SearchSource { src, kind, facts, plan, ckpt })?;
+        assert!(!stopped);
+        batch.borrow_mut().flush();
+        let items = rx
+            .try_iter()
+            .filter_map(|e| match e {
+                Event::Found { items } => Some(items),
+                _ => None,
+            })
+            .flatten()
+            .collect();
+        let results = std::mem::take(&mut *lock(&p.results));
+        Ok((items, results))
+    }
+
+    #[test]
+    fn system_quick_search_distinguishes_unreadable_records_from_empty_results() {
+        use foundling_testkit::exfat::ExfatImage;
+        assert!(matches!(
+            system_fixture(vec![0; 4 << 20], SystemSearch::Quick),
+            Err(Message::SystemRecordsUnavailable)
+        ));
+        let disk = ExfatImage::format(16 << 20, 4096, "EMPTY").into_mbr_disk(1 << 20);
+        assert!(matches!(system_fixture(disk, SystemSearch::Quick), Ok((items, _)) if items.is_empty()));
+    }
+
+    #[test]
+    fn system_deep_search_keeps_content_only_photos_pdfs_and_movies() -> Result<(), Box<dyn std::error::Error>> {
+        use foundling_testkit::samples::{bmff_movie, jpeg, pdf};
+        let expected = [
+            (FileKind::Photo, jpeg(1, 800, 600, None)),
+            (FileKind::Document, pdf(2, 65536)),
+            (FileKind::Video, bmff_movie(3, b"isom", 524288)),
+        ];
+        let mut raw = vec![0; 5 << 20];
+        for (i, (_, file)) in expected.iter().enumerate() {
+            let start = (i + 1) << 20;
+            raw[start..start + file.len()].copy_from_slice(file);
+        }
+        let (items, results) = system_fixture(raw, SystemSearch::Deep).map_err(|e| e.english())?;
+        for (kind, bytes) in expected {
+            let item = items
+                .iter()
+                .find(|i| i.kind == kind && i.folder.is_none())
+                .ok_or_else(|| format!("{kind:?} missing from {items:?}"))?;
+            let (source, entry) = results.lookup(item.id).ok_or("missing entry")?;
+            let mut actual = vec![0; entry.size as usize];
+            assert!(foundling_core::read_at(&*source, &entry, 0, &mut actual).is_empty());
+            assert_eq!(actual.len(), bytes.len(), "{kind:?}");
+            assert!(actual == bytes, "{kind:?} bytes changed");
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn only_explicit_system_searches_accept_a_verified_running_disk() {
+        let mut usage = protect::Usage::default();
+        for mode in [SystemSearch::Quick, SystemSearch::Deep] {
+            assert!(!source_allowed(&usage, Some(mode)));
+            usage.checked = true;
+            assert!(!source_allowed(&usage, Some(mode)));
+            assert!(source_allowed(&usage, None));
+            usage.system = true;
+            assert!(!source_allowed(&usage, None));
+            assert!(source_allowed(&usage, Some(mode)));
+            usage = protect::Usage::default();
+        }
+    }
 
     #[test]
     fn blank_ssd_stops_early_unless_forced() {

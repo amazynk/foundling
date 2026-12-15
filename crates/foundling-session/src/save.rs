@@ -51,7 +51,7 @@ fn ensure_owned_subdir(parent_real: &Path, name: &str, caller: &Caller) -> Resul
     for _ in 0..2 {
         match std::fs::symlink_metadata(&child) {
             Ok(m) => {
-                if m.file_type().is_symlink() || !m.is_dir() {
+                if !foundling_engine::plain_subdirectory(parent_real, &m).unwrap_or(false) {
                     log::warn!("save: {child:?} is a link or not a plain folder; refusing");
                     return Err(crate::caller::NOT_YOURS_TO_WRITE);
                 }
@@ -175,6 +175,28 @@ pub fn save(
     last
 }
 
+/// Startup-drive searches must positively identify a separate disk, even
+/// if the source was unplugged or the system no longer lists it.
+pub(crate) fn safe_destination(sources: &[PathBuf], into: &Path, system: bool) -> bool {
+    let checks = sources.iter().map(|source| foundling_sys::same_device(source, into));
+    let allowed = destination_allowed(checks, system);
+    if !allowed {
+        log::warn!("cannot safely save into {into:?} while reading {sources:?}");
+    }
+    allowed
+}
+
+fn destination_allowed(checks: impl Iterator<Item = SameDevice>, system: bool) -> bool {
+    let mut checked = false;
+    for same in checks {
+        if matches!(same, SameDevice::Yes { .. }) || (system && same == SameDevice::Unknown) {
+            return false;
+        }
+        checked = true;
+    }
+    checked || !system
+}
+
 fn save_inner(
     items: &[ItemId],
     into: &Path,
@@ -184,7 +206,7 @@ fn save_inner(
     cancel: &AtomicBool,
 ) -> (Event, Option<PathBuf>) {
     // Copy out what's needed, so a running search isn't held up.
-    let (groups, source_drive) = {
+    let (groups, source_drive, reading_system) = {
         let r = lock(results);
         let mut groups: Vec<(usize, SharedSource, Listing, Vec<EntryId>)> = Vec::new();
         for &id in items {
@@ -200,14 +222,9 @@ fn save_inner(
                 }
             }
         }
-        (groups, r.source_drives.clone())
+        (groups, r.source_drives.clone(), r.reading_system)
     };
-    if let Some((d, same)) = source_drive
-        .iter()
-        .map(|d| (d, foundling_sys::same_device(d, into)))
-        .find(|(_, s)| matches!(s, SameDevice::Yes { .. }))
-    {
-        log::warn!("save: {into:?} is on the drive being recovered ({d:?}): {same:?}");
+    if !safe_destination(&source_drive, into, reading_system) {
         return (Event::Error { message: Message::SaveOntoSource }, None);
     }
     let (folder, handed) = match create_owned_save_folder(into, caller) {
@@ -280,6 +297,17 @@ fn save_inner(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn system_saves_and_repairs_require_a_confirmed_separate_destination() {
+        let same = SameDevice::Yes { disk: "source".into() };
+        assert!(!destination_allowed([same.clone()].into_iter(), true));
+        assert!(!destination_allowed([SameDevice::No, same].into_iter(), false));
+        assert!(!destination_allowed([SameDevice::Unknown].into_iter(), true));
+        assert!(!destination_allowed(std::iter::empty(), true));
+        assert!(destination_allowed([SameDevice::No].into_iter(), true));
+        assert!(destination_allowed(std::iter::empty(), false)); // a disk image
+    }
 
     #[test]
     fn dates() {

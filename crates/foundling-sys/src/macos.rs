@@ -175,6 +175,7 @@ pub(crate) fn devices_from(list: &Value, infos: &HashMap<String, Value>) -> Vec<
         // A file system straight on the disk, with no partition table.
         if let Some(m) = e.text("MountPoint") {
             partitions.push(DevicePartition {
+                offset: Some(0),
                 path: raw_path(&id),
                 name: id.clone(),
                 size_bytes: size,
@@ -188,6 +189,7 @@ pub(crate) fn devices_from(list: &Value, infos: &HashMap<String, Value>) -> Vec<
                 mount_points.extend(apfs_mount_points(v));
             }
             partitions.push(DevicePartition {
+                offset: p.u64("PartitionMapPartitionOffset"),
                 path: raw_path(&pid),
                 name: pid,
                 size_bytes: p.u64("Size").unwrap_or(0),
@@ -304,6 +306,21 @@ pub(crate) fn parse_df_device(text: &str) -> Option<String> {
 
 pub(crate) fn disks_of_id(id: &str) -> Vec<String> {
     diskutil(&["info", "-plist", id]).map(|i| physical_disks(&i)).unwrap_or_default()
+}
+
+/// The APFS reader puts each volume under its own name. Ask about the
+/// actual mount containing the folder, including firmlinks under /Users.
+/// Look up partition offsets here, outside the periodic device poll.
+pub fn folder_volume(path: &Path, part: &DevicePartition) -> (Option<u64>, Option<String>) {
+    let offset =
+        part.offset.or_else(|| diskutil(&["info", "-plist", &part.name]).ok()?.u64("PartitionMapPartitionOffset"));
+    let name = crate::protect::run("df", &["-P", &path.to_string_lossy()])
+        .ok()
+        .and_then(|df| parse_df_device(&df))
+        .and_then(|id| diskutil(&["info", "-plist", &id]).ok())
+        .filter(|i| !i.array("APFSPhysicalStores").is_empty())
+        .and_then(|i| i.text("VolumeName"));
+    (offset, name)
 }
 
 fn disks_for_path(path: &Path) -> Result<Vec<String>, SameDevice> {

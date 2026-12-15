@@ -186,6 +186,7 @@ pub enum Message {
     ImageEmpty,
     CantPutBack,
     SystemDriveRefused,
+    SystemRecordsUnavailable,
     DriveStillOpen,
     /// Carrying on a search: the drive isn't the one searched before.
     NotSameDrive {
@@ -681,6 +682,9 @@ impl Message {
             M::CantPutBack => {
                 "Foundling couldn't put the drive fully back to normal. Unplugging it and plugging it back in, or \
                  restarting the computer, does that."
+            }
+            M::SystemRecordsUnavailable => {
+                "Foundling couldn't read any file records. Try a deeper search to look for files by their contents."
             }
             M::SystemDriveRefused => {
                 "Your computer is running from this drive, so it keeps writing to it. Shut the computer down, then \

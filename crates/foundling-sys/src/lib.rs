@@ -31,6 +31,8 @@ pub mod health;
 mod linux;
 #[cfg(any(target_os = "macos", test))]
 mod macos;
+#[cfg(target_os = "macos")]
+pub use macos::folder_volume;
 pub mod notify;
 #[cfg(any(target_os = "macos", test))]
 mod plist;
@@ -83,6 +85,9 @@ pub struct Device {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct DevicePartition {
+    /// Byte offset from the start of the physical disk.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offset: Option<u64>,
     pub path: PathBuf,
     pub name: String,
     pub size_bytes: u64,
@@ -470,6 +475,12 @@ pub fn user_downloads_dir() -> Option<PathBuf> {
     {
         None
     }
+}
+
+/// Windows Known Folders, including redirected Documents and Pictures.
+#[cfg(windows)]
+pub fn user_library_folder(pictures: bool) -> Option<PathBuf> {
+    windows::library_folder(pictures)
 }
 
 /// The person's Desktop folder resolved via Windows Known Folders. Returns

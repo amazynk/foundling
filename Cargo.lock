@@ -1594,7 +1594,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-apfs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aes",
  "foundling-block",
@@ -1612,7 +1612,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-api"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -1621,7 +1621,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-block"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "libc",
  "log",
@@ -1631,7 +1631,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-btrfs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake2",
  "foundling-block",
@@ -1646,7 +1646,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-carve"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "compcol",
  "crc32fast",
@@ -1666,7 +1666,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -1693,7 +1693,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-container"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "bzip2",
@@ -1713,7 +1713,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-testkit",
@@ -1726,7 +1726,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-crypt"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aes",
  "argon2",
@@ -1751,7 +1751,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "foundling-apfs",
@@ -1779,7 +1779,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-exfat"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-core",
@@ -1791,7 +1791,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-ext"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "foundling-block",
@@ -1804,7 +1804,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-fat"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-core",
@@ -1816,7 +1816,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-gui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-api",
  "foundling-crypt",
@@ -1839,7 +1839,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-helper"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-api",
  "foundling-ipc",
@@ -1850,7 +1850,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-hfs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-core",
@@ -1862,7 +1862,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-image"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "tempfile",
@@ -1871,7 +1871,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-ipc"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-api",
  "foundling-sys",
@@ -1884,7 +1884,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-ntfs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-core",
@@ -1896,7 +1896,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-part"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "crc32fast",
  "foundling-block",
@@ -1905,7 +1905,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-preview"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-core",
@@ -1919,7 +1919,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-raid"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "crc32fast",
  "foundling-block",
@@ -1932,7 +1932,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-session"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "foundling-api",
@@ -1955,7 +1955,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-sys"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "log",
  "serde",
@@ -1966,7 +1966,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-testkit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake2",
  "compcol",
@@ -1982,7 +1982,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-update"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "log",
  "semver",
@@ -1993,7 +1993,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-vss"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-testkit",
@@ -2003,7 +2003,7 @@ dependencies = [
 
 [[package]]
 name = "foundling-xfs"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foundling-block",
  "foundling-core",

@@ -99,6 +99,7 @@ pub fn found_item(id: ItemId, listing: &Listing, e: &Entry, camera: Option<&str>
         _ => ItemState::MayBeDamaged,
     };
     FoundItem {
+        volume_offset: None,
         id,
         kind,
         name: e.name.clone(),

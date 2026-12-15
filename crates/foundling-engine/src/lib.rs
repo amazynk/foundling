@@ -39,7 +39,9 @@ pub mod vss;
 pub use foundling_part::{Partition, Scheme, Table};
 pub use fs::{FileSystem, FsKind, ScanOptions, ScanProgress, VolumeInfo};
 pub use locked::{LockedVolume, UnlockedVolume, open_unlocked, unlock, unlock_veracrypt_volume};
-pub use restore::{RecoverError, RecoverProgress, RecoverReport, recover_to_dir, sanitize_component};
+pub use restore::{
+    RecoverError, RecoverProgress, RecoverReport, plain_subdirectory, recover_to_dir, sanitize_component,
+};
 
 /// How a volume was found.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

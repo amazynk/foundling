@@ -17,7 +17,7 @@ msgid "Foundling {} is out"
 msgstr "Foundling {} est disponible"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:38 ui/app.slint:801
+#: ui/app.slint:38 ui/app.slint:802
 msgid "See what's new"
 msgstr "Voir les nouveautés"
 
@@ -32,17 +32,18 @@ msgid "File"
 msgstr "Fichier"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:126 ui/intake.slint:586
+#: ui/app.slint:126 ui/intake.slint:672
 msgid "Open a disk image…"
 msgstr "Ouvrir une image disque…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:132 ui/intake.slint:592
+#: ui/app.slint:132 ui/intake.slint:678
 msgid "Open a NAS image folder…"
 msgstr "Ouvrir un dossier d'images NAS…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:138 ui/save.slint:163 ui/search.slint:22 ui/search.slint:230
+#: ui/app.slint:138 ui/results.slint:871 ui/save.slint:163 ui/search.slint:27
+#: ui/search.slint:249
 msgid "Start over"
 msgstr "Recommencer"
 
@@ -67,17 +68,17 @@ msgid "Undo leftover protections"
 msgstr "Annuler les protections restantes"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:162 ui/results.slint:572
+#: ui/app.slint:162 ui/results.slint:587
 msgid "View"
 msgstr "Présentation"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:164 ui/app.slint:930
+#: ui/app.slint:164 ui/app.slint:931
 msgid "Zoom in"
 msgstr "Zoom avant"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:168 ui/app.slint:914
+#: ui/app.slint:168 ui/app.slint:915
 msgid "Zoom out"
 msgstr "Zoom arrière"
 
@@ -92,7 +93,7 @@ msgid "Help"
 msgstr "Aide"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:179 ui/app.slint:363 ui/search.slint:23 ui/sidebar.slint:239
+#: ui/app.slint:179 ui/app.slint:363 ui/search.slint:28 ui/sidebar.slint:239
 msgid "Get help"
 msgstr "Obtenir de l’aide"
 
@@ -146,7 +147,7 @@ msgstr ""
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
 #: ui/app.slint:354 ui/app.slint:464 ui/app.slint:597 ui/app.slint:599
-#: ui/app.slint:814 ui/app.slint:944 ui/app.slint:1136 ui/apps.slint:99
+#: ui/app.slint:815 ui/app.slint:945 ui/app.slint:1137 ui/apps.slint:99
 #: ui/apps.slint:122
 msgid "Close"
 msgstr "Fermer"
@@ -208,7 +209,7 @@ msgid "Saved a copy as {}"
 msgstr "Copie enregistrée sous {}"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:446 ui/app.slint:595 ui/app.slint:1133 ui/save.slint:150
+#: ui/app.slint:446 ui/app.slint:595 ui/app.slint:1134 ui/save.slint:150
 msgid "Open folder"
 msgstr "Ouvrir le dossier"
 
@@ -234,6 +235,12 @@ msgstr "Demande d’autorisation…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
 #: ui/app.slint:472
+msgid "Allow Foundling to read this drive in the permission window."
+msgstr ""
+"Dans la fenêtre d’autorisation, permettez à Foundling de lire ce disque."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:472
 msgid ""
 "Your computer is showing its own password window. Foundling uses the "
 "permission only to lock the drive and read it. Nothing is written to it."
@@ -243,7 +250,16 @@ msgstr ""
 "n’y est écrit."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:481
+#: ui/app.slint:479
+msgid ""
+"Foundling needs permission to read this drive. Go back and try again when "
+"you’re ready."
+msgstr ""
+"Foundling a besoin de votre autorisation pour lire ce disque. Revenez en "
+"arrière et réessayez quand vous le souhaitez."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:481 ui/search.slint:22
 msgid ""
 "On a Mac, Foundling may also need Full Disk Access in System Settings → "
 "Privacy & Security before macOS lets it read a drive."
@@ -253,7 +269,7 @@ msgstr ""
 "lire un disque."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:486 src/view.rs:1500
+#: ui/app.slint:486 ui/search.slint:26 src/view.rs:1542
 msgid "Open System Settings"
 msgstr "Ouvrir Réglages Système"
 
@@ -263,7 +279,7 @@ msgid "Go back"
 msgstr "Revenir"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:488 ui/search.slint:231
+#: ui/app.slint:488 ui/search.slint:250
 msgid "Search anyway"
 msgstr "Chercher quand même"
 
@@ -297,7 +313,7 @@ msgid "Got it"
 msgstr "Compris"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:540 ui/app.slint:1106
+#: ui/app.slint:540 ui/app.slint:1107
 msgid "Repairing"
 msgstr "Réparation"
 
@@ -312,7 +328,7 @@ msgid "Use this video"
 msgstr "Utiliser cette vidéo"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:587 ui/app.slint:1125
+#: ui/app.slint:587 ui/app.slint:1126
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -322,17 +338,17 @@ msgid "Choose a video…"
 msgstr "Choisir une vidéo…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:591 ui/app.slint:1129 ui/save.slint:117
+#: ui/app.slint:591 ui/app.slint:1130 ui/save.slint:117
 msgid "Stopping…"
 msgstr "Arrêt…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:591 ui/app.slint:1129 ui/search.slint:148
+#: ui/app.slint:591 ui/app.slint:1130 ui/search.slint:167
 msgid "Stop"
 msgstr "Arrêter"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:596 ui/app.slint:1135
+#: ui/app.slint:596 ui/app.slint:1136
 msgid "Done"
 msgstr "Terminé"
 
@@ -357,58 +373,67 @@ msgid "You can use, share and change Foundling under the MIT License."
 msgstr "Vous pouvez utiliser, partager et modifier Foundling sous licence MIT."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:613 ui/app.slint:620
+#: ui/app.slint:610
+msgid ""
+"While this computer is selected, changes to settings last only until you "
+"quit."
+msgstr ""
+"Tant que cet ordinateur est sélectionné, les modifications des réglages ne "
+"durent que jusqu’à la fermeture de Foundling."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/app.slint:614 ui/app.slint:621
 msgid "Appearance"
 msgstr "Apparence"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:625 ui/app.slint:670 ui/app.slint:721
+#: ui/app.slint:626 ui/app.slint:671 ui/app.slint:722
 msgid "System"
 msgstr "Système"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:635
+#: ui/app.slint:636
 msgid "Light"
 msgstr "Clair"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:645
+#: ui/app.slint:646
 msgid "Dark"
 msgstr "Sombre"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:658 ui/app.slint:665
+#: ui/app.slint:659 ui/app.slint:666
 msgid "Contrast"
 msgstr "Contraste"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:680
+#: ui/app.slint:681
 msgid "Standard"
 msgstr "Standard"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:690
+#: ui/app.slint:691
 msgid "High"
 msgstr "Élevé"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:706 ui/app.slint:714
+#: ui/app.slint:707 ui/app.slint:715
 msgid "Language"
 msgstr "Langue"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:787
+#: ui/app.slint:788
 msgid "Play a sound when a long job finishes or needs you"
 msgstr "Émettre un son lorsqu'une longue tâche se termine ou a besoin de vous"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:793
+#: ui/app.slint:794
 msgid "Check once a day whether a newer Foundling is out"
 msgstr ""
 "Vérifier une fois par jour si une nouvelle version de Foundling est sortie"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:797
+#: ui/app.slint:798
 msgid ""
 "Foundling only asks which version is the newest. Nothing about you or your "
 "files is sent."
@@ -417,123 +442,123 @@ msgstr ""
 "sur vos fichiers n’est envoyé."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:800
+#: ui/app.slint:801
 msgid "Foundling {} is out."
 msgstr "Foundling {} est disponible."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:827
+#: ui/app.slint:828
 msgid "Stop and close"
 msgstr "Arrêter et fermer"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:828 ui/search.slint:71
+#: ui/app.slint:829 ui/search.slint:90
 msgid "Keep going"
 msgstr "Continuer"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:842 ui/app.slint:888
+#: ui/app.slint:843 ui/app.slint:889
 msgid "Loading full resolution…"
 msgstr "Chargement en pleine résolution…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:888
+#: ui/app.slint:889
 msgid "No larger preview is available for this file."
 msgstr "Aucun aperçu agrandi n’est disponible pour ce fichier."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:899
+#: ui/app.slint:900
 msgid "Previous"
 msgstr "Précédent"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:906
+#: ui/app.slint:907
 msgid "Next"
 msgstr "Suivant"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:922
+#: ui/app.slint:923
 msgid "Reset zoom to fit"
 msgstr "Réinitialiser le zoom"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:970
+#: ui/app.slint:971
 msgid "Broken video"
 msgstr "Vidéo endommagée"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:972 ui/app.slint:990
+#: ui/app.slint:973 ui/app.slint:991
 msgid "Not chosen yet"
 msgstr "Pas encore choisie"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:979 ui/app.slint:997 ui/app.slint:1015
+#: ui/app.slint:980 ui/app.slint:998 ui/app.slint:1016
 msgid "Choose…"
 msgstr "Choisir…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:988
+#: ui/app.slint:989
 msgid "Working video from the same camera"
 msgstr "Vidéo fonctionnelle de la même caméra"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1006
+#: ui/app.slint:1007
 msgid "Save repaired copy in"
 msgstr "Enregistrer la copie réparée dans"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1008
+#: ui/app.slint:1009
 msgid "Default folder"
 msgstr "Dossier par défaut"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1022 ui/intake.slint:559 ui/intake.slint:600
-#: ui/intake.slint:670 ui/intake.slint:858 ui/save.slint:69 ui/unlock.slint:121
+#: ui/app.slint:1023 ui/intake.slint:638 ui/intake.slint:686
+#: ui/intake.slint:756 ui/intake.slint:980 ui/save.slint:69 ui/unlock.slint:121
 msgid "Hide"
 msgstr "Masquer"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1022
+#: ui/app.slint:1023
 msgid "Type paths instead"
 msgstr "Saisir les chemins à la place"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1028 ui/app.slint:1047
+#: ui/app.slint:1029 ui/app.slint:1048
 msgid "Broken video path"
 msgstr "Chemin de la vidéo endommagée"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1052 ui/app.slint:1071
+#: ui/app.slint:1053 ui/app.slint:1072
 msgid "Reference video path"
 msgstr "Chemin de la vidéo de référence"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1075 ui/app.slint:1094
+#: ui/app.slint:1076 ui/app.slint:1095
 msgid "Destination folder path"
 msgstr "Chemin du dossier de destination"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1100
+#: ui/app.slint:1101
 msgid "Use these paths"
 msgstr "Utiliser ces chemins"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1126
+#: ui/app.slint:1127
 msgid "Repair video"
 msgstr "Réparer la vidéo"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1134
+#: ui/app.slint:1135
 msgid "Repair another"
 msgstr "En réparer une autre"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1137 ui/intake.slint:749
+#: ui/app.slint:1138 ui/intake.slint:835
 msgid "Try again"
 msgstr "Réessayer"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/app.slint:1155 ui/app.slint:1157
+#: ui/app.slint:1156 ui/app.slint:1158
 msgid "Drop a disk image, NAS folder, or broken video here"
 msgstr "Déposez ici une image disque, un dossier NAS ou une vidéo endommagée"
 
@@ -633,11 +658,11 @@ msgstr ""
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
 #: ui/intake.slint:306
 msgid ""
-"Pick any. Foundling searches for these and selects them for saving. Not "
-"sure? Pick Everything."
+"Pick any. Foundling looks for these file types first. Not sure? Pick "
+"Everything."
 msgstr ""
-"Choisissez ce que vous voulez. Foundling les recherche et les sélectionne "
-"pour l’enregistrement. Vous hésitez ? Choisissez « Tout »."
+"Choisissez les types de fichiers à rechercher en premier. En cas de doute, "
+"choisissez Tout."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
 #: ui/intake.slint:342
@@ -750,12 +775,12 @@ msgid "Photos"
 msgstr "Photos"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:379 src/app.rs:1593 src/app.rs:1643 src/format.rs:372
+#: ui/intake.slint:379 src/app.rs:1699 src/app.rs:1749 src/format.rs:372
 msgid "Videos"
 msgstr "Vidéos"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:379 src/format.rs:374
+#: ui/intake.slint:379 ui/intake.slint:558 src/format.rs:374
 msgid "Documents"
 msgstr "Documents"
 
@@ -770,13 +795,13 @@ msgid "The files were on a phone or tablet"
 msgstr "Les fichiers étaient sur un téléphone ou une tablette"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:417 ui/intake.slint:682 ui/intake.slint:934
+#: ui/intake.slint:417 ui/intake.slint:768 ui/intake.slint:1056
 #: ui/save.slint:115
 msgid "Back"
 msgstr "Retour"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:422 ui/intake.slint:683
+#: ui/intake.slint:422 ui/intake.slint:769
 msgid "Continue"
 msgstr "Continuer"
 
@@ -786,17 +811,29 @@ msgid "Pick an answer to continue."
 msgstr "Choisissez une réponse pour continuer."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:512
+#: ui/intake.slint:540 ui/intake.slint:550 src/app.rs:742
+msgid "Where were the files?"
+msgstr "Où étaient les fichiers ?"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:540
 msgid "Which drive do you want to copy?"
 msgstr "Quel lecteur voulez-vous copier ?"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:512
+#: ui/intake.slint:540
 msgid "Which drive were the files on?"
 msgstr "Sur quel disque étaient les fichiers ?"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:514
+#: ui/intake.slint:541
+msgid "Pick a folder to see its matches first, or choose a whole drive."
+msgstr ""
+"Choisissez un dossier pour voir ses résultats en premier, ou sélectionnez un "
+"disque entier."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:542
 msgid ""
 "Foundling will read it once into a disk image file on another drive, without "
 "changing the original."
@@ -805,27 +842,82 @@ msgstr ""
 "lecteur, sans modifier l'original."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:515
+#: ui/intake.slint:543
 msgid "Plug it in if you haven't yet. It shows up here by itself."
 msgstr "Branchez-le si ce n’est pas déjà fait. Il apparaîtra ici tout seul."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:520
+#: ui/intake.slint:553
+msgid "Downloads"
+msgstr "Téléchargements"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:554
+msgid "Desktop"
+msgstr "Bureau"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:559
+msgid "Pictures"
+msgstr "Images"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:564
+msgid "Choose a folder…"
+msgstr "Choisir un dossier…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:566 ui/results.slint:870
+msgid "Open Recycle Bin"
+msgstr "Ouvrir la Corbeille"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:566 ui/results.slint:870
+msgid "Open Trash"
+msgstr "Ouvrir la corbeille"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:568
+msgid "Finding the drive for this folder…"
+msgstr "Recherche du disque contenant ce dossier…"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:587
+msgid "Folder path"
+msgstr "Chemin du dossier"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:592 ui/intake.slint:1013 ui/save.slint:101
+msgid "Use this folder"
+msgstr "Utiliser ce dossier"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:595
+msgid "Or choose a drive"
+msgstr "Ou choisissez un disque"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:599
 msgid "Drives"
 msgstr "Disques"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:539
+#: ui/intake.slint:602
+msgid "This computer"
+msgstr "Cet ordinateur"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:618
 msgid "{}, not available"
 msgstr "{}, indisponible"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:559
+#: ui/intake.slint:638
 msgid "What can I do?"
 msgstr "Que puis-je faire ?"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:565
+#: ui/intake.slint:644
 msgid ""
 "Shut it down now. Then connect the drive to another computer, or boot this "
 "one from a Linux live USB and run Foundling from there."
@@ -835,17 +927,17 @@ msgstr ""
 "et lancez Foundling depuis cette clé."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:574
+#: ui/intake.slint:653
 msgid "Looking for drives…"
 msgstr "Recherche des disques…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:574
+#: ui/intake.slint:653
 msgid "No other drives yet"
 msgstr "Aucun autre disque pour l’instant"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:575
+#: ui/intake.slint:654
 msgid ""
 "Plug in the card or drive the files were on. A memory card needs a card "
 "reader. If it doesn't show up, try another port or reader."
@@ -855,17 +947,27 @@ msgstr ""
 "autre port ou un autre lecteur."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:586
+#: ui/intake.slint:661 ui/intake.slint:1035
+msgid "Fewer options"
+msgstr "Moins d'options"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:661 ui/intake.slint:1035
+msgid "More options"
+msgstr "Plus d'options"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:672
 msgid "Opening…"
 msgstr "Ouverture…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:600
+#: ui/intake.slint:686
 msgid "Type its path instead"
 msgstr "Saisir son chemin à la place"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:605
+#: ui/intake.slint:691
 msgid ""
 "A copy of a drive made earlier, a multi-disk NAS folder, or a virtual "
 "machine's disk: raw images, VHD, VHDX, VMDK, QCOW2, VDI, E01, DMG, split "
@@ -876,37 +978,47 @@ msgstr ""
 "E01, DMG, fichiers .001 découpés et plus encore."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:627
+#: ui/intake.slint:713
 msgid "Path of the disk image"
 msgstr "Chemin de l’image disque"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:638
+#: ui/intake.slint:724
 msgid "For example /home/you/Old laptop.vhdx"
 msgstr "Par exemple /home/vous/Ancien portable.vhdx"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:645
+#: ui/intake.slint:731
 msgid "Open"
 msgstr "Ouvrir"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:670
+#: ui/intake.slint:756
 msgid "Why, and what to try instead"
 msgstr "Pourquoi, et quoi essayer à la place"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:722
+#: ui/intake.slint:808
 msgid "RECOMMENDED"
 msgstr "RECOMMANDÉ"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:734
+#: ui/intake.slint:820 ui/search.slint:135
+msgid "Deeper search"
+msgstr "Recherche approfondie"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:820 ui/search.slint:135
+msgid "Quick search"
+msgstr "Recherche rapide"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:820
 msgid "Here's the plan"
 msgstr "Voici le plan"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:739
+#: ui/intake.slint:825
 msgid ""
 "Looking at the drive… This only reads a few spots to find out how it's "
 "organised."
@@ -915,72 +1027,158 @@ msgstr ""
 "il est organisé."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:801
+#: ui/intake.slint:846
+msgid "Your computer is using this drive"
+msgstr "Votre ordinateur utilise ce disque"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:847
+msgid ""
+"New data can overwrite deleted files. Close other apps and avoid downloads. "
+"For the best chance, shut down and search from another computer."
+msgstr ""
+"De nouvelles données peuvent écraser les fichiers supprimés. Fermez les "
+"autres applications et évitez les téléchargements. Si possible, éteignez cet "
+"ordinateur et lancez la recherche depuis un autre."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:852
+msgid "Search this computer"
+msgstr "Rechercher sur cet ordinateur"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:853
+msgid ""
+"Foundling will also look for files by their contents. This takes longer. "
+"Files may have lost their names and folders."
+msgstr ""
+"Foundling recherchera aussi les fichiers par leur contenu. Cela prend plus "
+"de temps. Les noms et les dossiers ont pu disparaître."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:854
+msgid ""
+"Foundling will check the drive for records of deleted files. Some drives "
+"erase files automatically."
+msgstr ""
+"Foundling recherchera les traces des fichiers supprimés sur le disque. "
+"Certains disques effacent automatiquement les fichiers."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:858
+msgid "Preview what turns up"
+msgstr "Prévisualiser les résultats"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:859
+msgid ""
+"Matches from {} and its subfolders appear first. You can also see files from "
+"other locations."
+msgstr ""
+"Les résultats de {} et de ses sous-dossiers apparaissent en premier. Vous "
+"pouvez aussi voir les fichiers d’autres emplacements."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:859
+msgid "Look through the results and choose the files you want to keep."
+msgstr "Parcourez les résultats et choisissez les fichiers à conserver."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:863 src/app.rs:2020
+msgid "Save to another drive"
+msgstr "Enregistrer sur un autre disque"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:864
+msgid ""
+"You only need a second drive when you save. A USB stick with enough space "
+"will do."
+msgstr ""
+"Le deuxième disque ne sera nécessaire qu’au moment de l’enregistrement. Une "
+"clé USB avec assez de place suffit."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:866
+msgid ""
+"Starting a new search replaces these results. Save any files you need first."
+msgstr ""
+"Une nouvelle recherche remplacera ces résultats. Enregistrez d’abord les "
+"fichiers à conserver."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:867
+msgid ""
+"Encryption on newer Macs can hide deleted files. Check Time Machine too."
+msgstr ""
+"Sur les Mac récents, le chiffrement peut masquer les fichiers supprimés. "
+"Vérifiez aussi Time Machine."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:869
+msgid ""
+"I understand that my computer can still overwrite deleted files during the "
+"search."
+msgstr ""
+"Je comprends que mon ordinateur peut continuer à écraser des fichiers "
+"supprimés pendant la recherche."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:923
 msgid "Less"
 msgstr "Moins"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:801
+#: ui/intake.slint:923
 msgid "What this does"
 msgstr "Ce que cela fait"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:821
+#: ui/intake.slint:943
 msgid "Copy first"
 msgstr "Copier d’abord"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:821
+#: ui/intake.slint:943
 msgid "Copy first (no drive with enough room is plugged in)"
 msgstr "Copier d’abord (aucun disque branché n’a assez de place)"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:851 ui/save.slint:62
+#: ui/intake.slint:973 ui/save.slint:62
 msgid "Choose another folder…"
 msgstr "Choisir un autre dossier…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:858 ui/save.slint:69
+#: ui/intake.slint:980 ui/save.slint:69
 msgid "Type folder path instead"
 msgstr "Saisir le chemin du dossier"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:884
+#: ui/intake.slint:1006
 msgid "Folder path to save the drive copy into"
 msgstr "Chemin du dossier où enregistrer la copie du disque"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:891 ui/save.slint:101
-msgid "Use this folder"
-msgstr "Utiliser ce dossier"
-
-#. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:913
-msgid "Fewer options"
-msgstr "Moins d'options"
-
-#. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:913
-msgid "More options"
-msgstr "Plus d'options"
-
-#. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:920
+#: ui/intake.slint:1042
 msgid "Also list files that weren't deleted"
 msgstr "Afficher aussi les fichiers qui n'ont pas été supprimés"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:925
+#: ui/intake.slint:1047
 msgid "Also list overwritten entries (names only, cannot be recovered)"
 msgstr "Afficher aussi les entrées écrasées (noms seuls, irrécupérables)"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:936
+#: ui/intake.slint:1058
+msgid "Search now"
+msgstr "Rechercher maintenant"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/intake.slint:1058
 msgid "Start copy"
 msgstr "Lancer la copie"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/intake.slint:936
+#: ui/intake.slint:1058
 msgid "Start"
 msgstr "Démarrer"
 
@@ -1030,7 +1228,7 @@ msgid "Largest"
 msgstr "Plus grands"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:352 ui/results.slint:610
+#: ui/results.slint:352 ui/results.slint:625
 msgid "Name"
 msgstr "Nom"
 
@@ -1070,149 +1268,164 @@ msgid "Search files… (Ctrl+F)"
 msgstr "Rechercher des fichiers… (Ctrl+F)"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:498 ui/results.slint:825
+#: ui/results.slint:498 ui/results.slint:840
 msgid "Clear"
 msgstr "Vider"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:539 ui/results.slint:557
+#: ui/results.slint:518 ui/results.slint:864
+msgid "Show all files"
+msgstr "Afficher tous les fichiers"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:519
+msgid "Back to selected folder"
+msgstr "Revenir au dossier choisi"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:521 ui/results.slint:865 ui/search.slint:25
+msgid "Try a deeper search"
+msgstr "Essayer une recherche approfondie"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/results.slint:554 ui/results.slint:572
 msgid "Filter and sort"
 msgstr "Filtrer et trier"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:574
+#: ui/results.slint:589
 msgid "Grid"
 msgstr "Grille"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:583
+#: ui/results.slint:598
 msgid "List"
 msgstr "Liste"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:611
+#: ui/results.slint:626
 msgid "Folder"
 msgstr "Dossier"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:612 src/view.rs:888
+#: ui/results.slint:627 src/view.rs:930
 msgid "Size"
 msgstr "Taille"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:613 src/text.rs:413 src/view.rs:889
+#: ui/results.slint:628 src/text.rs:416 src/view.rs:931
 msgid "Date"
 msgstr "Date"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:614
+#: ui/results.slint:629
 msgid "Status"
 msgstr "État"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:624 ui/sidebar.slint:185
+#: ui/results.slint:639 ui/sidebar.slint:185
 msgid "Found files"
 msgstr "Fichiers trouvés"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:658
+#: ui/results.slint:673
 msgid "Expand {}"
 msgstr "Développer {}"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:658
+#: ui/results.slint:673
 msgid "Collapse {}"
 msgstr "Réduire {}"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:675
+#: ui/results.slint:690
 msgid "Deselect all"
 msgstr "Tout désélectionner"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:675
+#: ui/results.slint:690
 msgid "Select all"
 msgstr "Tout sélectionner"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:676
+#: ui/results.slint:691
 msgid "Deselect all in {}"
 msgstr "Tout désélectionner dans {}"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:676
+#: ui/results.slint:691
 msgid "Select all in {}"
 msgstr "Tout sélectionner dans {}"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:708
+#: ui/results.slint:723
 msgid "No files match this filter."
 msgstr "Aucun fichier ne correspond à ce filtre."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:709
+#: ui/results.slint:724
 msgid "Clear filter"
 msgstr "Effacer le filtre"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:719
+#: ui/results.slint:734
 msgid "Preview"
 msgstr "Aperçu"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:726
+#: ui/results.slint:741
 msgid "Nothing of this kind to show."
 msgstr "Rien de ce type à afficher."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:726
+#: ui/results.slint:741
 msgid "Click a file to preview it here before saving. Space selects it."
 msgstr ""
 "Cliquez sur un fichier pour le voir ici avant de l’enregistrer. La touche "
 "Espace le sélectionne."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:743
+#: ui/results.slint:758
 msgid "Inspect larger"
 msgstr "Voir en grand"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:770 ui/results.slint:777
+#: ui/results.slint:785 ui/results.slint:792
 msgid "Inspect larger…"
 msgstr "Voir en grand…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:781
+#: ui/results.slint:796
 msgid "Repair…"
 msgstr "Réparer…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:783
+#: ui/results.slint:798
 msgid "Rebuild this video with the help of a video that plays"
 msgstr "Reconstruire cette vidéo à l’aide d’une vidéo qui se lit"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:801
+#: ui/results.slint:816
 msgid "Selection"
 msgstr "Sélection"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:818
+#: ui/results.slint:833
 msgid "Repair all videos…"
 msgstr "Réparer toutes les vidéos…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:823
+#: ui/results.slint:838
 msgid "Select complete"
 msgstr "Tout sélectionner (complets)"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:824
+#: ui/results.slint:839
 msgid "Export list…"
 msgstr "Exporter la liste…"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/results.slint:828
+#: ui/results.slint:843
 msgid "Save…"
 msgstr "Enregistrer…"
 
@@ -1301,74 +1514,79 @@ msgid "Join the community"
 msgstr "Rejoindre la communauté"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:70
+#: ui/search.slint:89
 msgid "Stop and copy it first"
 msgstr "Arrêter et copier d’abord"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:89
+#: ui/search.slint:108
+msgid "Paused. Press Resume to carry on."
+msgstr "En pause. Cliquez sur Reprendre pour continuer."
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/search.slint:108
 msgid "Paused. The drive stays protected. Press Resume to carry on from here."
 msgstr ""
 "En pause. Le disque reste protégé. Appuyez sur Reprendre pour continuer à "
 "partir d’ici."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:100
+#: ui/search.slint:119
 msgid "Stop searching?"
 msgstr "Arrêter la recherche ?"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:106
+#: ui/search.slint:125
 msgid "Keep searching"
 msgstr "Continuer la recherche"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:107
+#: ui/search.slint:126
 msgid "Stop and show files"
 msgstr "Arrêter et voir les fichiers"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:132
+#: ui/search.slint:151
 msgid "Most recently found"
 msgstr "Trouvés récemment"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:146
+#: ui/search.slint:165
 msgid "See what we found"
 msgstr "Voir ce qu’on a trouvé"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:147
+#: ui/search.slint:166
 msgid "Resume"
 msgstr "Reprendre"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:147
+#: ui/search.slint:166
 msgid "Pause"
 msgstr "Pause"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:149
+#: ui/search.slint:168
 msgid "Hide details"
 msgstr "Masquer les détails"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:149
+#: ui/search.slint:168
 msgid "Details"
 msgstr "Détails"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:150
+#: ui/search.slint:169
 msgid "The computer stays awake until this is done."
 msgstr "L’ordinateur ne se mettra pas en veille avant la fin."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:189
+#: ui/search.slint:208
 msgid "This SSD has already erased its deleted files"
 msgstr "Ce SSD a déjà effacé ses fichiers supprimés"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:190
+#: ui/search.slint:209
 msgid ""
 "Foundling looked at 512 spots in the free space. Almost all of them were "
 "blank, which is what an SSD does to deleted files to keep itself fast."
@@ -1378,19 +1596,19 @@ msgstr ""
 "rapide."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:198
+#: ui/search.slint:217
 msgid "of the free space is blank. A searchable drive usually shows 20–60%."
 msgstr ""
 "de l’espace libre est vide. Sur un disque où la recherche est possible, "
 "c’est en général 20 à 60 %."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:204
+#: ui/search.slint:223
 msgid "What this means"
 msgstr "Ce que cela signifie"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:206
+#: ui/search.slint:225
 msgid ""
 "Files deleted before today can't be brought back from this drive, by "
 "Foundling or anyone."
@@ -1399,48 +1617,48 @@ msgstr ""
 "ce disque, ni par Foundling ni par personne d’autre."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:207
+#: ui/search.slint:226
 msgid "It isn't something you did wrong. SSDs do this automatically."
 msgstr "Ce n’est pas de votre faute. Les SSD font cela automatiquement."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:208
+#: ui/search.slint:227
 msgid "Files that are still on the drive are fine."
 msgstr "Les fichiers encore présents sur le disque ne risquent rien."
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:215
+#: ui/search.slint:234
 msgid "Where else to look"
 msgstr "Où chercher ailleurs"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:217
+#: ui/search.slint:236
 msgid "Cloud backups: Google Photos, iCloud, OneDrive, Dropbox"
 msgstr "Sauvegardes en ligne : Google Photos, iCloud, OneDrive, Dropbox"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:218
+#: ui/search.slint:237
 msgid "The original camera or phone, or its memory card"
 msgstr "L’appareil photo ou le téléphone d’origine, ou sa carte mémoire"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:219
+#: ui/search.slint:238
 msgid "Email attachments and chats where you shared them"
 msgstr ""
 "Les pièces jointes d’e-mails et les discussions où vous les avez partagés"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:220
+#: ui/search.slint:239
 msgid "Time Machine, File History or other backups"
 msgstr "Time Machine, Historique des fichiers ou d’autres sauvegardes"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:224
+#: ui/search.slint:243
 msgid "Be careful"
 msgstr "Prudence"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/search.slint:225
+#: ui/search.slint:244
 msgid ""
 "Recovery labs can't undo this either. Be wary of anyone who promises "
 "otherwise and asks for money first."
@@ -1467,6 +1685,11 @@ msgstr "Récupérer des fichiers"
 #: ui/sidebar.slint:181
 msgid "What happened"
 msgstr "Ce qui s’est passé"
+
+#. Placeholders: {} and {0} are filled in order, {n} is the count.
+#: ui/sidebar.slint:182
+msgid "Location"
+msgstr "Emplacement"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
 #: ui/sidebar.slint:182
@@ -1627,40 +1850,48 @@ msgid "Unlock"
 msgstr "Déverrouiller"
 
 #. Placeholders: {} and {0} are filled in order, {n} is the count.
-#: ui/widgets.slint:517
+#: ui/widgets.slint:519
 msgid "{}%"
 msgstr "{} %"
 
-#: src/app.rs:442
+#: src/app.rs:444
 msgid "Finish or stop the current step before opening something else."
 msgstr "Terminez ou arrêtez l'étape en cours avant d'ouvrir autre chose."
 
-#: src/app.rs:464
+#: src/app.rs:466
 msgid "Drop a disk image, NAS folder, or video file."
 msgstr "Déposez une image disque, un dossier NAS ou un fichier vidéo."
 
-#: src/app.rs:500
+#: src/app.rs:502
 #, rust-format
 msgid "{percent} — Foundling"
 msgstr "{percent} — Foundling"
 
-#: src/app.rs:809 src/app.rs:816 src/app.rs:900 src/app.rs:1128 src/app.rs:1134
+#: src/app.rs:865 src/app.rs:872 src/app.rs:956 src/app.rs:1184 src/app.rs:1190
 msgid "In the demo there is no real folder to open."
 msgstr "Dans la démo, il n’y a pas de vrai dossier à ouvrir."
 
-#: src/app.rs:979
+#: src/app.rs:1035
 msgid "Copied. Paste it into the community chat."
 msgstr "Copié. Collez-le dans le salon de la communauté."
 
-#: src/app.rs:989 src/app.rs:996
+#: src/app.rs:1045 src/app.rs:1052
 msgid "In the demo, system settings aren't opened."
 msgstr "Dans la démonstration, les réglages du système ne s'ouvrent pas."
 
-#: src/app.rs:1306
+#: src/app.rs:1253
+msgid ""
+"Couldn't find the drive for this folder. Choose a local folder or select a "
+"drive below."
+msgstr ""
+"Impossible de trouver le disque de ce dossier. Choisissez un dossier local "
+"ou sélectionnez un disque ci-dessous."
+
+#: src/app.rs:1412
 msgid "The demo has no saved files to share."
 msgstr "La démo ne contient aucun fichier enregistré à partager."
 
-#: src/app.rs:1309
+#: src/app.rs:1415
 msgid ""
 "The file picker is unavailable. Open the saved folder and choose your files "
 "in Zynk."
@@ -1668,104 +1899,104 @@ msgstr ""
 "La fenêtre de sélection est indisponible. Ouvrez le dossier de destination "
 "et choisissez vos fichiers dans Zynk."
 
-#: src/app.rs:1318
+#: src/app.rs:1424
 msgid "Choose saved copies for Zynk"
 msgstr "Choisir les copies enregistrées pour Zynk"
 
-#: src/app.rs:1341
+#: src/app.rs:1447
 msgid "Opening Zynk…"
 msgstr "Ouverture de Zynk…"
 
-#: src/app.rs:1376
+#: src/app.rs:1482
 msgid "Choose files inside the saved folder. Nothing was passed to Zynk."
 msgstr ""
 "Choisissez des fichiers dans le dossier de destination. Aucun fichier n’a "
 "été transmis à Zynk."
 
-#: src/app.rs:1378
+#: src/app.rs:1484
 msgid ""
 "Zynk was not found. Install the desktop app and open it once, then try again."
 msgstr ""
 "Zynk est introuvable. Installez et ouvrez l’application de bureau, puis "
 "réessayez."
 
-#: src/app.rs:1380
+#: src/app.rs:1486
 msgid "Couldn’t open those files in Zynk. Open Zynk and try again."
 msgstr "Impossible d’ouvrir ces fichiers dans Zynk. Ouvrez Zynk et réessayez."
 
-#: src/app.rs:1403
+#: src/app.rs:1509
 msgid "No file window could be shown here. Type the disk image's path instead."
 msgstr ""
 "Impossible d’afficher une fenêtre de fichiers ici. Saisissez plutôt le "
 "chemin de l’image disque."
 
-#: src/app.rs:1412
+#: src/app.rs:1518
 msgid "Open a disk image"
 msgstr "Ouvrir une image disque"
 
-#: src/app.rs:1413
+#: src/app.rs:1519
 msgid "Disk images"
 msgstr "Images disque"
 
-#: src/app.rs:1414 src/app.rs:1594 src/app.rs:1644
+#: src/app.rs:1520 src/app.rs:1700 src/app.rs:1750
 msgid "All files"
 msgstr "Tous les fichiers"
 
-#: src/app.rs:1449
+#: src/app.rs:1555
 msgid "Open a NAS image folder"
 msgstr "Ouvrir un dossier d'images NAS"
 
-#: src/app.rs:1499
+#: src/app.rs:1605
 msgid "Administrator permission is needed to undo drive protections."
 msgstr ""
 "Les droits d’administrateur sont nécessaires pour annuler les protections du "
 "disque."
 
-#: src/app.rs:1525
+#: src/app.rs:1631
 msgid "Choose the broken video"
 msgstr "Choisir la vidéo endommagée"
 
-#: src/app.rs:1541
+#: src/app.rs:1647
 msgid "Choose a working video from the same camera"
 msgstr "Choisir une vidéo fonctionnelle de la même caméra"
 
-#: src/app.rs:1557
+#: src/app.rs:1663
 msgid "Choose where to save the repaired video"
 msgstr "Choisir où enregistrer la vidéo réparée"
 
-#: src/app.rs:1561 src/app.rs:1809 src/app.rs:1838
+#: src/app.rs:1667 src/app.rs:1915 src/app.rs:1944
 msgid "That folder does not exist."
 msgstr "Ce dossier n’existe pas."
 
-#: src/app.rs:1581 src/app.rs:1630
+#: src/app.rs:1687 src/app.rs:1736
 msgid "No file window could be shown here. Type the video's path instead."
 msgstr ""
 "Impossible d’afficher une fenêtre de fichiers ici. Saisissez plutôt le "
 "chemin de la vidéo."
 
-#: src/app.rs:1642
+#: src/app.rs:1748
 msgid "Choose a video that plays"
 msgstr "Choisissez une vidéo qui se lit"
 
-#: src/app.rs:1689 src/app.rs:1702
+#: src/app.rs:1795 src/app.rs:1808
 msgid "In the demo there are only the pretend save targets."
 msgstr "Dans la démo, il n’y a que les destinations simulées."
 
-#: src/app.rs:1693
+#: src/app.rs:1799
 msgid "Choose where to save recovered files"
 msgstr "Choisir où enregistrer les fichiers récupérés"
 
-#: src/app.rs:1706
+#: src/app.rs:1812
 msgid "Choose where to save the drive copy"
 msgstr "Choisir où enregistrer la copie du disque"
 
-#: src/app.rs:1723
+#: src/app.rs:1829
 msgid "No file window could be shown here. Type the folder's path instead."
 msgstr ""
 "Impossible d’afficher une fenêtre de fichiers ici. Saisissez plutôt le "
 "chemin du dossier."
 
-#: src/app.rs:1817 src/app.rs:1846
+#: src/app.rs:1923 src/app.rs:1952
 msgid ""
 "That folder is on the drive being recovered, so saving there could overwrite "
 "your files."
@@ -1773,49 +2004,49 @@ msgstr ""
 "Ce dossier se trouve sur le disque en cours de récupération ; enregistrer "
 "ici pourrait écraser vos fichiers."
 
-#: src/app.rs:1823
+#: src/app.rs:1929
 msgid "That folder does not have enough free space for the selected files."
 msgstr ""
 "Ce dossier ne dispose pas d’assez d’espace libre pour les fichiers choisis."
 
-#: src/app.rs:1851
+#: src/app.rs:1957
 msgid "That folder does not have enough free space for a copy of this drive."
 msgstr "Ce dossier n’a pas assez d’espace libre pour une copie de ce disque."
 
-#: src/app.rs:1868
+#: src/app.rs:1974
 msgid "Could not find a folder to save the report."
 msgstr "Impossible de trouver un dossier où enregistrer le rapport."
 
-#: src/app.rs:1881
+#: src/app.rs:1987
 msgid "Export list of found files"
 msgstr "Exporter la liste des fichiers trouvés"
 
-#: src/app.rs:1883
+#: src/app.rs:1989
 msgid "CSV spreadsheet"
 msgstr "Tableau CSV"
 
-#: src/app.rs:1884
+#: src/app.rs:1990
 msgid "JSON report"
 msgstr "Rapport JSON"
 
-#: src/app.rs:1911
+#: src/app.rs:2036
 msgid "Report saved."
 msgstr "Rapport enregistré."
 
-#: src/app.rs:1915
+#: src/app.rs:2040
 msgid "Couldn't write the report there."
 msgstr "Impossible d’écrire le rapport à cet endroit."
 
-#: src/app.rs:1920
+#: src/app.rs:2045
 msgid "Couldn't build the report."
 msgstr "Impossible de générer le rapport."
 
-#: src/app.rs:2005
+#: src/app.rs:2130
 #, rust-format
 msgid "Zoom {percent}"
 msgstr "Zoom {percent}"
 
-#: src/app.rs:2255
+#: src/app.rs:2400
 msgid ""
 "Foundling won't search this drive from here. The plan above says what to do "
 "instead."
@@ -1823,34 +2054,52 @@ msgstr ""
 "Foundling ne cherchera pas sur ce disque depuis ici. Le plan ci-dessus "
 "indique quoi faire à la place."
 
-#: src/app.rs:2364 src/app.rs:2483
+#: src/app.rs:2466 src/state.rs:2294 src/view.rs:657
+msgid "No matches in this folder"
+msgstr "Aucun résultat dans ce dossier"
+
+#: src/app.rs:2468
+msgid "Foundling found files in other folders. You can check those too."
+msgstr ""
+"Foundling a trouvé des fichiers dans d’autres dossiers. Vous pouvez aussi "
+"les consulter."
+
+#: src/app.rs:2470
+msgid ""
+"Check the trash and any backups. Some drives erase deleted files "
+"automatically."
+msgstr ""
+"Vérifiez la corbeille et vos sauvegardes. Certains disques effacent "
+"automatiquement les fichiers supprimés."
+
+#: src/app.rs:2526 src/app.rs:2645
 msgid "Deselect"
 msgstr "Désélectionner"
 
-#: src/app.rs:2364 src/app.rs:2483
+#: src/app.rs:2526 src/app.rs:2645
 msgid "Select"
 msgstr "Sélectionner"
 
-#: src/app.rs:2375
+#: src/app.rs:2537
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} fichier"
 msgstr[1] "{n} fichiers"
 
-#: src/app.rs:2377
+#: src/app.rs:2539
 #, rust-format
 msgid "selected · {size}"
 msgid_plural "selected · {size}"
 msgstr[0] "sélectionné · {size}"
 msgstr[1] "sélectionnés · {size}"
 
-#: src/app.rs:2450
+#: src/app.rs:2612
 #, rust-format
 msgid "{current} of {total}"
 msgstr "{current} sur {total}"
 
-#: src/app.rs:2479
+#: src/app.rs:2641
 msgid "Fit"
 msgstr "Ajuster"
 
@@ -1984,7 +2233,7 @@ msgstr "dim."
 msgid "{weekday} {day} {month} {year}"
 msgstr "{weekday} {day} {month} {year}"
 
-#: src/format.rs:178 src/results.rs:273 src/view.rs:895
+#: src/format.rs:178 src/results.rs:273 src/view.rs:937
 msgid "Date unknown"
 msgstr "Date inconnue"
 
@@ -2191,7 +2440,7 @@ msgstr "{drive} · nom « {name} »"
 msgid "Photo"
 msgstr "Photo"
 
-#: src/format.rs:372 src/text.rs:419
+#: src/format.rs:372 src/text.rs:422
 msgid "Video"
 msgstr "Vidéo"
 
@@ -2251,7 +2500,7 @@ msgstr "autres fichiers"
 msgid "files"
 msgstr "fichiers"
 
-#: src/format.rs:398 src/view.rs:1434
+#: src/format.rs:398 src/view.rs:1476
 msgid ", "
 msgstr ", "
 
@@ -2357,11 +2606,11 @@ msgstr ""
 "Le programme en ligne de commande de Foundling n'a pas pu être lancé "
 "({path}) : {error}"
 
-#: src/main.rs:204
+#: src/main.rs:205
 msgid "Foundling is already open"
 msgstr "Foundling est déjà ouvert"
 
-#: src/main.rs:205
+#: src/main.rs:206
 msgid "Switch to the open Foundling window to carry on."
 msgstr "Passez à la fenêtre ouverte de Foundling pour continuer."
 
@@ -2642,144 +2891,148 @@ msgstr ""
 "Le fichier semble complet. Ouvrez la copie enregistrée pour vérifier son "
 "contenu."
 
-#: src/state.rs:1753
+#: src/state.rs:812
+msgid "Deselect files from other folders first."
+msgstr "Désélectionnez d’abord les fichiers des autres dossiers."
+
+#: src/state.rs:1890
 msgid "Videos couldn't be repaired"
 msgstr "Les vidéos n’ont pas pu être réparées"
 
-#: src/state.rs:1770 src/view.rs:1247
+#: src/state.rs:1907 src/view.rs:1289
 #, rust-format
 msgid "Repaired {n} of {total} video"
 msgid_plural "Repaired {n} of {total} videos"
 msgstr[0] "{n} vidéo réparée sur {total}"
 msgstr[1] "{n} vidéos réparées sur {total}"
 
-#: src/state.rs:1776 src/view.rs:1253
+#: src/state.rs:1913 src/view.rs:1295
 #, rust-format
 msgid "{n} couldn't be repaired"
 msgid_plural "{n} couldn't be repaired"
 msgstr[0] "{n} n’a pas pu être réparée"
 msgstr[1] "{n} n’ont pas pu être réparées"
 
-#: src/state.rs:1777 src/state.rs:2343 src/view.rs:1254
+#: src/state.rs:1914 src/state.rs:2495 src/view.rs:1296
 #, rust-format
 msgid "{done} ({failed})."
 msgstr "{done} ({failed})."
 
-#: src/state.rs:1779
+#: src/state.rs:1916
 #, rust-format
 msgid "Repaired {n} video. Ready in the save folder."
 msgid_plural "Repaired {n} videos. Ready in the save folder."
 msgstr[0] "{n} vidéo réparée. Prête dans le dossier de sauvegarde."
 msgstr[1] "{n} vidéos réparées. Prêtes dans le dossier de sauvegarde."
 
-#: src/state.rs:1787 src/view.rs:1245
+#: src/state.rs:1924 src/view.rs:1287
 msgid "Videos repaired"
 msgstr "Vidéos réparées"
 
-#: src/state.rs:1868
+#: src/state.rs:2009
 #, rust-format
 msgid "Opened disk image “{name}”"
 msgstr "Image disque « {name} » ouverte"
 
-#: src/state.rs:1993 src/state.rs:2023
+#: src/state.rs:2138 src/state.rs:2168
 msgid "Trouble reading this card"
 msgstr "Difficulté à lire cette carte"
 
-#: src/state.rs:1994 src/state.rs:2024
+#: src/state.rs:2139 src/state.rs:2169
 msgid "Trouble reading this stick"
 msgstr "Difficulté à lire cette clé USB"
 
-#: src/state.rs:1995 src/state.rs:2025
+#: src/state.rs:2140 src/state.rs:2170
 msgid "Trouble reading this drive"
 msgstr "Difficulté à lire ce disque"
 
-#: src/state.rs:2001 src/state.rs:2031
+#: src/state.rs:2146 src/state.rs:2176
 msgid "Foundling recommends stopping and copying this card first."
 msgstr "Foundling recommande d’arrêter et de copier d’abord cette carte."
 
-#: src/state.rs:2002 src/state.rs:2032
+#: src/state.rs:2147 src/state.rs:2177
 msgid "Foundling recommends stopping and copying this stick first."
 msgstr "Foundling recommande d’arrêter et de copier d’abord cette clé USB."
 
-#: src/state.rs:2003 src/state.rs:2033
+#: src/state.rs:2148 src/state.rs:2178
 msgid "Foundling recommends stopping and copying this drive first."
 msgstr "Foundling recommande d’arrêter et de copier d’abord ce disque."
 
-#: src/state.rs:2055
+#: src/state.rs:2200
 msgid "Card disconnected"
 msgstr "Carte débranchée"
 
-#: src/state.rs:2055
+#: src/state.rs:2200
 msgid "Stick disconnected"
 msgstr "Clé USB débranchée"
 
-#: src/state.rs:2055
+#: src/state.rs:2200
 msgid "Drive disconnected"
 msgstr "Disque débranché"
 
-#: src/state.rs:2060
+#: src/state.rs:2205
 msgid "Plug the card back in to carry on."
 msgstr "Rebranchez la carte pour continuer."
 
-#: src/state.rs:2061
+#: src/state.rs:2206
 msgid "Plug the stick back in to carry on."
 msgstr "Rebranchez la clé USB pour continuer."
 
-#: src/state.rs:2062
+#: src/state.rs:2207
 msgid "Plug the drive back in to carry on."
 msgstr "Rebranchez le disque pour continuer."
 
-#: src/state.rs:2072
+#: src/state.rs:2217
 msgid "The card is back. Carrying on from where it stopped."
 msgstr ""
 "Votre carte est de nouveau là. La recherche reprend là où elle s’était "
 "arrêtée."
 
-#: src/state.rs:2073
+#: src/state.rs:2218
 msgid "The stick is back. Carrying on from where it stopped."
 msgstr ""
 "Votre clé USB est de nouveau là. La recherche reprend là où elle s’était "
 "arrêtée."
 
-#: src/state.rs:2074
+#: src/state.rs:2219
 msgid "The drive is back. Carrying on from where it stopped."
 msgstr ""
 "Votre disque est de nouveau là. La recherche reprend là où elle s’était "
 "arrêtée."
 
-#: src/state.rs:2116
+#: src/state.rs:2265
 msgid "Drive copy finished"
 msgstr "Copie du lecteur terminée"
 
-#: src/state.rs:2117
+#: src/state.rs:2266
 msgid "Your drive copy is ready."
 msgstr "Votre copie du lecteur est prête."
 
-#: src/state.rs:2123
+#: src/state.rs:2272
 msgid "Drive copy stopped. Start again whenever you're ready to carry on."
 msgstr ""
 "Copie du disque arrêtée. Relancez-la quand vous serez prêt à continuer."
 
-#: src/state.rs:2142
+#: src/state.rs:2292
 msgid "This SSD's free space is already blank."
 msgstr "L'espace libre de ce SSD est déjà vide."
 
-#: src/state.rs:2144
+#: src/state.rs:2296
 msgid "No lost files were found."
 msgstr "Aucun fichier perdu n'a été trouvé."
 
-#: src/state.rs:2146
+#: src/state.rs:2298
 #, rust-format
 msgid "Found {n} file ready to look through."
 msgid_plural "Found {n} files ready to look through."
 msgstr[0] "{n} fichier trouvé, prêt à être examiné."
 msgstr[1] "{n} fichiers trouvés, prêts à être examinés."
 
-#: src/state.rs:2153 src/view.rs:570 src/view.rs:686
+#: src/state.rs:2305 src/view.rs:588 src/view.rs:725
 msgid "Search finished"
 msgstr "Recherche terminée"
 
-#: src/state.rs:2186
+#: src/state.rs:2338
 #, rust-format
 msgid "Saved {n} file. Some files couldn't be saved."
 msgid_plural "Saved {n} files. Some files couldn't be saved."
@@ -2788,81 +3041,81 @@ msgstr[0] ""
 msgstr[1] ""
 "{n} fichiers enregistrés. Certains fichiers n'ont pas pu être enregistrés."
 
-#: src/state.rs:2193
+#: src/state.rs:2345
 #, rust-format
 msgid "Saved {n} file."
 msgid_plural "Saved {n} files."
 msgstr[0] "{n} fichier enregistré."
 msgstr[1] "{n} fichiers enregistrés."
 
-#: src/state.rs:2195
+#: src/state.rs:2347
 msgid "Saving finished"
 msgstr "Enregistrement terminé"
 
-#: src/state.rs:2232 src/state.rs:2259 src/view.rs:1122 src/view.rs:1236
+#: src/state.rs:2384 src/state.rs:2411 src/view.rs:1164 src/view.rs:1278
 msgid "Video repaired"
 msgstr "Vidéo réparée"
 
-#: src/state.rs:2233
+#: src/state.rs:2385
 msgid "Your repaired copy is ready."
 msgstr "Votre copie réparée est prête."
 
-#: src/state.rs:2260
+#: src/state.rs:2412
 msgid "Your repaired copy is ready in the save folder."
 msgstr "Votre copie réparée est prête dans le dossier de sauvegarde."
 
-#: src/state.rs:2278 src/state.rs:2310
+#: src/state.rs:2430 src/state.rs:2462
 msgid "Video couldn't be repaired"
 msgstr "La vidéo n'a pas pu être réparée"
 
-#: src/state.rs:2325
+#: src/state.rs:2477
 msgid "Card ejected safely."
 msgstr "Carte éjectée en toute sécurité."
 
-#: src/state.rs:2326
+#: src/state.rs:2478
 msgid "Stick ejected safely."
 msgstr "Clé USB éjectée en toute sécurité."
 
-#: src/state.rs:2327
+#: src/state.rs:2479
 msgid "Drive ejected safely."
 msgstr "Disque éjecté en toute sécurité."
 
-#: src/state.rs:2341
+#: src/state.rs:2493
 #, rust-format
 msgid "Undid {n} leftover protection"
 msgid_plural "Undid {n} leftover protections"
 msgstr[0] "{n} protection restante annulée"
 msgstr[1] "{n} protections restantes annulées"
 
-#: src/state.rs:2342
+#: src/state.rs:2494
 #, rust-format
 msgid "{n} couldn't be undone"
 msgid_plural "{n} couldn't be undone"
 msgstr[0] "{n} n’a pas pu être annulée"
 msgstr[1] "{n} n’ont pas pu être annulées"
 
-#: src/state.rs:2345
+#: src/state.rs:2497
 #, rust-format
 msgid "Undid {n} leftover protection."
 msgid_plural "Undid {n} leftover protections."
 msgstr[0] "{n} protection restante annulée."
 msgstr[1] "{n} protections restantes annulées."
 
-#: src/state.rs:2347
+#: src/state.rs:2499
 msgid "No leftover drive protections were found."
 msgstr "Aucune protection restante n'a été trouvée."
 
-#: src/state.rs:2359
+#: src/state.rs:2511
 msgid "Unlock key needed"
 msgstr "Clé de déverrouillage requise"
 
-#: src/state.rs:2360
+#: src/state.rs:2512
 msgid "Foundling paused the search until you enter the key or skip it."
 msgstr ""
 "Foundling a mis la recherche en pause jusqu'à ce que vous saisissiez la clé "
 "ou passiez cette étape."
 
-#: src/state.rs:2382 src/state.rs:2404 src/state.rs:2420 src/state.rs:2430
+#: src/state.rs:2534 src/state.rs:2556 src/state.rs:2572 src/state.rs:2582
 msgid "Foundling stopped"
 msgstr "Foundling s'est arrêté"
 
@@ -3556,7 +3809,15 @@ msgstr ""
 "Foundling n’a pas pu remettre complètement le disque dans son état normal. "
 "Pour cela, débranchez-le puis rebranchez-le, ou redémarrez l’ordinateur."
 
-#: src/text.rs:270
+#: src/text.rs:271
+msgid ""
+"Foundling couldn't read any file records. Try a deeper search to look for "
+"files by their contents."
+msgstr ""
+"Foundling n’a pu lire aucune entrée de fichier. Essayez une recherche "
+"approfondie pour retrouver les fichiers grâce à leur contenu."
+
+#: src/text.rs:273
 msgid ""
 "Your computer is running from this drive, so it keeps writing to it. Shut "
 "the computer down, then search this drive from another computer."
@@ -3564,7 +3825,7 @@ msgstr ""
 "Votre ordinateur fonctionne depuis ce disque : il ne cesse donc d’y écrire. "
 "Éteignez l’ordinateur, puis analysez ce disque depuis un autre ordinateur."
 
-#: src/text.rs:274
+#: src/text.rs:277
 msgid ""
 "The drive is still open in another program. Close any windows that show its "
 "files, then try again."
@@ -3572,7 +3833,7 @@ msgstr ""
 "Le disque est encore ouvert dans un autre programme. Fermez les fenêtres qui "
 "affichent ses fichiers, puis réessayez."
 
-#: src/text.rs:277
+#: src/text.rs:280
 msgid ""
 "This doesn't look like the same memory card as last time, or something on it "
 "has changed since. Foundling can't carry on that search. Start a new one "
@@ -3582,7 +3843,7 @@ msgstr ""
 "quelque chose y a changé depuis. Foundling ne peut pas poursuivre cette "
 "recherche. Lancez-en plutôt une nouvelle."
 
-#: src/text.rs:280
+#: src/text.rs:283
 msgid ""
 "This doesn't look like the same USB stick as last time, or something on it "
 "has changed since. Foundling can't carry on that search. Start a new one "
@@ -3592,7 +3853,7 @@ msgstr ""
 "chose y a changé depuis. Foundling ne peut pas poursuivre cette recherche. "
 "Lancez-en plutôt une nouvelle."
 
-#: src/text.rs:283
+#: src/text.rs:286
 msgid ""
 "This doesn't look like the same disk image as last time, or something in it "
 "has changed since. Foundling can't carry on that search. Start a new one "
@@ -3602,7 +3863,7 @@ msgstr ""
 "quelque chose y a changé depuis. Foundling ne peut pas poursuivre cette "
 "recherche. Lancez-en plutôt une nouvelle."
 
-#: src/text.rs:286
+#: src/text.rs:289
 msgid ""
 "This doesn't look like the same drive as last time, or something on it has "
 "changed since. Foundling can't carry on that search. Start a new one instead."
@@ -3611,15 +3872,15 @@ msgstr ""
 "y a changé depuis. Foundling ne peut pas poursuivre cette recherche. Lancez-"
 "en plutôt une nouvelle."
 
-#: src/text.rs:290
+#: src/text.rs:293
 msgid "Foundling needs administrator rights to read this drive."
 msgstr "Foundling a besoin des droits d’administrateur pour lire ce disque."
 
-#: src/text.rs:291
+#: src/text.rs:294
 msgid "Foundling couldn't open the drive."
 msgstr "Foundling n’a pas pu ouvrir le disque."
 
-#: src/text.rs:293
+#: src/text.rs:296
 msgid ""
 "There's already a file with that name where the copy should go. Choose "
 "another name or place."
@@ -3627,7 +3888,7 @@ msgstr ""
 "Il y a déjà un fichier portant ce nom là où la copie doit aller. Choisissez "
 "un autre nom ou un autre emplacement."
 
-#: src/text.rs:296
+#: src/text.rs:299
 msgid ""
 "The copy already there is of a different drive. Choose another name or place "
 "for this copy."
@@ -3635,7 +3896,7 @@ msgstr ""
 "La copie déjà présente est celle d’un autre disque. Choisissez un autre nom "
 "ou un autre emplacement pour cette copie."
 
-#: src/text.rs:298
+#: src/text.rs:301
 msgid ""
 "The drive went away during the copy. Plug it back in and start again: the "
 "copy carries on where it stopped."
@@ -3643,7 +3904,7 @@ msgstr ""
 "Le disque a disparu pendant la copie. Rebranchez-le et recommencez : la "
 "copie reprendra là où elle s’était arrêtée."
 
-#: src/text.rs:301
+#: src/text.rs:304
 msgid ""
 "The record of how far the copy got is damaged, so Foundling can't carry on "
 "with it. Choose a new name for the copy."
@@ -3651,7 +3912,7 @@ msgstr ""
 "Les informations sur l’avancement de la copie sont endommagées : Foundling "
 "ne peut donc pas la poursuivre. Choisissez un nouveau nom pour la copie."
 
-#: src/text.rs:304
+#: src/text.rs:307
 msgid ""
 "There isn't enough free space for the copy. Choose a place with more room: "
 "the copy carries on where it stopped."
@@ -3659,7 +3920,7 @@ msgstr ""
 "Il n’y a pas assez d’espace libre pour la copie. Choisissez un emplacement "
 "avec plus de place : la copie reprendra là où elle s’était arrêtée."
 
-#: src/text.rs:307
+#: src/text.rs:310
 msgid ""
 "Foundling couldn't write the copy. Check that the place you chose is still "
 "connected."
@@ -3667,7 +3928,7 @@ msgstr ""
 "Foundling n’a pas pu écrire la copie. Vérifiez que l’emplacement choisi est "
 "toujours branché."
 
-#: src/text.rs:308
+#: src/text.rs:311
 msgid ""
 "The copy can't go on the drive you're recovering. Choose a place on another "
 "drive."
@@ -3675,11 +3936,11 @@ msgstr ""
 "La copie ne peut pas aller sur le disque dont vous récupérez les fichiers. "
 "Choisissez un emplacement sur un autre disque."
 
-#: src/text.rs:309
+#: src/text.rs:312
 msgid "Foundling couldn't read the copy it just made."
 msgstr "Foundling n’a pas pu lire la copie qu’il vient de faire."
 
-#: src/text.rs:310
+#: src/text.rs:313
 msgid ""
 "You can't save onto the drive you're recovering from: that could overwrite "
 "the very files you want back. Choose another place."
@@ -3688,13 +3949,13 @@ msgstr ""
 "fichiers : cela pourrait écraser justement les fichiers que vous voulez "
 "récupérer. Choisissez un autre emplacement."
 
-#: src/text.rs:313
+#: src/text.rs:316
 msgid "Foundling isn't allowed to save there. Choose another place."
 msgstr ""
 "Foundling n’a pas le droit d’enregistrer à cet endroit. Choisissez un autre "
 "emplacement."
 
-#: src/text.rs:314
+#: src/text.rs:317
 msgid ""
 "Foundling couldn't make a folder there. Check that the place is still "
 "connected."
@@ -3702,7 +3963,7 @@ msgstr ""
 "Foundling n’a pas pu créer de dossier à cet endroit. Vérifiez que "
 "l’emplacement est toujours branché."
 
-#: src/text.rs:316
+#: src/text.rs:319
 msgid ""
 "Foundling can only search drives in its list, or image files that belong to "
 "you. Choose one of those."
@@ -3710,7 +3971,7 @@ msgstr ""
 "Foundling ne peut chercher que sur les disques de sa liste, ou dans des "
 "images disque qui vous appartiennent. Choisissez l’un d’eux."
 
-#: src/text.rs:319
+#: src/text.rs:322
 msgid ""
 "Foundling can only save into your own folders or onto a drive in the list. "
 "Choose another place."
@@ -3718,7 +3979,7 @@ msgstr ""
 "Foundling ne peut enregistrer que dans vos propres dossiers ou sur un disque "
 "de la liste. Choisissez un autre emplacement."
 
-#: src/text.rs:322
+#: src/text.rs:325
 #, rust-format
 msgid ""
 "Foundling can't open “{file}”: it's a kind of disk image, or uses a feature, "
@@ -3727,12 +3988,12 @@ msgstr ""
 "Foundling ne peut pas ouvrir « {file} » : c’est un type d’image disque, ou "
 "il utilise une fonction, que Foundling ne sait pas encore lire."
 
-#: src/text.rs:327
+#: src/text.rs:330
 #, rust-format
 msgid "“{file}” is damaged, so Foundling can't open it."
 msgstr "« {file} » est endommagé : Foundling ne peut donc pas l’ouvrir."
 
-#: src/text.rs:329
+#: src/text.rs:332
 #, rust-format
 msgid ""
 "“{file}” needs “{missing}”, which isn't in the same folder. Put it next to "
@@ -3741,18 +4002,18 @@ msgstr ""
 "« {file} » a besoin de « {missing} », qui n’est pas dans le même dossier. "
 "Placez-le à côté de « {file} » et réessayez."
 
-#: src/text.rs:334
+#: src/text.rs:337
 msgid "No multi-disk NAS or RAID disk images were found in that folder."
 msgstr ""
 "Aucune image disque de NAS ou RAID multidisque n'a été trouvée dans ce "
 "dossier."
 
-#: src/text.rs:335
+#: src/text.rs:338
 #, rust-format
 msgid "Foundling couldn't read “{file}”."
 msgstr "Foundling n’a pas pu lire « {file} »."
 
-#: src/text.rs:336
+#: src/text.rs:339
 msgid ""
 "The part of Foundling that reads the drive stopped unexpectedly. Nothing was "
 "written to your drive. Please try again."
@@ -3760,7 +4021,7 @@ msgstr ""
 "La partie de Foundling qui lit le disque s’est arrêtée de façon inattendue. "
 "Rien n’a été écrit sur votre disque. Veuillez réessayer."
 
-#: src/text.rs:339
+#: src/text.rs:342
 msgid ""
 "Foundling lost contact with the part that reads drives. Close Foundling and "
 "open it again. Nothing was written to your drive."
@@ -3768,7 +4029,7 @@ msgstr ""
 "Foundling a perdu le contact avec la partie qui lit les disques. Fermez "
 "Foundling et rouvrez-le. Rien n’a été écrit sur votre disque."
 
-#: src/text.rs:343
+#: src/text.rs:346
 #, rust-format
 msgid ""
 "Only {n} of the {needed} disks this storage needs is connected, so it can't "
@@ -3784,7 +4045,7 @@ msgstr[1] ""
 "ne peut donc pas encore être lu. Branchez aussi les autres, tous en même "
 "temps."
 
-#: src/text.rs:350
+#: src/text.rs:353
 msgid ""
 "This storage is set up in a way Foundling can't read yet, such as thin "
 "volumes or a change of RAID layout that never finished. Nothing was written "
@@ -3794,7 +4055,7 @@ msgstr ""
 "par exemple des volumes fins (thin) ou un changement de disposition RAID "
 "jamais terminé. Rien n’a été écrit sur ses disques."
 
-#: src/text.rs:353
+#: src/text.rs:356
 msgid ""
 "The disks of this storage don't agree with each other, so Foundling won't "
 "guess how to put them together. Check that the right disks are connected. "
@@ -3804,33 +4065,33 @@ msgstr ""
 "comment les assembler. Vérifiez que les bons disques sont branchés. Rien n’a "
 "été écrit dessus."
 
-#: src/text.rs:357
+#: src/text.rs:360
 msgid "There's no room left where you're saving."
 msgstr "Il n’y a plus de place là où vous enregistrez."
 
-#: src/text.rs:358
+#: src/text.rs:361
 msgid "Foundling isn't allowed to save there."
 msgstr "Foundling n’a pas le droit d’enregistrer à cet endroit."
 
-#: src/text.rs:359
+#: src/text.rs:362
 msgid "That place can't be written to."
 msgstr "Impossible d’écrire à cet endroit."
 
-#: src/text.rs:360
+#: src/text.rs:363
 msgid "It couldn't be read from the drive."
 msgstr "Il n’a pas pu être lu sur le disque."
 
-#: src/text.rs:361
+#: src/text.rs:364
 msgid "It couldn't be saved."
 msgstr "Il n’a pas pu être enregistré."
 
-#: src/text.rs:362
+#: src/text.rs:365
 msgid "Saved, but part of it couldn't be read. That part is left blank."
 msgstr ""
 "Enregistré, mais une partie n’a pas pu être lue. Cette partie est laissée "
 "vide."
 
-#: src/text.rs:363
+#: src/text.rs:366
 msgid ""
 "Not saved: it's encrypted by Windows (EFS) and can only be opened on the "
 "Windows account that encrypted it."
@@ -3838,17 +4099,17 @@ msgstr ""
 "Non enregistré : il est chiffré par Windows (EFS) et ne peut être ouvert que "
 "sur le compte Windows qui l’a chiffré."
 
-#: src/text.rs:366
+#: src/text.rs:369
 msgid "Not saved: it's stored in a way Foundling can't read yet."
 msgstr ""
 "Non enregistré : il est stocké d’une façon que Foundling ne sait pas encore "
 "lire."
 
-#: src/text.rs:368
+#: src/text.rs:371
 msgid "This drive can't be ejected from here."
 msgstr "Ce disque ne peut pas être éjecté d'ici."
 
-#: src/text.rs:370
+#: src/text.rs:373
 msgid ""
 "Foundling couldn't eject the drive. Use your computer's own Eject option "
 "before unplugging it."
@@ -3856,7 +4117,7 @@ msgstr ""
 "Foundling n'a pas pu éjecter le disque. Utilisez l'option Éjecter de votre "
 "ordinateur avant de le débrancher."
 
-#: src/text.rs:374
+#: src/text.rs:377
 msgid ""
 "Foundling can't show a picture from this kind of video yet, so here is what "
 "it says about itself."
@@ -3864,11 +4125,11 @@ msgstr ""
 "Foundling ne peut pas encore afficher d’image pour ce type de vidéo : voici "
 "donc ce qu’elle indique sur elle-même."
 
-#: src/text.rs:377
+#: src/text.rs:380
 msgid "Foundling couldn't open the video you chose. Choose another one."
 msgstr "Foundling n’a pas pu ouvrir la vidéo choisie. Choisissez-en une autre."
 
-#: src/text.rs:379
+#: src/text.rs:382
 msgid ""
 "The video you chose doesn't play either, or isn't an MP4, MOV or AVI video. "
 "Choose one that plays."
@@ -3876,7 +4137,7 @@ msgstr ""
 "La vidéo choisie ne se lit pas non plus, ou n’est pas une vidéo MP4, MOV ou "
 "AVI. Choisissez-en une qui se lit."
 
-#: src/text.rs:381
+#: src/text.rs:384
 msgid ""
 "Foundling can't learn from the kind of video you chose. It repairs H.264, "
 "HEVC, AV1, ProRes and Motion JPEG videos, which most cameras and phones "
@@ -3886,7 +4147,7 @@ msgstr ""
 "vidéos H.264, HEVC, AV1, ProRes et Motion JPEG, celles qu’enregistrent la "
 "plupart des appareils photo et des téléphones."
 
-#: src/text.rs:384
+#: src/text.rs:387
 msgid ""
 "Foundling can't learn reliably from the way the video you chose is stored. "
 "Try another video from the same camera or phone."
@@ -3895,11 +4156,11 @@ msgstr ""
 "choisie est enregistrée. Essayez une autre vidéo du même appareil photo ou "
 "du même téléphone."
 
-#: src/text.rs:387
+#: src/text.rs:390
 msgid "This file isn't a video Foundling can repair."
 msgstr "Ce fichier n’est pas une vidéo que Foundling peut réparer."
 
-#: src/text.rs:388
+#: src/text.rs:391
 msgid ""
 "The video you chose was recorded with other settings, or on another camera "
 "or phone. Choose one recorded on the same camera or phone with the same "
@@ -3910,7 +4171,7 @@ msgstr ""
 "appareil photo ou téléphone et les mêmes réglages, par exemple la même "
 "résolution et la même fréquence d’images."
 
-#: src/text.rs:392
+#: src/text.rs:395
 msgid ""
 "Foundling found nothing in this file it can rebuild a video from. It may "
 "have been overwritten."
@@ -3918,17 +4179,17 @@ msgstr ""
 "Foundling n’a rien trouvé dans ce fichier qui permette de reconstruire une "
 "vidéo. Il a peut-être été écrasé."
 
-#: src/text.rs:394
+#: src/text.rs:397
 msgid "Part of this file couldn't be read, so it can't be repaired."
 msgstr ""
 "Une partie de ce fichier n’a pas pu être lue : il ne peut donc pas être "
 "réparé."
 
-#: src/text.rs:395
+#: src/text.rs:398
 msgid "Repairing was stopped. Nothing was saved."
 msgstr "La réparation a été arrêtée. Rien n’a été enregistré."
 
-#: src/text.rs:397
+#: src/text.rs:400
 msgid ""
 "Something happened that this version of Foundling can't describe. Installing "
 "the newest Foundling may help."
@@ -3936,51 +4197,51 @@ msgstr ""
 "Il s’est produit quelque chose que cette version de Foundling ne sait pas "
 "décrire. Installer la dernière version de Foundling peut aider."
 
-#: src/text.rs:407
+#: src/text.rs:410
 msgid "Title"
 msgstr "Titre"
 
-#: src/text.rs:408
+#: src/text.rs:411
 msgid "Author"
 msgstr "Auteur"
 
-#: src/text.rs:409
+#: src/text.rs:412
 msgid "Artist"
 msgstr "Artiste"
 
-#: src/text.rs:410
+#: src/text.rs:413
 msgid "From"
 msgstr "De"
 
-#: src/text.rs:411
+#: src/text.rs:414
 msgid "To"
 msgstr "À"
 
-#: src/text.rs:412
+#: src/text.rs:415
 msgid "Subject"
 msgstr "Objet"
 
-#: src/text.rs:414
+#: src/text.rs:417
 msgid "Pages"
 msgstr "Pages"
 
-#: src/text.rs:415
+#: src/text.rs:418
 msgid "Sheets"
 msgstr "Feuilles"
 
-#: src/text.rs:416
+#: src/text.rs:419
 msgid "Slides"
 msgstr "Diapositives"
 
-#: src/text.rs:417
+#: src/text.rs:420
 msgid "Length"
 msgstr "Durée"
 
-#: src/text.rs:418
+#: src/text.rs:421
 msgid "Picture"
 msgstr "Image"
 
-#: src/text.rs:420
+#: src/text.rs:423
 msgid "Other"
 msgstr "Autre"
 
@@ -4359,24 +4620,24 @@ msgstr ""
 "données supprimées au fur et à mesure. Chaque minute de fonctionnement coûte "
 "des fichiers."
 
-#: src/view.rs:354
+#: src/view.rs:357
 #, rust-format
 msgid "{name} · {drive}"
 msgstr "{name} · {drive}"
 
-#: src/view.rs:395
+#: src/view.rs:398
 msgid "Protect the card"
 msgstr "Protéger votre carte"
 
-#: src/view.rs:395
+#: src/view.rs:398
 msgid "Protect the stick"
 msgstr "Protéger votre clé USB"
 
-#: src/view.rs:395
+#: src/view.rs:398
 msgid "Protect the drive"
 msgstr "Protéger votre disque"
 
-#: src/view.rs:396
+#: src/view.rs:399
 msgid ""
 "Stop the computer from erasing or changing anything on it while Foundling "
 "works."
@@ -4384,7 +4645,7 @@ msgstr ""
 "Empêcher l’ordinateur d’y effacer ou d’y modifier quoi que ce soit pendant "
 "que Foundling travaille."
 
-#: src/view.rs:406
+#: src/view.rs:409
 #, rust-format
 msgid ""
 "Read the SSD once into a file on {target}, then search the copy. Erasing "
@@ -4394,7 +4655,7 @@ msgstr ""
 "dans la copie. L’effacement ne peut pas toucher la copie. Il faut {size} "
 "d’espace libre."
 
-#: src/view.rs:410
+#: src/view.rs:413
 #, rust-format
 msgid ""
 "Read the card once into a file on {target}, then search the copy. Erasing "
@@ -4404,7 +4665,7 @@ msgstr ""
 "dans la copie. L’effacement ne peut pas toucher la copie. Il faut {size} "
 "d’espace libre."
 
-#: src/view.rs:414
+#: src/view.rs:417
 #, rust-format
 msgid ""
 "Read the stick once into a file on {target}, then search the copy. Erasing "
@@ -4414,7 +4675,7 @@ msgstr ""
 "chercher dans la copie. L’effacement ne peut pas toucher la copie. Il faut "
 "{size} d’espace libre."
 
-#: src/view.rs:418
+#: src/view.rs:421
 #, rust-format
 msgid ""
 "Read the drive once into a file on {target}, then search the copy. Erasing "
@@ -4424,7 +4685,7 @@ msgstr ""
 "dans la copie. L’effacement ne peut pas toucher la copie. Il faut {size} "
 "d’espace libre."
 
-#: src/view.rs:427
+#: src/view.rs:430
 #, rust-format
 msgid ""
 "Read the SSD once into a file on another drive, then search the copy. Needs "
@@ -4433,7 +4694,7 @@ msgstr ""
 "Lire votre SSD une seule fois vers un fichier sur un autre disque, puis "
 "chercher dans la copie. Il faut {size} d’espace libre sur un disque branché."
 
-#: src/view.rs:431
+#: src/view.rs:434
 #, rust-format
 msgid ""
 "Read the card once into a file on another drive, then search the copy. Needs "
@@ -4442,7 +4703,7 @@ msgstr ""
 "Lire votre carte une seule fois vers un fichier sur un autre disque, puis "
 "chercher dans la copie. Il faut {size} d’espace libre sur un disque branché."
 
-#: src/view.rs:435
+#: src/view.rs:438
 #, rust-format
 msgid ""
 "Read the stick once into a file on another drive, then search the copy. "
@@ -4451,7 +4712,7 @@ msgstr ""
 "Lire votre clé USB une seule fois vers un fichier sur un autre disque, puis "
 "chercher dans la copie. Il faut {size} d’espace libre sur un disque branché."
 
-#: src/view.rs:439
+#: src/view.rs:442
 #, rust-format
 msgid ""
 "Read the drive once into a file on another drive, then search the copy. "
@@ -4460,15 +4721,15 @@ msgstr ""
 "Lire votre disque une seule fois vers un fichier sur un autre disque, puis "
 "chercher dans la copie. Il faut {size} d’espace libre sur un disque branché."
 
-#: src/view.rs:446
+#: src/view.rs:449
 msgid "Make a safe copy first"
 msgstr "Faire d’abord une copie de sécurité"
 
-#: src/view.rs:449
+#: src/view.rs:452
 msgid "Quick check"
 msgstr "Vérification rapide"
 
-#: src/view.rs:450
+#: src/view.rs:453
 msgid ""
 "Look at 512 spots in the free space to see whether anything is left. Takes a "
 "few seconds."
@@ -4476,11 +4737,11 @@ msgstr ""
 "Examiner 512 endroits de l’espace libre pour voir s’il reste quelque chose. "
 "Quelques secondes suffisent."
 
-#: src/view.rs:455
+#: src/view.rs:458
 msgid "Look for deleted files"
 msgstr "Chercher les fichiers supprimés"
 
-#: src/view.rs:457
+#: src/view.rs:460
 #, rust-format
 msgid ""
 "Using the Linux drive's own records ({fs}). Files found this way keep their "
@@ -4489,7 +4750,7 @@ msgstr ""
 "À l’aide de l’index propre au disque Linux ({fs}). Les fichiers trouvés "
 "ainsi gardent leur nom et leur dossier."
 
-#: src/view.rs:461
+#: src/view.rs:464
 #, rust-format
 msgid ""
 "Using the Mac drive's own records ({fs}). Files found this way keep their "
@@ -4498,7 +4759,7 @@ msgstr ""
 "À l’aide de l’index propre au disque Mac ({fs}). Les fichiers trouvés ainsi "
 "gardent leur nom et leur dossier."
 
-#: src/view.rs:465
+#: src/view.rs:468
 #, rust-format
 msgid ""
 "The drive is encrypted ({fs}). Once it's unlocked, Foundling uses its own "
@@ -4508,7 +4769,7 @@ msgstr ""
 "utilise l’index propre au disque. Les fichiers trouvés ainsi gardent leur "
 "nom et leur dossier."
 
-#: src/view.rs:469
+#: src/view.rs:472
 #, rust-format
 msgid ""
 "Using the {fs} file system. Files found this way keep their names and "
@@ -4517,7 +4778,7 @@ msgstr ""
 "À l’aide du système de fichiers {fs}. Les fichiers trouvés ainsi gardent "
 "leur nom et leur dossier."
 
-#: src/view.rs:473
+#: src/view.rs:476
 msgid ""
 "Using the drive's own records. Files found this way keep their names and "
 "folders."
@@ -4525,11 +4786,11 @@ msgstr ""
 "À l’aide de l’index propre au disque. Les fichiers trouvés ainsi gardent "
 "leur nom et leur dossier."
 
-#: src/view.rs:479
+#: src/view.rs:482
 msgid "Search the free space by content"
 msgstr "Chercher par contenu dans l’espace libre"
 
-#: src/view.rs:480
+#: src/view.rs:483
 #, rust-format
 msgid ""
 "This finds {what} even after a format. Names are lost, but dates usually "
@@ -4538,49 +4799,49 @@ msgstr ""
 "Cette méthode retrouve les {what} même après un formatage. Les noms sont "
 "perdus, mais les dates survivent généralement dans les photos."
 
-#: src/view.rs:495
+#: src/view.rs:498
 msgid "Block erasing (TRIM). This lasts until you unplug it."
 msgstr "Bloquer l’effacement (TRIM). Cela dure jusqu’au débranchement."
 
-#: src/view.rs:495
+#: src/view.rs:498
 msgid "Stop it from opening by itself"
 msgstr "Empêcher son ouverture automatique"
 
-#: src/view.rs:500
+#: src/view.rs:503
 #, rust-format
 msgid "Close it. It's open as “{name}”. Its files stay safe."
 msgstr ""
 "Fermer son accès dans l’ordinateur, actuellement ouvert sous « {name} ». Ses "
 "fichiers restent intacts."
 
-#: src/view.rs:501
+#: src/view.rs:504
 msgid "Close it. Its files stay safe."
 msgstr "Fermer son accès dans l’ordinateur. Ses fichiers restent intacts."
 
-#: src/view.rs:504
+#: src/view.rs:507
 msgid "Make it read-only, so nothing can write to it"
 msgstr "Passer en lecture seule, pour que rien ne puisse y écrire"
 
-#: src/view.rs:505
+#: src/view.rs:508
 msgid "Everything else goes back to normal when you're done."
 msgstr "Tout le reste redevient normal quand vous aurez terminé."
 
-#: src/view.rs:513
+#: src/view.rs:516
 #, rust-format
 msgid "{time} for {size}."
 msgstr "{time} pour {size}."
 
-#: src/view.rs:514
+#: src/view.rs:517
 #, rust-format
 msgid "{time}."
 msgstr "{time}."
 
-#: src/view.rs:520
+#: src/view.rs:523
 #, rust-format
 msgid "{estimate} You can pause or stop at any time."
 msgstr "{estimate} Vous pouvez mettre en pause ou arrêter à tout moment."
 
-#: src/view.rs:522
+#: src/view.rs:525
 #, rust-format
 msgid ""
 "{estimate} You can pause or stop at any time, and keep what was found so far."
@@ -4588,38 +4849,50 @@ msgstr ""
 "{estimate} Vous pouvez mettre en pause ou arrêter à tout moment, et garder "
 "ce qui a déjà été trouvé."
 
-#: src/view.rs:562
+#: src/view.rs:567
+#, rust-format
+msgid "{n} file was found by content. Its original folder is unknown."
+msgid_plural ""
+"{n} files were found by content. Their original folders are unknown."
+msgstr[0] ""
+"{n} fichier a été trouvé grâce à son contenu. Son dossier d’origine est "
+"inconnu."
+msgstr[1] ""
+"{n} fichiers ont été trouvés grâce à leur contenu. Leurs dossiers d’origine "
+"sont inconnus."
+
+#: src/view.rs:580
 msgid "Protecting the card"
 msgstr "Protection de votre carte"
 
-#: src/view.rs:562
+#: src/view.rs:580
 msgid "Protecting the stick"
 msgstr "Protection de votre clé USB"
 
-#: src/view.rs:562
+#: src/view.rs:580
 msgid "Protecting the drive"
 msgstr "Protection de votre disque"
 
-#: src/view.rs:570
+#: src/view.rs:588 src/view.rs:639
 msgid "Search stopped"
 msgstr "Recherche arrêtée"
 
-#: src/view.rs:572
+#: src/view.rs:590
 msgid "Nothing that could be brought back turned up."
 msgstr "Rien de récupérable n’a été trouvé."
 
-#: src/view.rs:574
+#: src/view.rs:592
 #, rust-format
 msgid "Found {n} file."
 msgid_plural "Found {n} files."
 msgstr[0] "{n} fichier trouvé."
 msgstr[1] "{n} fichiers trouvés."
 
-#: src/view.rs:578
+#: src/view.rs:596
 msgid "Making a safe copy"
 msgstr "Copie de sécurité en cours"
 
-#: src/view.rs:580
+#: src/view.rs:598
 msgid ""
 "Once the copy is done, the card can be taken out. Everything else works from "
 "the copy."
@@ -4627,7 +4900,7 @@ msgstr ""
 "Une fois la copie terminée, vous pouvez retirer votre carte. Tout le reste "
 "fonctionne à partir de la copie."
 
-#: src/view.rs:581
+#: src/view.rs:599
 msgid ""
 "Once the copy is done, the stick can be unplugged. Everything else works "
 "from the copy."
@@ -4635,7 +4908,7 @@ msgstr ""
 "Une fois la copie terminée, vous pouvez débrancher votre clé USB. Tout le "
 "reste fonctionne à partir de la copie."
 
-#: src/view.rs:582
+#: src/view.rs:600
 msgid ""
 "Once the copy is done, the drive can be unplugged. Everything else works "
 "from the copy."
@@ -4643,19 +4916,19 @@ msgstr ""
 "Une fois la copie terminée, vous pouvez débrancher votre disque. Tout le "
 "reste fonctionne à partir de la copie."
 
-#: src/view.rs:587
+#: src/view.rs:605
 msgid "Checking for erased space"
 msgstr "Recherche d’espace effacé"
 
-#: src/view.rs:588
+#: src/view.rs:606
 msgid "If the free space is already blank, you'll know in seconds."
 msgstr "Si l’espace libre est déjà vide, vous le saurez en quelques secondes."
 
-#: src/view.rs:591
+#: src/view.rs:609
 msgid "Carrying on with the search"
 msgstr "Reprise de la recherche"
 
-#: src/view.rs:592
+#: src/view.rs:610
 msgid ""
 "Files found last time come back first, then the search goes on from where it "
 "stopped. You can stop early at any time."
@@ -4664,11 +4937,11 @@ msgstr ""
 "reprend là où elle s’était arrêtée. Vous pouvez arrêter plus tôt à tout "
 "moment."
 
-#: src/view.rs:596
+#: src/view.rs:614
 msgid "Searching"
 msgstr "Recherche en cours"
 
-#: src/view.rs:597
+#: src/view.rs:615 src/view.rs:653
 msgid ""
 "Files appear below as they are found. You can look through them once the "
 "search finishes, or stop early."
@@ -4676,11 +4949,11 @@ msgstr ""
 "Les fichiers apparaissent ci-dessous au fur et à mesure. Vous pourrez les "
 "parcourir une fois la recherche terminée, ou arrêter plus tôt."
 
-#: src/view.rs:601
+#: src/view.rs:619
 msgid "Getting ready"
 msgstr "Préparation"
 
-#: src/view.rs:604
+#: src/view.rs:622
 msgid ""
 "Foundling is locking the card so the computer can't change it. Nothing is "
 "written to it."
@@ -4688,7 +4961,7 @@ msgstr ""
 "Foundling verrouille votre carte pour que l’ordinateur ne puisse rien y "
 "changer. Rien n’y est écrit."
 
-#: src/view.rs:605
+#: src/view.rs:623
 msgid ""
 "Foundling is locking the stick so the computer can't change it. Nothing is "
 "written to it."
@@ -4696,7 +4969,7 @@ msgstr ""
 "Foundling verrouille votre clé USB pour que l’ordinateur ne puisse rien y "
 "changer. Rien n’y est écrit."
 
-#: src/view.rs:606
+#: src/view.rs:624
 msgid ""
 "Foundling is locking the drive so the computer can't change it. Nothing is "
 "written to it."
@@ -4704,7 +4977,7 @@ msgstr ""
 "Foundling verrouille votre disque pour que l’ordinateur ne puisse rien y "
 "changer. Rien n’y est écrit."
 
-#: src/view.rs:611
+#: src/view.rs:629
 msgid ""
 "Foundling is getting the card ready. Without permission it can't lock it "
 "completely."
@@ -4712,7 +4985,7 @@ msgstr ""
 "Foundling prépare votre carte. Sans autorisation, le verrouillage ne peut "
 "pas être complet."
 
-#: src/view.rs:612
+#: src/view.rs:630
 msgid ""
 "Foundling is getting the stick ready. Without permission it can't lock it "
 "completely."
@@ -4720,7 +4993,7 @@ msgstr ""
 "Foundling prépare votre clé USB. Sans autorisation, le verrouillage ne peut "
 "pas être complet."
 
-#: src/view.rs:613
+#: src/view.rs:631
 msgid ""
 "Foundling is getting the drive ready. Without permission it can't lock it "
 "completely."
@@ -4728,92 +5001,102 @@ msgstr ""
 "Foundling prépare votre disque. Sans autorisation, le verrouillage ne peut "
 "pas être complet."
 
-#: src/view.rs:638
+#: src/view.rs:643 src/view.rs:727
+msgid "Looking for deleted files"
+msgstr "Recherche des fichiers supprimés"
+
+#: src/view.rs:644 src/view.rs:729
+msgid "Searching the free space by content"
+msgstr "Recherche par contenu dans l’espace libre"
+
+#: src/view.rs:645
+msgid "Checking the drive"
+msgstr "Vérification du disque"
+
+#: src/view.rs:651
+#, rust-format
+msgid "Showing matches from {folder} and its subfolders first."
+msgstr ""
+"Les résultats de {folder} et de ses sous-dossiers s’affichent en premier."
+
+#: src/view.rs:677
 msgid "Starting…"
 msgstr "Démarrage…"
 
-#: src/view.rs:642
+#: src/view.rs:681
 msgid ""
 "Protected: read-only, closed, erasing blocked until you take the card out."
 msgstr ""
 "Protection en place : lecture seule, fermeture dans l’ordinateur, effacement "
 "bloqué jusqu’à ce que vous retiriez votre carte."
 
-#: src/view.rs:643
+#: src/view.rs:682
 msgid ""
 "Protected: read-only, closed, erasing blocked until you unplug the stick."
 msgstr ""
 "Protection en place : lecture seule, fermeture dans l’ordinateur, effacement "
 "bloqué jusqu’à ce que vous débranchiez votre clé USB."
 
-#: src/view.rs:644
+#: src/view.rs:683
 msgid ""
 "Protected: read-only, closed, erasing blocked until you unplug the drive."
 msgstr ""
 "Protection en place : lecture seule, fermeture dans l’ordinateur, effacement "
 "bloqué jusqu’à ce que vous débranchiez votre disque."
 
-#: src/view.rs:650
+#: src/view.rs:689
 msgid "The card is only partly protected"
 msgstr "Protection seulement partielle de votre carte"
 
-#: src/view.rs:651
+#: src/view.rs:690
 msgid "The stick is only partly protected"
 msgstr "Protection seulement partielle de votre clé USB"
 
-#: src/view.rs:652
+#: src/view.rs:691
 msgid "The drive is only partly protected"
 msgstr "Protection seulement partielle de votre disque"
 
-#: src/view.rs:662
+#: src/view.rs:701
 #, rust-format
 msgid "Copying to {target}"
 msgstr "Copie vers {target}"
 
-#: src/view.rs:663
+#: src/view.rs:702
 msgid "Copying to the other drive"
 msgstr "Copie vers l’autre disque"
 
-#: src/view.rs:666
+#: src/view.rs:705
 msgid "Read once, gently. Bad spots are skipped and tried again at the end."
 msgstr ""
 "Une seule lecture, en douceur. Les zones abîmées sont sautées, puis "
 "réessayées à la fin."
 
-#: src/view.rs:671
+#: src/view.rs:710
 msgid "Quick check of the free space"
 msgstr "Vérification rapide de l’espace libre"
 
-#: src/view.rs:672
+#: src/view.rs:711
 #, rust-format
 msgid "{done} of {n} spot"
 msgid_plural "{done} of {n} spots"
 msgstr[0] "{done} sur {n} endroit"
 msgstr[1] "{done} sur {n} endroits"
 
-#: src/view.rs:686
+#: src/view.rs:725
 msgid "Stopped early"
 msgstr "Arrêt anticipé"
 
-#: src/view.rs:688
-msgid "Looking for deleted files"
-msgstr "Recherche des fichiers supprimés"
-
-#: src/view.rs:690
-msgid "Searching the free space by content"
-msgstr "Recherche par contenu dans l’espace libre"
-
-#: src/view.rs:696
+#: src/view.rs:735
 #, rust-format
 msgid "{percent} · paused"
 msgstr "{percent} · en pause"
 
-#: src/view.rs:699
+#: src/view.rs:738
 #, rust-format
 msgid "{percent} · {time} left"
 msgstr "{percent} · encore {time}"
 
-#: src/view.rs:708
+#: src/view.rs:750
 msgid ""
 "Foundling will stop copying this drive. You can start again later to finish "
 "the copy."
@@ -4821,7 +5104,7 @@ msgstr ""
 "Foundling va arrêter la copie de ce disque. Vous pourrez la relancer plus "
 "tard pour la terminer."
 
-#: src/view.rs:710
+#: src/view.rs:752
 #, rust-format
 msgid "You'll see the {n} file found so far, and can save it."
 msgid_plural "You'll see the {n} files found so far, and can save them."
@@ -4832,19 +5115,19 @@ msgstr[1] ""
 "Vous verrez ce qui a été trouvé jusqu’ici ({n} fichiers) et pourrez les "
 "enregistrer."
 
-#: src/view.rs:718
+#: src/view.rs:760
 msgid "The card was removed."
 msgstr "L’ordinateur ne voit plus votre carte."
 
-#: src/view.rs:718
+#: src/view.rs:760
 msgid "The stick was removed."
 msgstr "L’ordinateur ne voit plus votre clé USB."
 
-#: src/view.rs:718
+#: src/view.rs:760
 msgid "The drive was removed."
 msgstr "L’ordinateur ne voit plus votre disque."
 
-#: src/view.rs:719
+#: src/view.rs:761
 msgid ""
 "Plug it back in to carry on. Nothing is lost. Foundling remembers where it "
 "stopped."
@@ -4852,45 +5135,45 @@ msgstr ""
 "Rebranchez simplement pour continuer. Rien n’est perdu : Foundling se "
 "souvient de l’endroit où il s’est arrêté."
 
-#: src/view.rs:762
+#: src/view.rs:804
 #, rust-format
 msgid "{percent}%"
 msgstr "{percent} %"
 
-#: src/view.rs:787 src/view.rs:893
+#: src/view.rs:829 src/view.rs:935
 msgid "Free space"
 msgstr "Espace libre"
 
-#: src/view.rs:829
+#: src/view.rs:871
 #, rust-format
 msgid "{n} page"
 msgid_plural "{n} pages"
 msgstr[0] "{n} page"
 msgstr[1] "{n} pages"
 
-#: src/view.rs:841
+#: src/view.rs:883
 msgid "The picture is the one the camera stored inside the video."
 msgstr "L’image est celle que l’appareil photo a enregistrée dans la vidéo."
 
-#: src/view.rs:844
+#: src/view.rs:886
 msgid "The picture is the small preview the document keeps of its first page."
 msgstr "L’image est le petit aperçu que le document garde de sa première page."
 
-#: src/view.rs:846
+#: src/view.rs:888
 msgid "The picture is the first page."
 msgstr "L’image est la première page."
 
-#: src/view.rs:853
+#: src/view.rs:895
 msgid "Part of this file couldn't be read, so the preview stops early."
 msgstr ""
 "Une partie de ce fichier n’a pas pu être lue : l’aperçu s’arrête donc avant "
 "la fin."
 
-#: src/view.rs:861
+#: src/view.rs:903
 msgid "hours"
 msgstr "des heures"
 
-#: src/view.rs:862
+#: src/view.rs:904
 #, rust-format
 msgid ""
 "Searching the remaining {percent} might find a few pieces. It takes {time}."
@@ -4898,70 +5181,70 @@ msgstr ""
 "Chercher dans les {percent} restants pourrait trouver quelques morceaux. "
 "Cela prend {time}."
 
-#: src/view.rs:883
+#: src/view.rs:925
 #, rust-format
 msgid "Hide {n} tiny preview image"
 msgid_plural "Hide {n} tiny preview images"
 msgstr[0] "Masquer {n} mini aperçu"
 msgstr[1] "Masquer {n} mini aperçus"
 
-#: src/view.rs:889
+#: src/view.rs:931
 msgid "Taken"
 msgstr "Prise de vue"
 
-#: src/view.rs:891
+#: src/view.rs:933
 msgid "Camera"
 msgstr "Appareil photo"
 
-#: src/view.rs:893
+#: src/view.rs:935
 msgid "Where"
 msgstr "Emplacement"
 
-#: src/view.rs:896
+#: src/view.rs:938
 msgid "Version from"
 msgstr "Version du"
 
-#: src/view.rs:911
+#: src/view.rs:953
 #, rust-format
 msgid "{count} · {note}"
 msgstr "{count} · {note}"
 
-#: src/view.rs:923
+#: src/view.rs:965
 #, rust-format
 msgid "Saving {n} file"
 msgid_plural "Saving {n} files"
 msgstr[0] "Enregistrement de {n} fichier"
 msgstr[1] "Enregistrement de {n} fichiers"
 
-#: src/view.rs:925
+#: src/view.rs:967
 #, rust-format
 msgid "Copying it to {target}. The card isn't touched."
 msgid_plural "Copying them to {target}. The card isn't touched."
 msgstr[0] "Copie vers {target}. Rien n’est modifié sur votre carte."
 msgstr[1] "Copie vers {target}. Rien n’est modifié sur votre carte."
 
-#: src/view.rs:931
+#: src/view.rs:973
 #, rust-format
 msgid "Copying it to {target}. The stick isn't touched."
 msgid_plural "Copying them to {target}. The stick isn't touched."
 msgstr[0] "Copie vers {target}. Rien n’est modifié sur votre clé USB."
 msgstr[1] "Copie vers {target}. Rien n’est modifié sur votre clé USB."
 
-#: src/view.rs:937
+#: src/view.rs:979
 #, rust-format
 msgid "Copying it to {target}. The drive isn't touched."
 msgid_plural "Copying them to {target}. The drive isn't touched."
 msgstr[0] "Copie vers {target}. Rien n’est modifié sur votre disque."
 msgstr[1] "Copie vers {target}. Rien n’est modifié sur votre disque."
 
-#: src/view.rs:947
+#: src/view.rs:989
 #, rust-format
 msgid "Where should Foundling save {n} file?"
 msgid_plural "Where should Foundling save {n} files?"
 msgstr[0] "Où Foundling doit-il enregistrer {n} fichier ?"
 msgstr[1] "Où Foundling doit-il enregistrer {n} fichiers ?"
 
-#: src/view.rs:948
+#: src/view.rs:990
 #, rust-format
 msgid ""
 "{size} in total. It goes into a new folder, so nothing you already have is "
@@ -4976,7 +5259,7 @@ msgstr[1] ""
 "{size} au total. Ils vont dans un nouveau dossier : rien de ce que vous avez "
 "déjà n’est modifié."
 
-#: src/view.rs:968
+#: src/view.rs:1010
 msgid ""
 "This is the drive being recovered. Saving here could overwrite the files you "
 "are trying to get back."
@@ -4984,46 +5267,46 @@ msgstr ""
 "C’est le disque en cours de récupération. Enregistrer ici pourrait écraser "
 "les fichiers que vous essayez de récupérer."
 
-#: src/view.rs:970
+#: src/view.rs:1012
 msgid "Not allowed"
 msgstr "Non autorisé"
 
-#: src/view.rs:974
+#: src/view.rs:1016
 #, rust-format
 msgid "{free} free. Not enough room for {size}."
 msgstr "{free} libres. Pas assez de place pour {size}."
 
-#: src/view.rs:978
+#: src/view.rs:1020
 msgid "Too full"
 msgstr "Trop plein"
 
-#: src/view.rs:982
+#: src/view.rs:1024
 #, rust-format
 msgid "{free} free"
 msgstr "{free} libres"
 
-#: src/view.rs:983
+#: src/view.rs:1025
 msgid "Best choice"
 msgstr "Meilleur choix"
 
-#: src/view.rs:1023
+#: src/view.rs:1065
 #, rust-format
 msgid "{done} of {n} file"
 msgid_plural "{done} of {n} files"
 msgstr[0] "{done} sur {n} fichier"
 msgstr[1] "{done} sur {n} fichiers"
 
-#: src/view.rs:1024
+#: src/view.rs:1066
 #, rust-format
 msgid "{done} of {total}"
 msgstr "{done} sur {total}"
 
-#: src/view.rs:1033
+#: src/view.rs:1075
 msgid "Its sound couldn't be rebuilt, so the repaired copy has no sound."
 msgstr ""
 "Le son n’a pas pu être reconstruit : la copie réparée n’a donc pas de son."
 
-#: src/view.rs:1037
+#: src/view.rs:1079
 msgid ""
 "Extra information the camera stores beside the picture and sound, such as "
 "timecode or sensor data, was left out."
@@ -5032,12 +5315,12 @@ msgstr ""
 "et du son, comme le timecode ou les données des capteurs, ont été laissées "
 "de côté."
 
-#: src/view.rs:1048
+#: src/view.rs:1090
 #, rust-format
 msgid "Repaired: {kept} kept."
 msgstr "Réparée. Durée conservée : {kept}."
 
-#: src/view.rs:1050
+#: src/view.rs:1092
 #, rust-format
 msgid ""
 "Repaired: {kept} of about {total} kept. The rest didn't fit together and was "
@@ -5046,11 +5329,11 @@ msgstr ""
 "Réparée. Durée conservée : {kept} sur environ {total}. Le reste ne "
 "concordait pas et a été laissé de côté."
 
-#: src/view.rs:1086
+#: src/view.rs:1128
 msgid "Repair a video file"
 msgstr "Réparer un fichier vidéo"
 
-#: src/view.rs:1087
+#: src/view.rs:1129
 msgid ""
 "Pick the broken video file and a working video recorded on the same camera "
 "or phone with the same settings. Foundling reads both without changing them "
@@ -5060,11 +5343,11 @@ msgstr ""
 "avec le même appareil et les mêmes réglages. Foundling lit les deux sans les "
 "modifier et écrit une copie réparée."
 
-#: src/view.rs:1101 src/view.rs:1207
+#: src/view.rs:1143 src/view.rs:1249
 msgid "Repairing the video…"
 msgstr "Réparation de la vidéo…"
 
-#: src/view.rs:1102
+#: src/view.rs:1144
 msgid ""
 "Foundling is rebuilding the video from what was recorded. The original file "
 "isn't changed."
@@ -5072,7 +5355,7 @@ msgstr ""
 "Foundling reconstruit la vidéo à partir de ce qui a été enregistré. Le "
 "fichier d'origine n'est pas modifié."
 
-#: src/view.rs:1118
+#: src/view.rs:1160
 msgid ""
 "Its timing comes from the reference video you chose. Check that it plays as "
 "you expect."
@@ -5080,11 +5363,11 @@ msgstr ""
 "Son minutage vient de la vidéo de référence choisie. Vérifiez qu'elle se lit "
 "comme prévu."
 
-#: src/view.rs:1131 src/view.rs:1292 src/view.rs:1298
+#: src/view.rs:1173 src/view.rs:1334 src/view.rs:1340
 msgid "The video couldn't be repaired"
 msgstr "La vidéo n’a pas pu être réparée"
 
-#: src/view.rs:1162
+#: src/view.rs:1204
 msgid ""
 "Choose a video that plays, recorded on the same camera or phone with the "
 "same settings, such as the same resolution and frame rate. Foundling learns "
@@ -5095,19 +5378,19 @@ msgstr ""
 "fréquence d’images. Foundling y apprend comment cette vidéo a été "
 "enregistrée. La vidéo choisie n’est pas modifiée."
 
-#: src/view.rs:1169
+#: src/view.rs:1211
 #, rust-format
 msgid "Repair {n} video"
 msgid_plural "Repair {n} videos"
 msgstr[0] "Réparer {n} vidéo"
 msgstr[1] "Réparer {n} vidéos"
 
-#: src/view.rs:1171
+#: src/view.rs:1213
 #, rust-format
 msgid "Repair “{name}”"
 msgstr "Réparer « {name} »"
 
-#: src/view.rs:1174
+#: src/view.rs:1216
 msgid ""
 "These videos won't play because the part that tells players where their "
 "pictures and sound are is missing or damaged. Foundling can rebuild all of "
@@ -5118,7 +5401,7 @@ msgstr ""
 "toutes les reconstruire à la suite à l’aide d’une vidéo lisible du même "
 "appareil."
 
-#: src/view.rs:1178
+#: src/view.rs:1220
 msgid ""
 "This video won't play because the part that tells players where its pictures "
 "and sound are is missing or damaged, for example because the battery ran out "
@@ -5129,16 +5412,16 @@ msgstr ""
 "parce que la batterie s’est vidée pendant l’enregistrement. Foundling peut "
 "reconstruire cette partie."
 
-#: src/view.rs:1184
+#: src/view.rs:1226
 msgid "Choose the video in the window that opened."
 msgstr "Choisissez la vidéo dans la fenêtre qui s’est ouverte."
 
-#: src/view.rs:1202
+#: src/view.rs:1244
 #, rust-format
 msgid "Repairing video {current} of {total}…"
 msgstr "Réparation de la vidéo {current} sur {total}…"
 
-#: src/view.rs:1212
+#: src/view.rs:1254
 msgid ""
 "Foundling is rebuilding the video from what was recorded. The repaired copy "
 "is saved with your recovered files, never on the card you're recovering."
@@ -5147,7 +5430,7 @@ msgstr ""
 "réparée est enregistrée avec vos fichiers récupérés, jamais sur la carte "
 "dont vous récupérez les fichiers."
 
-#: src/view.rs:1213
+#: src/view.rs:1255
 msgid ""
 "Foundling is rebuilding the video from what was recorded. The repaired copy "
 "is saved with your recovered files, never on the stick you're recovering."
@@ -5156,7 +5439,7 @@ msgstr ""
 "réparée est enregistrée avec vos fichiers récupérés, jamais sur la clé dont "
 "vous récupérez les fichiers."
 
-#: src/view.rs:1214
+#: src/view.rs:1256
 msgid ""
 "Foundling is rebuilding the video from what was recorded. The repaired copy "
 "is saved with your recovered files, never on the drive you're recovering."
@@ -5165,41 +5448,41 @@ msgstr ""
 "réparée est enregistrée avec vos fichiers récupérés, jamais sur le disque "
 "dont vous récupérez les fichiers."
 
-#: src/view.rs:1219
+#: src/view.rs:1261
 #, rust-format
 msgid "{name} · {percent}"
 msgstr "{name} · {percent}"
 
-#: src/view.rs:1231
+#: src/view.rs:1273
 msgid ""
 "Its timing comes from the video you chose. Check that it plays as you expect."
 msgstr ""
 "Son minutage vient de la vidéo choisie. Vérifiez qu’elle se lit comme prévu."
 
-#: src/view.rs:1238
+#: src/view.rs:1280
 #, rust-format
 msgid "Saved as “{file}”, with your recovered files:"
 msgstr "Enregistrée sous « {file} », avec vos fichiers récupérés :"
 
-#: src/view.rs:1245
+#: src/view.rs:1287
 msgid "Repair stopped"
 msgstr "Réparation arrêtée"
 
-#: src/view.rs:1256
+#: src/view.rs:1298
 #, rust-format
 msgid "Repaired {n} of {total} video before you stopped."
 msgid_plural "Repaired {n} of {total} videos before you stopped."
 msgstr[0] "{n} vidéo réparée sur {total} avant l’arrêt."
 msgstr[1] "{n} vidéos réparées sur {total} avant l’arrêt."
 
-#: src/view.rs:1263
+#: src/view.rs:1305
 #, rust-format
 msgid "Repaired all {n} video."
 msgid_plural "Repaired all {n} videos."
 msgstr[0] "{n} vidéo réparée."
 msgstr[1] "Toutes les {n} vidéos ont été réparées."
 
-#: src/view.rs:1274
+#: src/view.rs:1316
 msgid ""
 "Their timing comes from the video you chose. Check that they play as you "
 "expect."
@@ -5207,15 +5490,15 @@ msgstr ""
 "Leur synchronisation provient de la vidéo que vous avez choisie. Vérifiez "
 "qu’elles se lisent comme attendu."
 
-#: src/view.rs:1283
+#: src/view.rs:1325
 msgid "Saved in the folder with your recovered files:"
 msgstr "Enregistrées dans le dossier avec vos fichiers récupérés :"
 
-#: src/view.rs:1292 src/view.rs:1298
+#: src/view.rs:1334 src/view.rs:1340
 msgid "The videos couldn't be repaired"
 msgstr "Les vidéos n’ont pas pu être réparées"
 
-#: src/view.rs:1300
+#: src/view.rs:1342
 msgid ""
 "There's nowhere to save the repaired copies. Plug in another drive or USB "
 "stick with enough free space, then try again."
@@ -5223,7 +5506,7 @@ msgstr ""
 "Il n’y a aucun emplacement où enregistrer les copies réparées. Branchez un "
 "autre disque ou une clé USB disposant d’assez d’espace libre, puis réessayez."
 
-#: src/view.rs:1302
+#: src/view.rs:1344
 msgid ""
 "There's nowhere to save the repaired copy. Plug in another drive or USB "
 "stick with enough free space, then try again."
@@ -5231,35 +5514,35 @@ msgstr ""
 "Il n’y a nulle part où enregistrer la copie réparée. Branchez un autre "
 "disque ou une clé USB avec assez d’espace libre, puis réessayez."
 
-#: src/view.rs:1333
+#: src/view.rs:1375
 msgid "You can take the card out now"
 msgstr "Vous pouvez retirer la carte maintenant"
 
-#: src/view.rs:1333
+#: src/view.rs:1375
 msgid "Foundling ejected the card safely."
 msgstr "Foundling a éjecté la carte en toute sécurité."
 
-#: src/view.rs:1334
+#: src/view.rs:1376
 msgid "You can unplug the stick now"
 msgstr "Vous pouvez débrancher la clé USB maintenant"
 
-#: src/view.rs:1334
+#: src/view.rs:1376
 msgid "Foundling ejected the stick safely."
 msgstr "Foundling a éjecté la clé USB en toute sécurité."
 
-#: src/view.rs:1335
+#: src/view.rs:1377
 msgid "You can unplug the drive now"
 msgstr "Vous pouvez débrancher le disque maintenant"
 
-#: src/view.rs:1335
+#: src/view.rs:1377
 msgid "Foundling ejected the drive safely."
 msgstr "Foundling a éjecté le disque en toute sécurité."
 
-#: src/view.rs:1340
+#: src/view.rs:1382
 msgid "The card stays protected for now"
 msgstr "La protection de votre carte reste active pour l’instant"
 
-#: src/view.rs:1341
+#: src/view.rs:1383
 msgid ""
 "It goes back to normal when you start over or close Foundling. Erasing stays "
 "blocked until you take it out. Before you use the card again, check the "
@@ -5269,11 +5552,11 @@ msgstr ""
 "L’effacement reste bloqué jusqu’à ce que vous la retiriez. Avant de "
 "réutiliser votre carte, vérifiez les fichiers récupérés."
 
-#: src/view.rs:1344
+#: src/view.rs:1386
 msgid "The stick stays protected for now"
 msgstr "La protection de votre clé USB reste active pour l’instant"
 
-#: src/view.rs:1345
+#: src/view.rs:1387
 msgid ""
 "It goes back to normal when you start over or close Foundling. Erasing stays "
 "blocked until you unplug it. Before you use the stick again, check the "
@@ -5283,11 +5566,11 @@ msgstr ""
 "L’effacement reste bloqué jusqu’à ce que vous la débranchiez. Avant de "
 "réutiliser votre clé USB, vérifiez les fichiers récupérés."
 
-#: src/view.rs:1348
+#: src/view.rs:1390
 msgid "The drive stays protected for now"
 msgstr "La protection de votre disque reste active pour l’instant"
 
-#: src/view.rs:1349
+#: src/view.rs:1391
 msgid ""
 "It goes back to normal when you start over or close Foundling. Erasing stays "
 "blocked until you unplug it. Before you use the drive again, check the "
@@ -5297,11 +5580,11 @@ msgstr ""
 "L’effacement reste bloqué jusqu’à ce que vous le débranchiez. Avant de "
 "réutiliser votre disque, vérifiez les fichiers récupérés."
 
-#: src/view.rs:1355
+#: src/view.rs:1397
 msgid "The card wasn't changed"
 msgstr "Rien n’a été modifié sur votre carte"
 
-#: src/view.rs:1356
+#: src/view.rs:1398
 msgid ""
 "Before you use the card again, check the recovered files. Anything new saved "
 "to it can cover what's left."
@@ -5309,11 +5592,11 @@ msgstr ""
 "Avant de réutiliser votre carte, vérifiez les fichiers récupérés. Tout ce "
 "que vous y enregistrez de nouveau peut recouvrir ce qui reste."
 
-#: src/view.rs:1359
+#: src/view.rs:1401
 msgid "The stick wasn't changed"
 msgstr "Rien n’a été modifié sur votre clé USB"
 
-#: src/view.rs:1360
+#: src/view.rs:1402
 msgid ""
 "Before you use the stick again, check the recovered files. Anything new "
 "saved to it can cover what's left."
@@ -5321,11 +5604,11 @@ msgstr ""
 "Avant de réutiliser votre clé USB, vérifiez les fichiers récupérés. Tout ce "
 "que vous y enregistrez de nouveau peut recouvrir ce qui reste."
 
-#: src/view.rs:1363
+#: src/view.rs:1405
 msgid "The drive wasn't changed"
 msgstr "Rien n’a été modifié sur votre disque"
 
-#: src/view.rs:1364
+#: src/view.rs:1406
 msgid ""
 "Before you use the drive again, check the recovered files. Anything new "
 "saved to it can cover what's left."
@@ -5333,54 +5616,54 @@ msgstr ""
 "Avant de réutiliser votre disque, vérifiez les fichiers récupérés. Tout ce "
 "que vous y enregistrez de nouveau peut recouvrir ce qui reste."
 
-#: src/view.rs:1374
+#: src/view.rs:1416
 msgid "The copy was saved as a disk image file."
 msgstr "La copie a été enregistrée sous forme de fichier d'image disque."
 
-#: src/view.rs:1376
+#: src/view.rs:1418
 #, rust-format
 msgid "The copy was saved as a disk image on {target}."
 msgstr "La copie a été enregistrée sous forme d'image disque sur {target}."
 
-#: src/view.rs:1380 src/view.rs:1472
+#: src/view.rs:1422 src/view.rs:1514
 #, rust-format
 msgid "{size} couldn't be read; files there may be damaged."
 msgstr ""
 "Impossible de lire {size} ; les fichiers à ces endroits sont peut-être "
 "endommagés."
 
-#: src/view.rs:1385
+#: src/view.rs:1427
 msgid "Drive copy is ready"
 msgstr "La copie du lecteur est prête"
 
-#: src/view.rs:1402
+#: src/view.rs:1444
 #, rust-format
 msgid "Saved {saved} of {n} file before you stopped"
 msgid_plural "Saved {saved} of {n} files before you stopped"
 msgstr[0] "{saved} sur {n} fichier enregistré avant que vous n’arrêtiez"
 msgstr[1] "{saved} sur {n} fichiers enregistrés avant que vous n’arrêtiez"
 
-#: src/view.rs:1408
+#: src/view.rs:1450
 msgid "Nothing could be saved"
 msgstr "Rien n’a pu être enregistré"
 
-#: src/view.rs:1409
+#: src/view.rs:1451
 #, rust-format
 msgid "{n} file is safe"
 msgid_plural "{n} files are safe"
 msgstr[0] "{n} fichier est en sécurité"
 msgstr[1] "{n} fichiers sont en sécurité"
 
-#: src/view.rs:1412
+#: src/view.rs:1454
 msgid "They're in a new folder."
 msgstr "Ils sont dans un nouveau dossier."
 
-#: src/view.rs:1414
+#: src/view.rs:1456
 #, rust-format
 msgid "They're in a new folder on {target}."
 msgstr "Ils sont dans un nouveau dossier sur {target}."
 
-#: src/view.rs:1417
+#: src/view.rs:1459
 #, rust-format
 msgid ""
 "{n} file may be damaged; it's saved anyway, in case part of it is all you "
@@ -5395,17 +5678,17 @@ msgstr[1] ""
 "{n} fichiers sont peut-être endommagés ; ils sont enregistrés quand même, au "
 "cas où une partie suffirait."
 
-#: src/view.rs:1423
+#: src/view.rs:1465
 #, rust-format
 msgid "{saved} {damaged}"
 msgstr "{saved} {damaged}"
 
-#: src/view.rs:1432
+#: src/view.rs:1474
 #, rust-format
 msgid "{name} ({reason})"
 msgstr "{name} ({reason})"
 
-#: src/view.rs:1437
+#: src/view.rs:1479
 #, rust-format
 msgid "{n} file couldn't be saved: {list}, and {more} more."
 msgid_plural "{n} files couldn't be saved: {list}, and {more} more."
@@ -5413,19 +5696,19 @@ msgstr[0] "{n} fichier n’a pas pu être enregistré : {list}, et {more} de pl
 msgstr[1] ""
 "{n} fichiers n’ont pas pu être enregistrés : {list}, et {more} de plus."
 
-#: src/view.rs:1444
+#: src/view.rs:1486
 #, rust-format
 msgid "{n} file couldn't be saved: {list}."
 msgid_plural "{n} files couldn't be saved: {list}."
 msgstr[0] "{n} fichier n’a pas pu être enregistré : {list}."
 msgstr[1] "{n} fichiers n’ont pas pu être enregistrés : {list}."
 
-#: src/view.rs:1453
+#: src/view.rs:1495
 #, rust-format
 msgid "{failed} {hint}"
 msgstr "{failed} {hint}"
 
-#: src/view.rs:1459 src/view.rs:1505
+#: src/view.rs:1501 src/view.rs:1547
 msgid ""
 "On Windows, Controlled Folder Access (Ransomware protection in Windows "
 "Security) can block saving to your home folder. Save to another drive, or "
@@ -5436,7 +5719,7 @@ msgstr ""
 "votre dossier personnel. Enregistrez sur un autre disque, ou autorisez "
 "Foundling dans Sécurité Windows."
 
-#: src/view.rs:1499
+#: src/view.rs:1541
 msgid ""
 "On a Mac, Foundling may also need Full Disk Access in System Settings → "
 "Privacy & Security before macOS lets it read this drive or save there."
@@ -5445,11 +5728,11 @@ msgstr ""
 "Réglages Système → Confidentialité et sécurité avant que macOS le laisse "
 "lire ce disque ou y enregistrer."
 
-#: src/view.rs:1506
+#: src/view.rs:1548
 msgid "Open Windows Security"
 msgstr "Ouvrir Sécurité Windows"
 
-#: src/view.rs:1514
+#: src/view.rs:1556
 msgid ""
 "Without permission, Foundling can still read the drive, but it can't block "
 "erasing (TRIM) or make the drive read-only. On a card or hard drive that's "
@@ -5460,15 +5743,15 @@ msgstr ""
 "carte ou un disque dur, ce n’est généralement pas grave. Sur un SSD, des "
 "fichiers supprimés peuvent disparaître pendant la recherche."
 
-#: src/view.rs:1518
+#: src/view.rs:1560
 msgid "Search without full protection?"
 msgstr "Chercher sans protection complète ?"
 
-#: src/view.rs:1521
+#: src/view.rs:1563
 msgid "Foundling couldn't get permission"
 msgstr "Foundling n’a pas obtenu l’autorisation"
 
-#: src/view.rs:1522
+#: src/view.rs:1564
 #, rust-format
 msgid "The part of Foundling that protects drives didn't start. {effect}"
 msgstr ""

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foundling 0.1.0 — Feature Map</title>
+<title>Foundling 0.2.0 — Feature Map</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -675,7 +675,7 @@
 
 <header class="topbar">
   <div class="brand">
-    <span class="brand-name">Foundling 0.1.0</span>
+    <span class="brand-name">Foundling 0.2.0</span>
     <span class="brand-sub">Feature Map</span>
   </div>
 
@@ -1086,10 +1086,19 @@
 
     // ---------- 3. DRIVES & STORAGE ----------
     {
+      id: "st-running", ch: "storage", status: "have",
+      title: "Deleted files on this computer",
+      blurb: "Start with Downloads, another local folder or the running drive",
+      plain: "The desktop app checks file records after confirmation. A deeper search looks for every file type and groups files whose folder is unknown under Found by content. Show all files lets you check other folders and return to the selected one.",
+      limits: "The running system can overwrite files. Encryption and SSD erasure can prevent recovery. Saving requires another physical drive. Hardware verification is pending.",
+      plats: { l: "Built", m: "Built", w: "Built" },
+      tech: "crates/foundling-gui/src/location.rs, crates/foundling-session/src/job.rs"
+    },
+    {
       id: "st-safety", ch: "storage", status: "partway",
       title: "Read-only engine & active drive protection",
       blurb: "Unmounts, blocks TRIM & remount; Mac/Win untested",
-      plain: "Block sources have no write method at all, saving onto the source physical disk is refused, and Foundling unmounts the drive, blocks remounting, sets read-only, and blocks TRIM while scanning (auto-restoring even after crashes).",
+      plain: "Block sources have no write method at all, saving onto the source physical disk is refused, and Foundling attempts to protect other drives by unmounting them and blocking writes and TRIM. The running drive cannot be locked.",
       limits: "Fully tested on Linux loop devices; macOS & Windows code is untested on real hardware, and macOS lacks per-drive TRIM off and block read-only flags.",
       plats: { l: "Ready (tested)", m: "Untested (no per-drive TRIM/RO)", w: "Untested (PowerShell Set-Disk)" },
       tech: "crates/foundling-block, crates/foundling-sys/src/protect.rs"
@@ -1179,10 +1188,10 @@
       id: "st-live-usb", ch: "storage", status: "missing",
       title: "Bootable Foundling USB stick for startup drives",
       blurb: "No Foundling live ISO/USB image built (UI advises Linux live USB instead)",
-      plain: "Needed when files were lost on the computer's own startup drive (which shouldn't be scanned while running from it). The intake screen accurately advises connecting the drive to another computer or booting a Linux live USB.",
+      plain: "Starting from another system reduces the risk of overwriting lost files. The desktop also offers a read-only search of the running drive with an explicit warning.",
       limits: "No Foundling-branded bootable ISO/USB image builder exists yet.",
       plats: { l: "Missing", m: "Missing", w: "Missing" },
-      tech: "crates/foundling-gui/ui/intake.slint:573"
+      tech: "crates/foundling-gui/ui/intake.slint"
     },
     {
       id: "st-filevault-veracrypt", ch: "storage", status: "partway",

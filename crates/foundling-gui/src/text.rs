@@ -267,6 +267,9 @@ pub fn render(m: &Message) -> String {
         M::CantPutBack => tr(
             "Foundling couldn't put the drive fully back to normal. Unplugging it and plugging it back in, or restarting the computer, does that.",
         ),
+        M::SystemRecordsUnavailable => {
+            tr("Foundling couldn't read any file records. Try a deeper search to look for files by their contents.")
+        }
         M::SystemDriveRefused => tr(
             "Your computer is running from this drive, so it keeps writing to it. Shut the computer down, then search this drive from another computer.",
         ),
@@ -527,6 +530,7 @@ pub fn every_message() -> Vec<Message> {
         M::ImageEmpty,
         M::CantPutBack,
         M::SystemDriveRefused,
+        M::SystemRecordsUnavailable,
         M::DriveStillOpen,
         M::NeedsAdminToRead,
         M::CantOpenDrive,
@@ -749,12 +753,13 @@ pub fn index(m: &Message) -> usize {
         M::EjectFailed => 147,
         M::FolderNoDiskImages => 148,
         M::LockedVeraCrypt => 149,
+        M::SystemRecordsUnavailable => 150,
     }
 }
 
 /// How many variants [`index`] names.
 #[cfg(test)]
-pub const VARIANTS: usize = 150;
+pub const VARIANTS: usize = 151;
 
 #[cfg(test)]
 mod tests {

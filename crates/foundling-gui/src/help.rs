@@ -170,6 +170,7 @@ mod tests {
         s.begin_search(true);
         s.apply(Event::Found {
             items: vec![FoundItem {
+                volume_offset: None,
                 id: ItemId(1),
                 kind: FileKind::Photo,
                 name: "IMG_2031.JPG".into(),

@@ -18,14 +18,33 @@ export component SearchScreen inherits Page {
             padding: 14px;
             spacing: 10px;
             Label { text: Ui.s-error; }
+            if Ui.s-needs-access && Ui.is-macos: Hint {
+                text: @tr("On a Mac, Foundling may also need Full Disk Access in System Settings → Privacy & Security before macOS lets it read a drive.");
+            }
             Actions {
+                if Ui.s-offer-deep: Btn { text: @tr("Try a deeper search"); kind: 2; compact: true; clicked => { Ui.act("search-deeper", 0); } }
+                if Ui.s-needs-access && Ui.is-macos: Btn { text: @tr("Open System Settings"); compact: true; clicked => { Ui.act("open-privacy-settings", 0); } }
                 Btn { text: @tr("Start over"); compact: true; clicked => { Ui.act("start-over", 0); } }
                 Btn { text: @tr("Get help"); compact: true; kind: 0; clicked => { Ui.act("help", 0); } }
             }
         }
     }
     // Protection: a live checklist, then one line once it's done.
-    Panel {
+    if Ui.search-system && Ui.s-running && !Ui.s-paused && !Ui.s-show-progress: Rectangle {
+        height: 8px;
+        border-radius: 4px;
+        background: Theme.desk;
+        accessible-role: progress-indicator;
+        accessible-label: Ui.s-head;
+        Rectangle {
+            width: parent.width * 0.25;
+            height: parent.height;
+            border-radius: 4px;
+            background: Theme.accent;
+            x: (parent.width - self.width) * abs(mod(animation-tick(), 2600ms) / 1300ms - 1);
+        }
+    }
+    if !Ui.search-system: Panel {
         accessible-role: groupbox;
         accessible-label: Ui.s-prot-title;
         VerticalLayout {
@@ -67,7 +86,7 @@ export component SearchScreen inherits Page {
             if Ui.s-trouble-size != "": Hint { text: Ui.s-trouble-size; color: Theme.ink; }
             if Ui.s-trouble-ask: Actions {
                 padding-top: 4px;
-                Btn { text: @tr("Stop and copy it first"); kind: 2; compact: true; clicked => { Ui.act("stop-copy", 0); } }
+                if !Ui.search-system: Btn { text: @tr("Stop and copy it first"); kind: 2; compact: true; clicked => { Ui.act("stop-copy", 0); } }
                 Btn { text: @tr("Keep going"); compact: true; clicked => { Ui.act("keep-going", 0); } }
             }
         }
@@ -86,7 +105,7 @@ export component SearchScreen inherits Page {
     if Ui.s-paused && !Ui.s-gone: Banner {
         HorizontalLayout {
             padding: 14px;
-            Label { text: @tr("Paused. The drive stays protected. Press Resume to carry on from here."); }
+            Label { text: Ui.search-system ? @tr("Paused. Press Resume to carry on.") : @tr("Paused. The drive stays protected. Press Resume to carry on from here."); }
         }
     }
     if Ui.s-confirm: Banner {
@@ -113,7 +132,7 @@ export component SearchScreen inherits Page {
         spacing: 8px;
         HorizontalLayout {
             spacing: 12px;
-            Text { text: Ui.s-prog-title; font-weight: 700; color: Theme.ink; font-size: Theme.body; horizontal-stretch: 1; }
+            Text { text: Ui.search-system && Ui.s-prog-title == Ui.s-head ? (Ui.deep ? @tr("Deeper search") : @tr("Quick search")) : Ui.s-prog-title; font-weight: 700; color: Theme.ink; font-size: Theme.body; horizontal-stretch: 1; }
             Text { text: Ui.s-prog-right; color: Theme.ink; font-size: Theme.body; }
         }
         Bar { value: Ui.s-progress; accessible-label: Ui.s-prog-title; }

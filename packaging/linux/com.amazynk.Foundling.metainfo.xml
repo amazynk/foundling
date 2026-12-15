@@ -29,7 +29,8 @@
     <ul>
       <li>Find files that were deleted, or lost when a card or stick was formatted</li>
       <li>Read FAT, exFAT, NTFS, ext4, Btrfs, XFS, Mac (HFS+ and APFS) drives, and find files by their content when the folders are gone</li>
-      <li>Protect the drive while it searches, and copy a failing drive once before working on the copy</li>
+      <li>Start with Downloads or another folder and preview matches before connecting a second drive</li>
+      <li>Protect other drives during a search and work from a copy of a failing drive</li>
       <li>Show photo previews, so you can choose what to save</li>
       <li>Open BitLocker and LUKS encrypted drives when you have the key</li>
     </ul>
@@ -105,6 +106,11 @@
   </provides>
 
   <releases>
+    <release version="0.2.0" type="stable" date="2026-12-15">
+      <description>
+        <p>Search this computer for deleted files. The running system can still overwrite data. Save recovered files to a separate drive.</p>
+      </description>
+    </release>
     <release version="0.1.0" type="stable" date="2026-12-14"/>
   </releases>
 </component>

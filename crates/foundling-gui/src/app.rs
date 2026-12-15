@@ -128,6 +128,7 @@ pub struct Controller {
     lightbox_pending: Cell<Option<ItemId>>,
     last_taskbar: Cell<Option<(bool, u8)>>,
     last_title: RefCell<String>,
+    location_request: Cell<u64>,
     elevating: Cell<bool>,
     repair_gen: Cell<u64>,
     last_normal_geom: Cell<Option<WindowGeom>>,
@@ -172,6 +173,7 @@ impl Controller {
             lightbox_pending: Cell::new(None),
             last_taskbar: Cell::new(None),
             last_title: RefCell::new(String::from("Foundling")),
+            location_request: Cell::new(0),
             elevating: Cell::new(false),
             repair_gen: Cell::new(0),
             last_normal_geom: Cell::new(None),
@@ -682,7 +684,7 @@ impl Controller {
                     update::set_wanted(&app, arg != 0);
                     return;
                 }
-                "save-log" => {
+                "save-log" if !runlog::get().memory_only() => {
                     helplog::save(self.ui.clone(), |t| with_controller(|c| c.toast(t)));
                     return;
                 }
@@ -726,6 +728,60 @@ impl Controller {
                         })
                     });
                 }
+                "choose-location" => {
+                    drop(s);
+                    self.locate(a, None);
+                    return;
+                }
+                "choose-folder" => {
+                    drop(s);
+                    if self.demo {
+                        self.locate(0, None);
+                    } else {
+                        self.pick_folder(
+                            tr("Where were the files?"),
+                            |app| app.global::<Ui<'_>>().set_folder_typing(true),
+                            |c, path| c.locate(4, Some(path)),
+                        );
+                    }
+                    return;
+                }
+                "typed-folder" => {
+                    drop(s);
+                    if let Some(app) = self.ui.upgrade() {
+                        let path = app.global::<Ui<'_>>().get_folder_path();
+                        self.locate(4, Some(PathBuf::from(path.trim())));
+                    }
+                    return;
+                }
+                "open-trash" => {
+                    if !self.demo {
+                        if cfg!(target_os = "macos") {
+                            std::thread::spawn(|| {
+                                let _ = foundling_sys::command("osascript")
+                                    .args(["-e", r#"tell application "Finder" to open trash"#])
+                                    .status();
+                            });
+                        } else {
+                            open_external(if cfg!(windows) { "shell:RecycleBinFolder" } else { "trash:///" });
+                        }
+                    }
+                }
+                "live-confirm" if s.live_plan() => s.live_confirmed = !s.live_confirmed,
+                "show-all-folders" => fx = s.show_all_folders(),
+                "return-to-folder" => fx = s.return_to_folder(),
+                "back-to-results" => {
+                    s.deep = false;
+                    if s.search.error.is_some() {
+                        s.screen = Screen::Search;
+                    } else {
+                        fx = s.see_results();
+                    }
+                }
+                "search-deeper" if s.can_search_deeper() => {
+                    s.deep = true;
+                    fx = s.continue_to_plan();
+                }
                 "pick-drive" => s.pick_drive(a),
                 "to-plan" => fx = s.continue_to_plan(),
                 "goto" => {
@@ -755,7 +811,7 @@ impl Controller {
                     self.start();
                     return;
                 }
-                "search-unprotected" => {
+                "search-unprotected" if !s.live_plan() => {
                     let privileged = s.privileged;
                     fx = s.begin_search(privileged);
                     self.reset_thumbs();
@@ -1160,7 +1216,57 @@ impl Controller {
     }
 
     /// "Start": get admin rights when needed, then start the search.
+    fn locate(&self, index: usize, path: Option<PathBuf>) {
+        let request = self.location_request.get().wrapping_add(1);
+        self.location_request.set(request);
+        {
+            let mut s = self.state.borrow_mut();
+            if !s.can_search_computer() || s.screen != Screen::Drive {
+                return;
+            }
+            s.locating = true;
+            s.folder = None;
+            s.drive = None;
+        }
+        self.render();
+        let demo = self.demo;
+        std::thread::spawn(move || {
+            let resolved = if demo {
+                demo::drives().into_iter().find(|d| d.system).and_then(|d| {
+                    let name = *crate::location::NAMES.get(index)?;
+                    Some((d.id, crate::location::Folder::new(name.into(), index, &format!("Users/Alex/{name}"))))
+                })
+            } else {
+                crate::location::resolve(index, path)
+            };
+            let _ = slint::invoke_from_event_loop(move || {
+                with_controller(|c| {
+                    let mut s = c.state.borrow_mut();
+                    if request != c.location_request.get() || !s.locating {
+                        return;
+                    }
+                    s.locating = false;
+                    let failed =
+                        s.screen == Screen::Drive && !resolved.is_some_and(|(id, folder)| s.pick_folder(&id, folder));
+                    drop(s);
+                    if failed {
+                        c.toast(tr("Couldn't find the drive for this folder. Choose a local folder or select a drive below.").into());
+                    } else if let Some(app) = c.ui.upgrade() {
+                        app.global::<Ui<'_>>().set_folder_typing(false);
+                    }
+                    c.render();
+                })
+            });
+        });
+    }
+
     fn start(self: &Rc<Self>) {
+        {
+            let s = self.state.borrow();
+            if s.drive_info().is_some_and(|d| d.system) && !(s.live_plan() && s.live_confirmed) {
+                return;
+            }
+        }
         if !self.state.borrow().needs_elevation() {
             let privileged = self.state.borrow().privileged;
             self.reset_thumbs();
@@ -1901,6 +2007,25 @@ impl Controller {
     }
 
     fn write_report_to(&self, dest: &std::path::Path) {
+        let s = self.state.borrow();
+        let resolved;
+        let dest = if s.search.system {
+            let parent = dest.parent().and_then(|p| p.canonicalize().ok());
+            let Some((parent, name)) = parent.zip(dest.file_name()).filter(|(path, _)| {
+                s.drive
+                    .as_ref()
+                    .is_some_and(|d| foundling_sys::same_device(&d.0, path) == foundling_sys::SameDevice::No)
+            }) else {
+                drop(s);
+                self.toast(tr("Save to another drive").into());
+                return;
+            };
+            resolved = parent.join(name);
+            resolved.as_path()
+        } else {
+            dest
+        };
+        drop(s);
         let fmt = crate::report::Format::from_path(dest);
         let built = crate::report::build(&self.state.borrow(), fmt);
         match built {
@@ -2179,6 +2304,15 @@ impl Controller {
         let ui = app.global::<Ui<'_>>();
         let s = self.state.borrow();
         let m = &self.models;
+        let system = s.search.system || s.drive_info().is_some_and(|d| d.system);
+        runlog::get().set_source(if system {
+            Some(true)
+        } else if s.screen.step() >= Screen::Plan.step() && s.drive_info().is_some() {
+            Some(false)
+        } else {
+            None
+        });
+        ui.set_system_selected(system);
         self.sync_awake(&s);
         self.sync_progress_chrome(&app, &ui, &s);
 
@@ -2224,11 +2358,22 @@ impl Controller {
 
         // Drive
         sync(&m.drives, view::drive_rows(&s));
-        ui.set_no_pickable(s.drives.iter().all(|d| d.system));
-        ui.set_drive_picked(s.drive_info().is_some_and(|d| !d.system));
+        let computer = s.can_search_computer();
+        ui.set_can_search_computer(computer);
+        ui.set_locating(s.locating);
+        ui.set_folder_label(s.folder.as_ref().map_or("", |f| &f.label).into());
+        ui.set_folder_index(s.folder.as_ref().map_or(-1, |f| f.shortcut as i32));
+        ui.set_other_files(!s.other_items.is_empty());
+        ui.set_showing_all(s.showing_all);
+        ui.set_live_plan(s.live_plan());
+        ui.set_live_confirmed(s.live_confirmed);
+        ui.set_search_system(s.search.system);
+        ui.set_deep(s.deep);
+        ui.set_no_pickable(s.drives.iter().all(|d| d.system && !computer));
+        ui.set_drive_picked(!s.locating && s.drive_info().is_some_and(|d| !d.system || computer));
         ui.set_system_why(view::system_why(&s).into());
         let pv = view::phone_view(&s);
-        let nothing_to_pick = !s.drives.is_empty() && s.drives.iter().all(|d| d.system);
+        let nothing_to_pick = !computer && !s.drives.is_empty() && s.drives.iter().all(|d| d.system);
         ui.set_phone_title(pv.title.into());
         sync(&m.phone_steps, pv.steps.iter().map(SharedString::from).collect());
         ui.set_phone_likely(pv.open || nothing_to_pick);
@@ -2297,7 +2442,9 @@ impl Controller {
         ui.set_s_gone_title(v.gone_title.into());
         ui.set_s_gone_text(v.gone_text.into());
         ui.set_s_finished(v.finished);
+        ui.set_s_needs_access(matches!(s.search.error, Some(foundling_api::Message::NeedsAdminToRead)));
         ui.set_s_error(s.search.error.as_ref().map(render).unwrap_or_default().into());
+        ui.set_s_offer_deep(s.can_search_deeper());
         let tb = view::trouble_banner(&s);
         ui.set_s_trouble_show(tb.show);
         ui.set_s_trouble_bad(tb.bad);
@@ -2313,7 +2460,22 @@ impl Controller {
         ui.set_e_hint(view::erased_hint(&s).into());
 
         // Results
-        let (title, sub) = crate::results::summary(&s.items, &s.matters_kinds());
+        let matters = if s.folder.is_some() || s.search.system { vec![] } else { s.matters_kinds() };
+        let (title, mut sub) = if s.folder.is_some() && s.items.is_empty() {
+            (
+                tr("No matches in this folder").into(),
+                if !s.other_items.is_empty() {
+                    tr("Foundling found files in other folders. You can check those too.").into()
+                } else {
+                    tr("Check the trash and any backups. Some drives erase deleted files automatically.").into()
+                },
+            )
+        } else {
+            crate::results::summary(&s.items, &matters, s.hide_tiny)
+        };
+        if let Some(note) = view::folder_note(&s) {
+            sub = note;
+        }
         ui.set_r_title(title.into());
         ui.set_r_sub(sub.into());
         sync(&m.tabs, view::tabs(&s));

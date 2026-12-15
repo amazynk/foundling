@@ -4,7 +4,7 @@
 ; foundling-gui, foundling-helper and foundling-cli, and after signing the
 ; programs; packaging/windows/build.ps1 does all of it):
 ;
-;   iscc /DAppVersion=0.1.0 /DArch=x64 /DBinDir=..\..\target\release packaging\windows\foundling.iss
+;   iscc /DAppVersion=0.2.0 /DArch=x64 /DBinDir=..\..\target\release packaging\windows\foundling.iss
 ;
 ; Output: target\installer\Foundling-<version>-windows-<arch>-setup.exe
 ;
@@ -30,7 +30,7 @@
 ; starts foundling.com.
 
 #ifndef AppVersion
-  #error Pass the version: iscc /DAppVersion=0.1.0 ...
+  #error Pass the version: iscc /DAppVersion=0.2.0 ...
 #endif
 #ifndef Arch
   #define Arch "x64"

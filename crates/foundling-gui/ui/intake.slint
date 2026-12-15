@@ -303,7 +303,7 @@ export component HappenedScreen inherits VerticalLayout {
     property <string> explain: q == 0 ? @tr("Your answer helps Foundling decide where to look first. The scan hasn’t started yet.")
         : q == 1 ? @tr("New files can land exactly where the lost ones were, so this changes how Foundling searches.")
         : q == 2 ? @tr("Roughly is fine. It helps judge the chances, more so if you're not sure what was saved since.")
-        : @tr("Pick any. Foundling searches for these and selects them for saving. Not sure? Pick Everything.");
+        : @tr("Pick any. Foundling looks for these file types first. Not sure? Pick Everything.");
 
     keys := FocusScope {
         focus-on-click: false;
@@ -506,21 +506,100 @@ export component DriveCard inherits Rectangle {
     }
 }
 
+component Location inherits Rectangle {
+    in property <int> index;
+    in property <string> name;
+    in property <image> icon;
+    property <bool> selected: Ui.folder-index == index;
+    min-height: 48px;
+    horizontal-stretch: 1;
+    border-radius: Theme.radius;
+    border-width: selected ? 2px : 1px;
+    border-color: selected || click.hover ? Theme.accent : Theme.line;
+    background: selected ? Theme.accent-soft : click.hover ? Theme.surface : Theme.window;
+    accessible-role: radio-button;
+    accessible-label: name;
+    accessible-checkable: true;
+    accessible-checked: selected;
+    accessible-action-default => { Ui.act("choose-location", index); }
+    HorizontalLayout {
+        padding: 12px;
+        spacing: 10px;
+        Image { source: root.icon; width: 22px; height: 22px; colorize: Theme.accent; }
+        Text { text: root.name; color: Theme.ink; font-size: Theme.body; font-weight: 600; vertical-alignment: center; wrap: word-wrap; horizontal-stretch: 1; }
+        if selected: Image { source: @image-url("icons/check.svg"); width: 20px; height: 20px; colorize: Theme.accent; }
+    }
+    click := Clickable { clicked => { Ui.act("choose-location", index); } }
+}
+
 export component DriveScreen inherits VerticalLayout {
+    property <bool> single-drive: Ui.can-search-computer && Ui.drives.length == 1 && Ui.drives[0].system;
+    property <bool> other-locations;
     Page {
     Header {
-        title: Ui.image-only-mode ? @tr("Which drive do you want to copy?") : @tr("Which drive were the files on?");
-        text: Ui.image-only-mode
+        title: Ui.can-search-computer ? @tr("Where were the files?") : Ui.image-only-mode ? @tr("Which drive do you want to copy?") : @tr("Which drive were the files on?");
+        text: Ui.can-search-computer ? @tr("Pick a folder to see its matches first, or choose a whole drive.") : Ui.image-only-mode
             ? @tr("Foundling will read it once into a disk image file on another drive, without changing the original.")
             : @tr("Plug it in if you haven't yet. It shows up here by itself.");
     }
+    if Ui.can-search-computer: VerticalLayout {
+        spacing: 10px;
+        VerticalLayout {
+            spacing: 10px;
+            accessible-role: radio-group;
+            accessible-label: @tr("Where were the files?");
+            HorizontalLayout {
+                spacing: 10px;
+                Location { name: @tr("Downloads"); index: 0; icon: @image-url("icons/download.svg"); }
+                Location { name: @tr("Desktop"); index: 1; icon: @image-url("icons/internal.svg"); }
+            }
+            HorizontalLayout {
+                spacing: 10px;
+                Location { name: @tr("Documents"); index: 2; icon: @image-url("icons/document.svg"); }
+                Location { name: @tr("Pictures"); index: 3; icon: @image-url("icons/photo.svg"); }
+            }
+        }
+        HorizontalLayout {
+            spacing: 16px;
+            Btn { text: @tr("Choose a folder…"); compact: true; clicked => { Ui.act("choose-folder", 0); } }
+            Rectangle { horizontal-stretch: 1; }
+            Link { text: Ui.is-windows ? @tr("Open Recycle Bin") : @tr("Open Trash"); clicked => { Ui.act("open-trash", 0); } }
+        }
+        if Ui.locating: Hint { text: @tr("Finding the drive for this folder…"); }
+        if Ui.folder-index >= 4: Label { text: Ui.folder-label; color: Theme.accent; font-weight: 700; }
+        if Ui.folder-typing: HorizontalLayout {
+            spacing: 10px;
+            Rectangle {
+                horizontal-stretch: 1;
+                height: 36px;
+                border-radius: 8px;
+                border-width: folder-field.has-focus ? 2px : 1px;
+                border-color: folder-field.has-focus ? Theme.accent : Theme.line;
+                background: Theme.surface;
+                folder-field := TextInput {
+                    x: 10px;
+                    width: parent.width - 20px;
+                    height: parent.height;
+                    vertical-alignment: center;
+                    single-line: true;
+                    text <=> Ui.folder-path;
+                    color: Theme.ink;
+                    accessible-label: @tr("Folder path");
+                    accessible-role: text-input;
+                    accepted => { Ui.act("typed-folder", 0); }
+                }
+            }
+            Btn { text: @tr("Use this folder"); compact: true; enabled: Ui.folder-path != ""; clicked => { Ui.act("typed-folder", 0); } }
+        }
+    }
+    if Ui.can-search-computer: Label { text: @tr("Or choose a drive"); font-weight: 700; }
     VerticalLayout {
         spacing: 10px;
         accessible-role: radio-group;
         accessible-label: @tr("Drives");
         for d[i] in Ui.drives: VerticalLayout {
-            if !d.system: DriveCard {
-                name: d.name;
+            if !d.system || Ui.can-search-computer: DriveCard {
+                name: d.system ? @tr("This computer") : d.name;
                 detail: d.detail;
                 icon: d.icon;
                 tag: d.tag;
@@ -531,7 +610,7 @@ export component DriveScreen inherits VerticalLayout {
                 selected: d.selected;
                 clicked => { Ui.act("pick-drive", i); }
             }
-            if d.system: Rectangle {
+            if d.system && !Ui.can-search-computer: Rectangle {
                 border-radius: Theme.radius;
                 border-width: 1px;
                 border-color: Theme.line;
@@ -576,8 +655,15 @@ export component DriveScreen inherits VerticalLayout {
             }
         }
     }
+    if root.single-drive: HorizontalLayout {
+        alignment: start;
+        Link {
+            text: root.other-locations ? @tr("Fewer options") : @tr("More options");
+            clicked => { root.other-locations = !root.other-locations; }
+        }
+    }
     // A disk image, a NAS image folder, or a virtual machine's disk.
-    if !Ui.image-only-mode: VerticalLayout {
+    if !Ui.image-only-mode && (!root.single-drive || root.other-locations): VerticalLayout {
         spacing: 8px;
         HorizontalLayout {
             spacing: 12px;
@@ -649,8 +735,8 @@ export component DriveScreen inherits VerticalLayout {
             }
         }
     }
-    // Phones: why they aren't listed, and what to do instead.
-    Rectangle {
+    // Keep a connected phone visible even when other locations are folded.
+    if !root.single-drive || root.other-locations || Ui.phone-likely || Ui.phone-detected: Rectangle {
         border-radius: Theme.radius;
         border-width: 1px;
         border-color: Ui.phone-detected ? Theme.accent : Theme.line;
@@ -731,7 +817,7 @@ export component PlanScreen inherits VerticalLayout {
     Page {
     Header {
         eyebrow: Ui.plan-eyebrow;
-        title: @tr("Here's the plan");
+        title: Ui.live-plan ? (Ui.deep ? @tr("Deeper search") : @tr("Quick search")) : @tr("Here's the plan");
     }
     if !Ui.plan-ready && Ui.plan-error == "": Banner {
         HorizontalLayout {
@@ -750,7 +836,43 @@ export component PlanScreen inherits VerticalLayout {
             }
         }
     }
-    if Ui.plan-ready: Rectangle {
+    if Ui.live-plan: VerticalLayout {
+        spacing: 14px;
+        Banner {
+            kind: 1;
+            VerticalLayout {
+                padding: 16px;
+                spacing: 5px;
+                Label { text: @tr("Your computer is using this drive"); font-weight: 700; }
+                Label { text: @tr("New data can overwrite deleted files. Close other apps and avoid downloads. For the best chance, shut down and search from another computer."); }
+            }
+        }
+        StepItem {
+            number: 1;
+            title: @tr("Search this computer");
+            body: Ui.deep ? @tr("Foundling will also look for files by their contents. This takes longer. Files may have lost their names and folders.")
+                : @tr("Foundling will check the drive for records of deleted files. Some drives erase files automatically.");
+        }
+        StepItem {
+            number: 2;
+            title: @tr("Preview what turns up");
+            body: Ui.folder-label != "" ? @tr("Matches from {} and its subfolders appear first. You can also see files from other locations.", Ui.folder-label) : @tr("Look through the results and choose the files you want to keep.");
+        }
+        StepItem {
+            number: 3;
+            title: @tr("Save to another drive");
+            body: @tr("You only need a second drive when you save. A USB stick with enough space will do.");
+        }
+        if Ui.deep: Hint { text: @tr("Starting a new search replaces these results. Save any files you need first."); }
+        if Ui.is-macos: Hint { text: @tr("Encryption on newer Macs can hide deleted files. Check Time Machine too."); }
+        Check {
+            text: @tr("I understand that my computer can still overwrite deleted files during the search.");
+            multiline: true;
+            checked: Ui.live-confirmed;
+            toggled => { Ui.act("live-confirm", 0); }
+        }
+    }
+    if Ui.plan-ready && !Ui.live-plan: Rectangle {
         border-radius: 12px;
         background: Theme.surface;
         accessible-role: groupbox;
@@ -785,7 +907,7 @@ export component PlanScreen inherits VerticalLayout {
             if Ui.plan-health-advice != "": Label { text: Ui.plan-health-advice; font-size: Theme.small; font-weight: 700; }
         }
     }
-    if Ui.plan-ready: VerticalLayout {
+    if Ui.plan-ready && !Ui.live-plan: VerticalLayout {
         accessible-role: list;
         for s in Ui.plan-steps: StepItem {
             number: s.number;
@@ -898,7 +1020,7 @@ export component PlanScreen inherits VerticalLayout {
             }
         }
     }
-    if Ui.plan-ready && !Ui.plan-proceed: Banner {
+    if Ui.plan-ready && !Ui.plan-proceed && !Ui.live-plan: Banner {
         kind: 1;
         HorizontalLayout {
             padding: 14px;
@@ -928,15 +1050,15 @@ export component PlanScreen inherits VerticalLayout {
             }
         }
     }
-    if Ui.plan-ready: Hint { text: Ui.plan-estimate; }
+    if Ui.plan-ready && !Ui.live-plan: Hint { text: Ui.plan-estimate; }
     }
     ActionBar {
-        Btn { text: @tr("Back"); kind: 0; clicked => { Ui.act("goto", 1); } }
+        Btn { text: @tr("Back"); kind: 0; clicked => { Ui.act(Ui.deep && Ui.search-system ? "back-to-results" : "goto", 1); } }
         Btn {
-            text: Ui.image-only-mode ? @tr("Start copy") : @tr("Start");
+            text: Ui.live-plan ? @tr("Search now") : Ui.image-only-mode ? @tr("Start copy") : @tr("Start");
             kind: 2;
             shield: Ui.need-admin;
-            enabled: Ui.plan-ready && Ui.plan-proceed && (!Ui.image-only-mode || (Ui.copy-first && Ui.copy-possible));
+            enabled: Ui.live-plan ? Ui.live-confirmed : Ui.plan-ready && Ui.plan-proceed && (!Ui.image-only-mode || (Ui.copy-first && Ui.copy-possible));
             clicked => { Ui.act("start", 0); }
         }
     }

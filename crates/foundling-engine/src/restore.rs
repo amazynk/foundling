@@ -37,6 +37,48 @@ pub enum RecoverError {
     OutputDir(PathBuf, io::Error),
 }
 
+/// Check an existing child before descending into a reused recovery tree.
+/// The metadata must come from symlink_metadata, so it describes the link
+/// itself. A mount point can also change the physical destination.
+pub fn plain_subdirectory(parent: &Path, child: &fs::Metadata) -> io::Result<bool> {
+    if !child.is_dir() || child.is_symlink() {
+        return Ok(false);
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if child.dev() != parent.metadata()?.dev() {
+            return Ok(false);
+        }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+        if child.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            return Ok(false);
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = parent;
+    Ok(true)
+}
+
+fn descend(dest: &mut PathBuf, name: &str) -> io::Result<()> {
+    let child = dest.join(name);
+    match fs::create_dir(&child) {
+        Ok(()) => {}
+        Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+            if !plain_subdirectory(dest, &child.symlink_metadata()?)? {
+                return Err(io::ErrorKind::PermissionDenied.into());
+            }
+        }
+        Err(e) => return Err(e),
+    }
+    *dest = child;
+    Ok(())
+}
+
 /// Restore `ids` (files; folders are recreated as needed) under `out_dir`,
 /// keeping their original folder structure.
 ///
@@ -81,10 +123,7 @@ pub fn recover_to_dir(
         }
         let parts = listing.path(e.id);
         let (name, dirs) = parts.split_last().unwrap_or((&"unnamed", &[]));
-        for d in dirs {
-            dest.push(notes.sanitized(d));
-        }
-        if let Err(err) = fs::create_dir_all(&dest) {
+        if let Err(err) = dirs.iter().try_for_each(|d| descend(&mut dest, &notes.sanitized(d))) {
             log::warn!("restore: couldn't make a folder to save into: {err} ({:?})", err.kind());
             log::debug!("restore: couldn't make the folder {dest:?}: {err}");
             notes.not_saved.note("", "folder not created", String::new);
@@ -342,6 +381,15 @@ mod tests {
         assert_eq!((r1.files_written, r2.files_written), (1, 1));
         assert_eq!(fs::read(out.path().join("DCIM/IMG_0001.JPG"))?, data);
         assert_eq!(fs::read(out.path().join("DCIM/IMG_0001 (2).JPG"))?, data);
+        #[cfg(unix)]
+        {
+            let elsewhere = tempfile::tempdir()?;
+            let reused = tempfile::tempdir()?;
+            std::os::unix::fs::symlink(elsewhere.path(), reused.path().join("DCIM"))?;
+            let refused = recover_to_dir(&**vol.source(), &listing, &ids, reused.path(), &mut |_| {})?;
+            assert_eq!((refused.files_written, refused.failed.len()), (0, 1));
+            assert!(elsewhere.path().read_dir()?.next().is_none());
+        }
         let mtime = fs::metadata(out.path().join("DCIM/IMG_0001.JPG"))?.modified()?;
         let expected = SystemTime::UNIX_EPOCH + Duration::from_secs(19_875 * 86_400 + 12 * 3600 + 30 * 60 + 10);
         assert_eq!(mtime, expected);

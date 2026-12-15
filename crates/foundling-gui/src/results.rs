@@ -310,8 +310,8 @@ pub fn preselect(it: &FoundItem, matters: &[FileKind]) -> bool {
 }
 
 /// The headline and sentence above the results.
-pub fn summary(items: &[FoundItem], matters: &[FileKind]) -> (String, String) {
-    let real: Vec<&FoundItem> = items.iter().filter(|i| !i.tiny).collect();
+pub fn summary(items: &[FoundItem], matters: &[FileKind], hide_tiny: bool) -> (String, String) {
+    let real: Vec<&FoundItem> = items.iter().filter(|i| !hide_tiny || !i.tiny).collect();
     let in_folder = real.iter().filter(|i| i.folder.is_some()).count();
     let guessed = real.iter().filter(|i| i.folder.is_some() && i.name_guessed).count();
     let named = in_folder - guessed;
@@ -479,6 +479,7 @@ mod tests {
 
     fn item(id: u32, kind: FileKind, folder: Option<&str>, date: Option<&str>, tiny: bool) -> FoundItem {
         FoundItem {
+            volume_offset: None,
             id: ItemId(id),
             kind,
             name: format!("f{id}"),
@@ -636,14 +637,14 @@ mod tests {
 
     #[test]
     fn summary_wording() {
-        let (t, s) = summary(&sample(), &[FileKind::Photo]);
+        let (t, s) = summary(&sample(), &[FileKind::Photo], true);
         assert_eq!(t, "We found 5 files");
         assert_eq!(
             s,
             "4 still have their names and folders. 1 was found by content, so its name is lost. \
              Photos are already selected, since you said those matter most."
         );
-        let (t, _) = summary(&[], &[]);
+        let (t, _) = summary(&[], &[], true);
         assert_eq!(t, "We didn't find any files");
     }
 
@@ -696,7 +697,7 @@ mod tests {
 
         let mut items = sample();
         items[0].name_guessed = true;
-        let (_, s) = summary(&items, &[]);
+        let (_, s) = summary(&items, &[], true);
         assert!(s.starts_with("3 still have their names and folders. 1 has a name Foundling matched"), "{s}");
 
         let de = crate::tr::languages().iter().find(|l| l.code == "de").unwrap();

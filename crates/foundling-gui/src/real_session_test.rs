@@ -210,3 +210,102 @@ fn a_card_image_from_first_question_to_saved_files() {
         std::fs::write(keep, &text).unwrap();
     }
 }
+
+#[test]
+fn deleted_downloads_are_distinguished_from_files_elsewhere_on_the_same_volume() {
+    use foundling_testkit::samples::{bmff_movie, pdf};
+    let dir = tempfile::tempdir().unwrap();
+    let mut img = ExfatImage::format(32 << 20, 32 * 1024, "LAPTOP");
+    let users = img.mkdir(img.root(), "Users", 1);
+    let home = img.mkdir(users, "Alex", 1);
+    let downloads = img.mkdir(home, "Downloads", 1);
+    let travel = img.mkdir(downloads, "Travel", 1);
+    let docs = img.mkdir(home, "Documents", 1);
+    let files = [
+        img.add_file(downloads, "Photo.jpg", &jpeg(1, 800, 600, None), Layout::Contiguous),
+        img.add_file(downloads, "Ticket.pdf", &pdf(2, 65536), Layout::Contiguous),
+        img.add_file(travel, "Trip.mp4", &bmff_movie(3, b"isom", 524288), Layout::Contiguous),
+        img.add_file(docs, "Letter.pdf", &pdf(4, 65536), Layout::Contiguous),
+    ];
+    for file in files {
+        img.delete(file);
+    }
+    let image = dir.path().join("downloads.img");
+    let original = img.into_mbr_disk(1 << 20);
+    std::fs::write(&image, &original).unwrap();
+    let c = foundling_session::in_process();
+    let mut s = AppState::new();
+    let mut thumbs = Vec::new();
+    c.commands.send(Command::Hello { version: PROTOCOL_VERSION }).unwrap();
+    s.choose_what(0);
+    s.choose_used_since(0);
+    s.choose_when(0);
+    s.continue_to_drive();
+    let id = DriveId(image.clone());
+    s.drives.push(DriveInfo {
+        id: id.clone(),
+        name: "Laptop image".into(),
+        kind: DriveKind::Image,
+        size: original.len() as u64,
+        labels: vec![],
+        file_systems: vec![],
+        system: false,
+        in_use: false,
+        group: None,
+    });
+    assert!(s.pick_folder(&id, crate::location::Folder::new("Downloads".into(), 0, "Users/Alex/Downloads")));
+    run(&c, s.continue_to_plan());
+    pump(&mut s, &c, &mut thumbs, "Plan", |s, _| s.plan.is_some() || s.plan_error.is_some());
+    assert_eq!(s.plan_error, None);
+    run(&c, s.begin_search(false));
+    pump(&mut s, &c, &mut thumbs, "Finished", |s, _| s.search.finished.is_some() || s.search.error.is_some());
+    assert_eq!(s.search.error, None);
+    assert_eq!(s.items.len(), 3, "{:?}", s.items);
+    for (kind, name) in
+        [(FileKind::Photo, "Photo.jpg"), (FileKind::Document, "Ticket.pdf"), (FileKind::Video, "Trip.mp4")]
+    {
+        assert!(s.items.iter().any(|i| i.kind == kind && i.name == name));
+    }
+    assert!(s.selection.is_empty());
+    s.see_results();
+    let photo = s.items.iter().find(|i| i.kind == FileKind::Photo).unwrap().id;
+    c.commands.send(Command::Thumbnail { item: photo, max_side: 128 }).unwrap();
+    pump(&mut s, &c, &mut thumbs, "Downloads preview", |_, t| t.iter().any(|t| t.item == photo));
+    assert!(thumbs.iter().any(|t| t.item == photo && thumbs::valid(t)));
+    s.show_all_folders();
+    assert!(s.items.iter().any(|i| i.name == "Letter.pdf"));
+    s.return_to_folder();
+    assert_eq!(s.items.len(), 3);
+    for id in s.items.iter().map(|i| i.id).collect::<Vec<_>>() {
+        s.toggle_item(id);
+    }
+    let out = dir.path().join("recovered");
+    std::fs::create_dir(&out).unwrap();
+    run(&c, s.go_to_save());
+    pump(&mut s, &c, &mut thumbs, "Targets", |s, _| !s.targets.is_empty());
+    s.targets = vec![SaveTarget {
+        path: out,
+        name: "Test".into(),
+        kind: DriveKind::ExternalHdd,
+        free: 1 << 40,
+        drive: None,
+        home: false,
+    }];
+    s.pick_target(0);
+    run(&c, s.start_save());
+    pump(&mut s, &c, &mut thumbs, "Saved", |s, _| s.screen == Screen::Done || s.error.is_some());
+    assert_eq!(s.error, None);
+    let saved = s.save.result.as_ref().unwrap();
+    assert_eq!(saved.saved, 3);
+    assert!(saved.failed.is_empty());
+    let downloads = saved.folder.join("Users/Alex/Downloads");
+    for (path, expected) in [
+        ("Photo.jpg", jpeg(1, 800, 600, None)),
+        ("Ticket.pdf", pdf(2, 65536)),
+        ("Travel/Trip.mp4", bmff_movie(3, b"isom", 524288)),
+    ] {
+        assert!(std::fs::read(downloads.join(path)).unwrap() == expected, "{path} bytes changed");
+    }
+    assert!(!saved.folder.join("Users/Alex/Documents/Letter.pdf").exists());
+    assert_eq!(std::fs::read(image).unwrap().as_slice(), original.as_slice());
+}

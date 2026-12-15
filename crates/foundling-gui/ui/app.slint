@@ -460,7 +460,7 @@ export component AppWindow inherits Window {
                             Ui.act("log-copied", 0);
                         }
                     }
-                    Btn { in-sheet: true; text: @tr("Save log…"); compact: true; clicked => { Ui.act("save-log", 0); } }
+                    if !Ui.system-selected: Btn { in-sheet: true; text: @tr("Save log…"); compact: true; clicked => { Ui.act("save-log", 0); } }
                     Btn { in-sheet: true; text: @tr("Close"); kind: 2; compact: true; clicked => { Ui.act("close-overlay", 0); } }
                 }
             }
@@ -469,14 +469,14 @@ export component AppWindow inherits Window {
                 x: (parent.width - self.width) / 2;
                 y: (parent.height - self.height) / 2;
                 title: @tr("Asking for permission…");
-                text: @tr("Your computer is showing its own password window. Foundling uses the permission only to lock the drive and read it. Nothing is written to it.");
+                text: Ui.live-plan ? @tr("Allow Foundling to read this drive in the permission window.") : @tr("Your computer is showing its own password window. Foundling uses the permission only to lock the drive and read it. Nothing is written to it.");
             }
             if Ui.overlay == 4: Sheet {
                 width: Ui.is-macos ? min(540px, parent.width - 32px) : min(460px, parent.width - 32px);
                 x: (parent.width - self.width) / 2;
                 y: (parent.height - self.height) / 2;
                 title: Ui.noadmin-title;
-                text: Ui.noadmin-text;
+                text: Ui.live-plan ? @tr("Foundling needs permission to read this drive. Go back and try again when you’re ready.") : Ui.noadmin-text;
                 if Ui.is-macos: Hint {
                     text: @tr("On a Mac, Foundling may also need Full Disk Access in System Settings → Privacy & Security before macOS lets it read a drive.");
                 }
@@ -485,7 +485,7 @@ export component AppWindow inherits Window {
                     alignment: end;
                     if Ui.is-macos: Btn { in-sheet: true; text: @tr("Open System Settings"); clicked => { Ui.act("open-privacy-settings", 0); } }
                     Btn { in-sheet: true; text: @tr("Go back"); clicked => { Ui.act("close-overlay", 0); } }
-                    Btn { in-sheet: true; text: @tr("Search anyway"); kind: 2; clicked => { Ui.act("search-unprotected", 0); } }
+                    if !Ui.live-plan: Btn { in-sheet: true; text: @tr("Search anyway"); kind: 2; clicked => { Ui.act("search-unprotected", 0); } }
                 }
             }
             if Ui.overlay == 5: Sheet {
@@ -607,6 +607,7 @@ export component AppWindow inherits Window {
                 title: @tr("About Foundling");
                 text: @tr("Version {}. Free software that helps you get deleted and lost files back, without ever writing to the drive you're recovering.", Ui.version);
                 Hint { text: @tr("You can use, share and change Foundling under the MIT License."); }
+                if Ui.system-selected: Hint { text: @tr("While this computer is selected, changes to settings last only until you quit."); }
                 Rectangle { height: 1px; background: Theme.line; }
                 HorizontalLayout {
                     spacing: 12px;

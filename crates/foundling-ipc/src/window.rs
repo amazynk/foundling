@@ -596,7 +596,7 @@ mod tests {
         connect_stdio(cmd, kind)
     }
 
-    const HELLO: &str = r#"{"event":"hello","version":12,"privileged":false}"#;
+    const HELLO: &str = r#"{"event":"hello","version":13,"privileged":false}"#;
 
     #[test]
     fn helper_is_looked_for_next_to_the_program_then_in_libexec() {
@@ -621,7 +621,7 @@ mod tests {
 
     #[test]
     fn handshake_and_crash_report() {
-        assert_eq!(PROTOCOL_VERSION, 12, "update HELLO above");
+        assert_eq!(PROTOCOL_VERSION, 13, "update HELLO above");
         // Answers hello, sends one event, then dies.
         let script = format!(
             r#"read l; case "$l" in *'"cmd":"hello"'*) ;; *) exit 9;; esac; echo '{HELLO}'; read l; echo '{{"event":"paused"}}'; exit 1"#

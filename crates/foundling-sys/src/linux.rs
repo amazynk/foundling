@@ -55,6 +55,7 @@ pub fn list_devices() -> Result<Vec<Device>, SysError> {
                 }
                 let dev = PathBuf::from("/dev").join(&pname);
                 partitions.push(DevicePartition {
+                    offset: read_u64(p.path().join("start")).and_then(|s| s.checked_mul(512)),
                     mount_points: mounts.iter().filter(|(d, _)| *d == dev).map(|(_, m)| m.clone()).collect(),
                     path: dev,
                     size_bytes: read_u64(p.path().join("size")).unwrap_or(0) * 512,
@@ -70,6 +71,7 @@ pub fn list_devices() -> Result<Vec<Device>, SysError> {
             partitions.insert(
                 0,
                 DevicePartition {
+                    offset: Some(0),
                     path: whole.clone(),
                     name: name.clone(),
                     size_bytes: sectors * 512,

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0 — 2026-12-15
+
+- Start with Downloads, Desktop, Documents, Pictures or another local folder.
+  Switch between that folder and all results without rescanning.
+- Search the drive your computer is running from after a warning and
+  confirmation. Check file records first, then try a deeper search by
+  content. The running system can still overwrite deleted data.
+- Preview matches before connecting a second drive. Files that have lost
+  their names and folders appear under **Found by content**.
+- Tell the difference between a search with no matches and one that could
+  not read any file records.
+- Check recovery folders for redirects and protect existing files when
+  exporting reports. Saving from the startup drive requires a confirmed
+  separate physical disk.
+- Update the desktop app and privileged helper together. They now use
+  protocol version 13.
+
 ## 0.1.0 — 2026-12-14
 
 First release of Foundling for Linux, macOS and Windows.

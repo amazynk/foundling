@@ -6,7 +6,7 @@
 #   packaging/linux/build-deb.sh [--check]
 #
 # Environment variables (optional):
-#   VERSION     Package version (default: 0.1.0 from Cargo.toml)
+#   VERSION     Package version (default: workspace version from Cargo.toml)
 #   ARCH        Debian architecture (default: dpkg --print-architecture, or amd64)
 #   TARGET_DIR  Cargo binary folder (default: target/release)
 #   OUT_DIR     Where the .deb is written (default: target/package)

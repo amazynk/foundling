@@ -1,9 +1,9 @@
-//! The log of this run: one file per run in the person's own log folder,
+//! The log of this run: an optional file in the person's own log folder,
 //! and the latest lines in memory for the "Get help" sheet.
 //!
 //! Only the window writes it, because it runs as the person: the helper
 //! (root) sends its lines here as `Event::Log`, and an in-process session
-//! logs straight into the same logger. Everything ends up in one file.
+//! logs straight into the same logger. Startup searches stay in memory.
 //!
 //! | System | Logs | Config | State |
 //! |---|---|---|---|
@@ -199,6 +199,8 @@ pub fn create_run_file(dir: &Path, now: SystemTime) -> std::io::Result<(PathBuf,
 
 #[derive(Debug, Default)]
 struct Inner {
+    memory_only: bool,
+    deferred: Option<PathBuf>,
     file: Option<File>,
     path: Option<PathBuf>,
     /// Why there is no file, if there isn't one.
@@ -256,7 +258,9 @@ impl RunLog {
         if component.starts_with("rfd") && level == LogLevel::Error {
             g.dialog_errors += 1;
         }
-        if let Some(f) = &mut g.file {
+        if !g.memory_only
+            && let Some(f) = &mut g.file
+        {
             // One write per line, unbuffered: a crash loses nothing.
             let mut buf = line.clone().into_bytes();
             buf.push(b'\n');
@@ -275,7 +279,41 @@ impl RunLog {
 
     /// The file, if there is one.
     pub fn path(&self) -> Option<PathBuf> {
-        self.inner().path.clone()
+        let g = self.inner();
+        if g.memory_only { None } else { g.path.clone() }
+    }
+
+    /// Wait until the source is known before creating or pruning log files.
+    /// A system search must never be flushed to a later run's disk log.
+    pub fn set_source(&self, system: Option<bool>) {
+        let mut g = self.inner();
+        g.memory_only = system == Some(true);
+        if system.is_none() {
+            return;
+        }
+        let Some(dir) = g.deferred.take() else {
+            return;
+        };
+        if g.memory_only {
+            return;
+        }
+        match create_run_file(&dir, SystemTime::now()) {
+            Ok((path, mut file, problems)) => {
+                for line in g.lines.iter().chain(&problems) {
+                    if let Err(e) = writeln!(file, "{line}") {
+                        g.file_error = Some(e.to_string());
+                        return;
+                    }
+                }
+                g.file = Some(file);
+                g.path = Some(path);
+            }
+            Err(e) => g.file_error = Some(e.to_string()),
+        }
+    }
+
+    pub fn memory_only(&self) -> bool {
+        self.inner().memory_only
     }
 
     /// Why there is no file.
@@ -355,10 +393,16 @@ pub fn from_helper(level: LogLevel, component: &str, message: &str) {
     get().add(level, &c, message);
 }
 
-/// Open this run's file, take over the `log` macros, and log panics.
+/// Start in memory, take over the `log` macros, and log panics.
 /// Call once, first thing.
 pub fn init() -> &'static RunLog {
-    init_in(log_dir())
+    let log = init_in(None);
+    let mut g = log.inner();
+    g.deferred = log_dir();
+    if g.deferred.is_some() {
+        g.file_error = None;
+    }
+    log
 }
 
 /// [`init`] with the log in `dir`.
@@ -427,6 +471,27 @@ mod tests {
         std::fs::write(logs.join("notes.txt"), "x").unwrap();
         prune(&logs, 1);
         assert!(logs.join("notes.txt").exists());
+    }
+
+    #[test]
+    fn deciding_or_using_the_startup_drive_never_creates_a_log() {
+        let dir = tempfile::tempdir().unwrap();
+        for system in [true, false] {
+            let log = RunLog::new(None, false);
+            log.inner().deferred = Some(dir.path().to_owned());
+            log.add(LogLevel::Info, "test", "before choosing");
+            log.set_source(None);
+            assert!(log.path().is_none());
+            log.set_source(Some(system));
+            log.add(LogLevel::Info, "test", "after choosing");
+            if system {
+                log.set_source(Some(false));
+                assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
+            } else {
+                let text = std::fs::read_to_string(log.path().unwrap()).unwrap();
+                assert!(text.contains("before choosing") && text.contains("after choosing"));
+            }
+        }
     }
 
     #[test]

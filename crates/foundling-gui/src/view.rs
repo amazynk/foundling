@@ -59,7 +59,7 @@ pub fn drive_rows(s: &AppState) -> Vec<DriveRow> {
                 tag: ss(if d.in_use && !d.system { tr("Open in the computer") } else { "" }),
                 tone: 0,
                 system: d.system,
-                selected: s.drive.as_ref() == Some(&d.id),
+                selected: s.folder.is_none() && s.drive.as_ref() == Some(&d.id),
                 health: ss(badge),
                 health_tone: badge_tone,
                 health_note: ss(match health {
@@ -346,6 +346,9 @@ pub fn system_why(s: &AppState) -> String {
 // ---------------------------------------------------------------- plan
 
 pub fn eyebrow(s: &AppState) -> String {
+    if let Some(f) = &s.folder {
+        return f.label.to_uppercase();
+    }
     s.drive_info()
         .map(|d| {
             if d.name.trim().is_empty() {
@@ -555,6 +558,21 @@ fn mark(o: StepOutcome) -> (&'static str, i32) {
     }
 }
 
+pub fn folder_note(s: &AppState) -> Option<String> {
+    if s.folder.is_none() || s.showing_all {
+        return None;
+    }
+    let count = s.items.iter().filter(|i| i.folder.is_none() && (!s.hide_tiny || !i.tiny)).count();
+    (count > 0).then(|| {
+        trn(
+            "{n} file was found by content. Its original folder is unknown.",
+            "{n} files were found by content. Their original folders are unknown.",
+            count,
+            &[],
+        )
+    })
+}
+
 pub fn search_view(s: &AppState) -> SearchView {
     let noun = s.drive_noun();
     let st = &s.search;
@@ -617,6 +635,27 @@ pub fn search_view(s: &AppState) -> SearchView {
         ),
     };
 
+    if st.error.is_some() {
+        v.head = tr("Search stopped").into();
+        v.sub.clear();
+    } else if st.system && st.finished.is_none() {
+        v.head = match st.phase {
+            Some(Phase::FileSystem) => tr("Looking for deleted files"),
+            Some(Phase::ContentSearch) => tr("Searching the free space by content"),
+            _ => tr("Checking the drive"),
+        }
+        .into();
+        v.sub = if let Some(note) = folder_note(s) {
+            note
+        } else if let Some(f) = &s.folder {
+            trf("Showing matches from {folder} and its subfolders first.", &[("folder", &f.label)])
+        } else {
+            tr("Files appear below as they are found. You can look through them once the search finishes, or stop early.").into()
+        };
+    }
+    if s.folder.is_some() && v.finished && found == 0 {
+        v.sub = tr("No matches in this folder").into();
+    }
     v.prot = st
         .protection
         .iter()
@@ -704,6 +743,9 @@ pub fn search_view(s: &AppState) -> SearchView {
         _ => {}
     }
 
+    if st.system && !v.finished && progress.is_none_or(|p| Some(p.phase) != st.phase || p.total == 0) {
+        v.show_progress = false;
+    }
     v.confirm_text = if s.image_only_mode {
         tr("Foundling will stop copying this drive. You can start again later to finish the copy.").into()
     } else {

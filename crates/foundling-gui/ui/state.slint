@@ -124,6 +124,19 @@ export global Ui {
 
     // Drive
     in property <[DriveRow]> drives;
+    in property <bool> can-search-computer;
+    in property <bool> locating;
+    in property <string> folder-label;
+    in property <int> folder-index: -1;
+    in-out property <bool> folder-typing;
+    in-out property <string> folder-path;
+    in property <bool> live-plan;
+    in property <bool> live-confirmed;
+    in property <bool> search-system;
+    in property <bool> system-selected;
+    in property <bool> other-files;
+    in property <bool> showing-all;
+    in property <bool> deep;
     in property <bool> drive-picked;
     // Nothing in the list can be searched (empty, or only the startup drive).
     in property <bool> no-pickable;
@@ -197,6 +210,8 @@ export global Ui {
     in property <string> s-gone-text;
     in property <bool> s-finished;
     in property <string> s-error;
+    in property <bool> s-offer-deep;
+    in property <bool> s-needs-access;
     in property <bool> s-trouble-show;
     in property <bool> s-trouble-bad;
     in property <string> s-trouble-title;

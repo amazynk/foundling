@@ -341,6 +341,7 @@ pub fn story(ssd: bool) -> Vec<Scripted> {
         let id = ItemId(out.len() as u32);
         out.push(Scripted {
             item: FoundItem {
+                volume_offset: None,
                 id,
                 kind,
                 name,
@@ -545,6 +546,7 @@ pub fn nas_story() -> Vec<Scripted> {
         let id = ItemId(out.len() as u32);
         out.push(Scripted {
             item: FoundItem {
+                volume_offset: None,
                 id,
                 kind,
                 name,
@@ -695,6 +697,7 @@ pub fn picture(kind: FileKind, seed: u32, max_side: u32) -> (u32, u32, Vec<u8>) 
 
 #[derive(Debug)]
 struct Job {
+    quick: bool,
     ssd: bool,
     script: Vec<Scripted>,
     /// Indexes into `script`, in the order the items turn up.
@@ -816,7 +819,10 @@ impl Demo {
         match c {
             Command::Hello { .. } => self.send(Event::Hello { version: PROTOCOL_VERSION, privileged: self.privileged }),
             Command::ListDrives => {
-                let all = drives();
+                let mut all = drives();
+                if std::env::var_os("FOUNDLING_DEMO_LAPTOP").is_some_and(|v| v != "0") {
+                    all.retain(|d| d.system);
+                }
                 for d in &all {
                     self.send(Event::Health(health(&d.id)));
                 }
@@ -849,7 +855,8 @@ impl Demo {
                 }
                 None => self.send(Event::Error { message: Message::DriveGone }),
             },
-            Command::Start(s) => self.start(s),
+            Command::Start(s) => self.start(s, None),
+            Command::StartSystem { drive, answers, deep } => self.start(StartScan::system(drive, answers), Some(deep)),
             Command::Pause => {
                 if let Some(j) = self.job.as_mut().filter(|j| !j.finished) {
                     j.paused = true;
@@ -959,7 +966,7 @@ impl Demo {
         }
     }
 
-    fn start(&mut self, s: StartScan) {
+    fn start(&mut self, s: StartScan, system: Option<bool>) {
         if self.job.as_ref().is_some_and(|j| !j.finished) {
             self.send(Event::Error { message: Message::AlreadySearching });
             return;
@@ -968,7 +975,13 @@ impl Demo {
         let old = s.drive.0.to_str() == Some(OLD);
         let nas = s.drive.0.to_str() == Some(NAS);
         // The made-up disk image holds the same story as the card.
-        if s.drive.0.to_str() != Some(SD) && s.drive.0.to_str() != Some(IMAGE) && !ssd && !old && !nas {
+        if s.drive.0.to_str() != Some(SD)
+            && s.drive.0.to_str() != Some(IMAGE)
+            && !ssd
+            && !old
+            && !nas
+            && !(system.is_some() && s.drive.0.to_str() == Some(SYSTEM))
+        {
             self.send(Event::Error { message: Message::CantOpenDrive });
             return;
         }
@@ -980,10 +993,35 @@ impl Demo {
             64e9
         };
         self.send(Event::Health(health(&s.drive)));
-        let script = if nas { nas_story() } else { story(ssd) };
+        let mut script = if nas { nas_story() } else { story(ssd) };
+        if system.is_some() {
+            for file in &mut script {
+                if file.seed == 700 {
+                    file.item.name = "Tickets.pdf".into();
+                    file.item.state = ItemState::Complete;
+                    file.item.folder = Some("Downloads".into());
+                    file.at = 10.0;
+                }
+                if file.item.folder.is_some() {
+                    let i = match file.item.kind {
+                        FileKind::Photo => (file.item.id.0 as usize / 14).min(3),
+                        FileKind::Video | FileKind::Document => 0,
+                        _ => 1,
+                    };
+                    let folder = if std::env::var_os("FOUNDLING_DEMO_EMPTY").is_some_and(|v| v != "0") {
+                        "Desktop"
+                    } else {
+                        crate::location::NAMES[i]
+                    };
+                    file.item.folder = Some(format!("Users/Alex/{folder}"));
+                }
+            }
+        }
+        let phase = if system.is_some() { Phase::QuickCheck } else { Phase::Protecting };
         let mut order: Vec<usize> = (0..script.len()).collect();
         order.sort_by(|&a, &b| script[a].at.total_cmp(&script[b].at));
         self.job = Some(Job {
+            quick: system == Some(false),
             ssd,
             script,
             order,
@@ -993,7 +1031,7 @@ impl Demo {
             anyway: s.search_anyway,
             t: 0.0,
             pct: 0.0,
-            phase: Phase::Protecting,
+            phase,
             paused: false,
             gone_until: None,
             unplugged_once: false,
@@ -1006,7 +1044,7 @@ impl Demo {
             resume_pct: s.resume.as_ref().map_or(0.0, |r| (r.done as f64 / 10.0).clamp(0.0, 99.0)),
             last_checkpoint: 0.0,
         });
-        if s.resume.is_none() || ssd {
+        if system.is_none() && (s.resume.is_none() || ssd) {
             self.send(Event::Checkpoint(Checkpoint {
                 fingerprint: fingerprint(),
                 phase: Phase::FileSystem,
@@ -1016,8 +1054,10 @@ impl Demo {
             }));
         }
         self.last = Instant::now();
-        self.send(Event::Phase { phase: Phase::Protecting });
-        self.send(Event::Protection { lines: vec![] });
+        self.send(Event::Phase { phase });
+        if system.is_none() {
+            self.send(Event::Protection { lines: vec![] });
+        }
         if std::env::var_os("FOUNDLING_DEMO_LOCKED").is_some_and(|v| v != "0") {
             self.locked = true;
             if let Some(j) = self.job.as_mut() {
@@ -1144,17 +1184,20 @@ impl Demo {
                         spots: vec![],
                     }));
                 }
-                if job.pct >= 30.0 && job.phase == Phase::FileSystem {
+                if !job.quick && job.pct >= 30.0 && job.phase == Phase::FileSystem {
                     job.phase = Phase::ContentSearch;
                     self.send(Event::Phase { phase: job.phase });
                 }
-                let new: Vec<FoundItem> = job.order[job.released..]
+                let mut new: Vec<FoundItem> = job.order[job.released..]
                     .iter()
                     .map(|&i| &job.script[i])
                     .take_while(|s| s.at <= job.pct)
                     .map(|s| s.item.clone())
                     .collect();
                 job.released += new.len();
+                if job.quick {
+                    new.retain(|i| i.folder.is_some());
+                }
                 if !new.is_empty() {
                     self.send(Event::Found { items: new });
                 }
@@ -1260,7 +1303,7 @@ impl Demo {
 
 /// The plan, made the way the real session makes it (the same words), for
 /// what the demo drives are like.
-fn plan(drive: &DriveId, a: &Answers) -> Option<PlanSummary> {
+pub(crate) fn plan(drive: &DriveId, a: &Answers) -> Option<PlanSummary> {
     let d = drives().into_iter().chain([image_drive()]).find(|d| &d.id == drive)?;
     let ssd = matches!(d.kind, DriveKind::ExternalSsd | DriveKind::InternalSsd);
     let hdd = matches!(d.kind, DriveKind::ExternalHdd | DriveKind::InternalHdd);
@@ -1337,17 +1380,20 @@ mod tests {
         assert!(matches!(evs.last(), Some(Event::Plan(p)) if p.outlook == foundling_api::Outlook::Good && p.proceed));
 
         let mut demo = Demo::new(std::sync::mpsc::channel().0, true, 1.0, false);
-        demo.start(StartScan {
-            drive: DriveId(SD.into()),
-            answers,
-            protect: true,
-            image_to: None,
-            search_anyway: false,
-            resume: None,
-            include_live: false,
-            include_overwritten: false,
-            image_only: false,
-        });
+        demo.start(
+            StartScan {
+                drive: DriveId(SD.into()),
+                answers,
+                protect: true,
+                image_to: None,
+                search_anyway: false,
+                resume: None,
+                include_live: false,
+                include_overwritten: false,
+                image_only: false,
+            },
+            None,
+        );
         assert!(demo.job.is_some());
     }
 
@@ -1374,17 +1420,20 @@ mod tests {
         assert!(plan(&DriveId(NAS.into()), &answers).is_some_and(|p| p.proceed));
         let (tx, rx) = std::sync::mpsc::channel();
         let mut demo = Demo::new(tx, true, 1.0, false);
-        demo.start(StartScan {
-            drive: DriveId(NAS.into()),
-            answers,
-            protect: true,
-            image_to: None,
-            search_anyway: false,
-            resume: None,
-            include_live: false,
-            include_overwritten: false,
-            image_only: false,
-        });
+        demo.start(
+            StartScan {
+                drive: DriveId(NAS.into()),
+                answers,
+                protect: true,
+                image_to: None,
+                search_anyway: false,
+                resume: None,
+                include_live: false,
+                include_overwritten: false,
+                image_only: false,
+            },
+            None,
+        );
         assert_eq!(demo.job.as_ref().map(|j| j.script.len()), Some(s.len()));
         assert!(!rx.try_iter().any(|e| matches!(e, Event::Error { .. })));
     }

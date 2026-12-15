@@ -424,7 +424,7 @@ component Options inherits ScrollView {
     }
 }
 
-export component ResultsScreen inherits VerticalLayout {
+component ResultsGrid inherits VerticalLayout {
     property <bool> options-open;
     property <length> gutter: root.width < 760px ? 16px : 28px;
     property <int> focus-seq: Ui.r-focus-search;
@@ -505,6 +505,21 @@ export component ResultsScreen inherits VerticalLayout {
             }
         }
         Hint { text: Ui.r-sub; font-size: 14px; }
+        if Ui.folder-label != "" || (Ui.search-system && !Ui.deep): HorizontalLayout {
+            spacing: 14px;
+            if Ui.folder-label != "" && !Ui.showing-all: Text {
+                text: Ui.folder-label;
+                color: Theme.ink;
+                font-size: Theme.small;
+                font-weight: 700;
+                overflow: elide;
+                vertical-alignment: center;
+            }
+            if Ui.folder-label != "" && Ui.other-files: Link { text: @tr("Show all files"); clicked => { Ui.act("show-all-folders", 0); } }
+            if Ui.showing-all: Link { text: @tr("Back to selected folder"); clicked => { Ui.act("return-to-folder", 0); } }
+            Rectangle { horizontal-stretch: 1; }
+            if Ui.search-system && !Ui.deep: Btn { text: @tr("Try a deeper search"); compact: true; clicked => { Ui.act("search-deeper", 0); } }
+        }
         HorizontalLayout {
             spacing: 12px;
             // A drive can contain more file types than fit on one line.
@@ -826,5 +841,34 @@ export component ResultsScreen inherits VerticalLayout {
             }
         }
         Btn { text: @tr("Save…"); kind: 2; forward: true; enabled: Ui.r-can-save; clicked => { Ui.act("to-save", 0); } }
+    }
+}
+
+export component ResultsScreen inherits VerticalLayout {
+    property <bool> no-matches: !Ui.r-has-any && (Ui.search-system || Ui.folder-label != "");
+    if !no-matches: ResultsGrid { }
+    if no-matches: VerticalLayout {
+        padding: 36px;
+        spacing: 18px;
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Image { source: @image-url("icons/search.svg"); colorize: Theme.accent; width: 44px; height: 44px; }
+        }
+        if Ui.folder-label != "": Text { text: Ui.folder-label; horizontal-alignment: center; font-size: Theme.body; font-weight: 600; color: Theme.accent; overflow: elide; }
+        Text { text: Ui.r-title; horizontal-alignment: center; font-size: 26px; font-weight: 700; color: Theme.ink; wrap: word-wrap; }
+        Text { text: Ui.r-sub; horizontal-alignment: center; font-size: Theme.body; color: Theme.muted; wrap: word-wrap; }
+        HorizontalLayout {
+            alignment: center;
+            spacing: 12px;
+            if Ui.other-files: Btn { text: @tr("Show all files"); kind: 2; clicked => { Ui.act("show-all-folders", 0); } }
+            if Ui.search-system && !Ui.deep: Btn { text: @tr("Try a deeper search"); kind: Ui.other-files ? 1 : 2; clicked => { Ui.act("search-deeper", 0); } }
+        }
+        HorizontalLayout {
+            alignment: center;
+            spacing: 20px;
+            Link { text: Ui.is-windows ? @tr("Open Recycle Bin") : @tr("Open Trash"); clicked => { Ui.act("open-trash", 0); } }
+            Link { text: @tr("Start over"); clicked => { Ui.act("start-over", 0); } }
+        }
     }
 }

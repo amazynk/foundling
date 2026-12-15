@@ -96,6 +96,9 @@ pub fn load(key: &str) -> Option<String> {
 
 /// Save `pairs` (other keys are kept). An empty value removes the key.
 pub fn store(pairs: &[(&str, &str)]) {
+    if crate::runlog::get().memory_only() {
+        return;
+    }
     let primary = primary_file();
     let legacy = legacy_file(primary.as_deref());
     store_with(primary.as_deref(), legacy.as_deref(), pairs);

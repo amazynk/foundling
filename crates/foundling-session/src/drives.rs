@@ -499,6 +499,68 @@ pub fn list_targets(recovering: Option<&DriveId>, home: Option<&Path>) -> Vec<Sa
     out
 }
 
+#[derive(Debug)]
+pub struct FolderLocation {
+    pub drive: DriveId,
+    pub relative: String,
+    pub partition: Option<std::ops::Range<u64>>,
+}
+
+/// Resolve an existing folder as the signed-in user. Only OS metadata is
+/// needed here. Neither the folder nor the file picker confers raw access.
+pub fn locate_folder(path: &Path) -> Option<FolderLocation> {
+    use std::path::Component;
+    if !path.is_absolute() || !path.is_dir() {
+        return None;
+    }
+    let canonical = path.canonicalize().ok()?;
+    // Windows canonical paths use the verbatim prefix, mount points don't.
+    #[cfg(windows)]
+    let canonical = PathBuf::from(canonical.to_str()?.strip_prefix(r"\\?\").unwrap_or(canonical.to_str()?));
+    let devices = foundling_sys::list_devices().ok()?;
+    let mut matches =
+        devices.iter().filter(|d| matches!(foundling_sys::same_device(&d.path, &canonical), SameDevice::Yes { .. }));
+    let device = matches.next()?;
+    if matches.next().is_some() {
+        return None; // spanned storage can't be searched as a single disk
+    }
+    let mount = device
+        .partitions
+        .iter()
+        .flat_map(|p| p.mount_points.iter().map(move |m| (p, m)))
+        .filter_map(|(p, m)| canonical.strip_prefix(m).ok().map(|relative| (p, relative)))
+        .min_by_key(|(_, relative)| relative.components().count());
+    let relative = mount.map_or(canonical.as_path(), |(_, path)| path);
+    let folder = relative
+        .components()
+        .filter_map(|c| match c {
+            Component::Normal(n) => Some(n.to_str()),
+            _ => None,
+        })
+        .collect::<Option<Vec<_>>>()?
+        .join("/");
+    if folder.is_empty() {
+        return None;
+    }
+    let mut partition = None;
+    let mut relative = folder;
+    if let Some((part, _)) = mount {
+        #[cfg(target_os = "macos")]
+        let (offset, prefix) = foundling_sys::folder_volume(&canonical, part);
+        #[cfg(not(target_os = "macos"))]
+        let (offset, prefix) = (part.offset, None::<String>);
+        if let Some(start) = offset
+            && part.size_bytes > 0
+        {
+            partition = Some(start..start.checked_add(part.size_bytes)?);
+        }
+        if let Some(name) = prefix {
+            relative = format!("{name}/{relative}");
+        }
+    }
+    Some(FolderLocation { drive: DriveId(device.path.clone()), relative, partition })
+}
+
 /// Open a drive or image for reading. For a listed drive, the size and
 /// sector size come from the system's device list when the file itself
 /// can't tell: raw disks on macOS and Windows report a size of 0, and Apple
@@ -653,6 +715,7 @@ mod tests {
     fn info_carries_labels_and_system_flag() {
         let mut d = dev(Transport::Mmc, false, Some(false), 32 * GB, "SL32G");
         d.partitions.push(foundling_sys::DevicePartition {
+            offset: None,
             path: "/dev/sdx1".into(),
             name: "sdx1".into(),
             size_bytes: 32 * GB,
@@ -683,6 +746,7 @@ mod tests {
         let mut d = dev(Transport::Usb, false, Some(true), 2000 * GB, "Expansion");
         for n in ["sdx1", "sdx2"] {
             d.partitions.push(foundling_sys::DevicePartition {
+                offset: None,
                 path: format!("/dev/{n}").into(),
                 name: n.into(),
                 size_bytes: GB,

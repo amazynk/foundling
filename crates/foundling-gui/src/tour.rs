@@ -34,6 +34,59 @@ enum Step {
 
 use Step::*;
 
+fn downloads_tour(empty: bool) -> Vec<Step> {
+    let mut steps = vec![
+        Wait(400),
+        Act("what", 0),
+        Act("used", 0),
+        Act("when", 0),
+        Act("to-drive", 0),
+        Until(|s| !s.drives.is_empty()),
+        Act("choose-location", 0),
+        Until(|s| s.folder.is_some()),
+        Wait(350),
+        Shot("20-downloads"),
+        Act("to-plan", 0),
+        Until(|s| s.live_plan()),
+        Act("live-confirm", 0),
+        Wait(350),
+        Shot("21-quick-search"),
+        Act("start", 0),
+        Until(|s| s.search.phase == Some(foundling_api::Phase::FileSystem)),
+        Wait(900),
+        Shot("22-search-computer"),
+        Until(|s| s.screen == crate::state::Screen::Results),
+        Wait(900),
+    ];
+    if empty {
+        steps.extend([
+            Shot("24-downloads-empty"),
+            Act("show-all-folders", 0),
+            Until(|s| s.showing_all && !s.items.is_empty()),
+            Act("return-to-folder", 0),
+            Until(|s| !s.showing_all && s.items.is_empty()),
+        ]);
+    } else {
+        steps.extend([
+            Act("open", 1),
+            Wait(500),
+            Shot("23-downloads-results"),
+            Act("search-deeper", 0),
+            Until(|s| s.deep && s.live_plan() && !s.live_confirmed),
+            Act("back-to-results", 0),
+            Until(|s| !s.deep && s.screen == crate::state::Screen::Results && !s.items.is_empty()),
+            Act("search-deeper", 0),
+            Until(|s| s.deep && s.live_plan() && !s.live_confirmed),
+            Act("live-confirm", 0),
+            Act("start", 0),
+            Until(|s| s.screen == crate::state::Screen::Results && s.items.iter().any(|i| i.folder.is_none())),
+            Wait(400),
+            Shot("25-downloads-deep"),
+        ]);
+    }
+    steps
+}
+
 fn main_tour() -> Vec<Step> {
     vec![
         Wait(600),
@@ -492,6 +545,8 @@ fn save_ppm(app: &AppWindow, path: &PathBuf) -> std::io::Result<()> {
 
 pub fn start(app: &AppWindow, controller: Rc<Controller>, dir: PathBuf) {
     let steps = match std::env::var("FOUNDLING_TOUR_ONLY").as_deref() {
+        Ok("downloads") => downloads_tour(false),
+        Ok("empty") => downloads_tour(true),
         Ok("decline") => decline_tour(),
         Ok("unplug") => unplug_tour(),
         Ok("locked") => locked_tour(),

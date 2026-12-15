@@ -179,7 +179,7 @@ export component Sidebar inherits Rectangle {
                 if !compact: SectionTitle { title: @tr("File recovery"); }
                 for s[i] in [
                     { label: @tr("What happened"), icon: @image-url("icons/history.svg") },
-                    { label: @tr("Choose drive"), icon: @image-url("icons/drive.svg") },
+                    { label: Ui.can-search-computer ? @tr("Location") : @tr("Choose drive"), icon: @image-url("icons/drive.svg") },
                     { label: @tr("Review plan"), icon: @image-url("icons/plan.svg") },
                     { label: @tr("Search"), icon: @image-url("icons/search.svg") },
                     { label: @tr("Found files"), icon: @image-url("icons/files.svg") },

@@ -191,8 +191,10 @@ entries, the Start menu, the Flatpak's `command` and the macOS bundle's
   `--for-sid`.
 - **One job at a time.** Pause, Resume, Stop and Thumbnail are answered while a search
   runs. Items stream out as they're found: the folder walk of each volume first, then
-  what the slower orphan scan adds, then files found by content (only the kinds the
-  person asked for). Item ids are never reused, even across jobs.
+  what the slower orphan scan adds, then files found by content. On the startup
+  drive and in folder searches, file type preferences pick the first results
+  tab. Other searches limit content matches to the requested types.
+  Item ids are never reused, even across jobs.
 - **Keeping it quick.**
   - *Thumbnails:* made on up to four threads, newest request first. The window keeps the
     latest 600 and asks again for any others that scroll back into view.
@@ -280,7 +282,8 @@ entries, the Start menu, the Flatpak's `command` and the macOS bundle's
   (with its `DriveFingerprint`: size, serial and model from the system, and an FNV-1a hash of
   the first 64 KiB), then every 5 s while searching by content, after each area and when
   stopped. Each carries how many bytes of the search by content are done and where the files
-  found by content since the last one lie (`FoundSpot`: area index, extents). The window,
+  found by content since the last one lie (`FoundSpot`: area index, extents). The window ignores
+  these events for a startup-drive search. For other searches the window,
   which runs as the person, folds them into `unfinished-search.json` (0600, in the user state
   folder — `$XDG_STATE_HOME/foundling`, `~/Library/Application Support/Foundling`, or
   `%LOCALAPPDATA%\Foundling` — with read fallback to the legacy log folder) and deletes it
@@ -368,9 +371,10 @@ path (`foundling_sys::system_tool`) and, on Windows, without a console window:
 
 ### The run's log
 
-Every run writes one log, for whoever helps someone find out what went wrong.
+The window keeps a log in memory until the person reviews a non-system
+drive. A startup-drive search keeps the log in memory only.
 
-- **One file per run**, named by its start time (UTC), the newest 20 kept, private to
+- **At most one file per run**, named by its creation time (UTC), the newest 20 kept, private to
   the person (0700 folder, 0600 file): `$XDG_STATE_HOME/foundling/logs` (else
   `~/.local/state/foundling/logs`) on Linux, `~/Library/Logs/Foundling` on macOS,
   `%LOCALAPPDATA%\Foundling\logs` on Windows. `FOUNDLING_LOG_DIR` overrides it (and also
@@ -380,11 +384,11 @@ Every run writes one log, for whoever helps someone find out what went wrong.
   state) live in `$XDG_CONFIG_HOME/foundling`, `~/Library/Application Support/Foundling`, or
   `%LOCALAPPDATA%\Foundling`, with fallback reading from the log folder.
 - **Only the window writes it**, because it runs as the person. Everything uses the `log`
-  crate. In the window, `runlog` writes each line to the file at once and keeps the latest
+  crate. Once enabled, `runlog` writes each line to the file at once and keeps the latest
   5000 in memory. The helper (root) never writes a file: `foundling_ipc` forwards its log
   lines as `Event::Log { level, component, message }` on the event stream, and the window
   files them under `helper/…`. An in-process session logs straight into the window's
-  logger. Either way it all ends up in the same file.
+  logger. Disk logging stops while the selected drive is running the computer.
 - **A line** is `[+elapsed wall-clock-UTC] LEVEL component: message`, with the values and
   the reason: the startup facts (version, commit, OS, CPUs, display, renderer, scale,
   theme, locale, privileges), every command and event (busy ones summed up every 5 s),
@@ -509,8 +513,32 @@ step with ✓ / – / ✗:
   show an Administrators or SYSTEM owner and no write rights for anyone else. Anything
   else is left alone with a warning in the log. A process without administrator rights on
   Windows keeps no records there.
-- **The startup drive** can't be unmounted. The planner says to shut down and scan it from
-  elsewhere; the CLI refuses unless `--anyway --allow-mounted` are both given.
+- **The startup drive** cannot be unmounted. The planner and ordinary
+  `Start` still refuse it. The CLI requires both `--anyway` and `--allow-mounted`.
+  Protocol 13 adds `StartSystem` for a separate desktop flow after a warning
+  and confirmation. This accepts only Deleted or Not sure, an enumerated
+  physical device verified as the running system, and no failing health report.
+  The helper opens it read-only without protection, imaging or resume.
+  The operating system can still write to it. A quick search reads file
+  records even after a mostly blank check. If no file system opens, the quick
+  search reports `SystemRecordsUnavailable` and offers a deeper search.
+  Locked storage reports `StaysLocked` when nothing could be unlocked.
+  A deeper search enables the orphan scan and content search.
+  Saves and repairs require a confirmed separate physical disk. Reused
+  output directories are checked one component at a time for links, Windows
+  reparse points and Unix device changes. Report exports replace a regular
+  file with a private temporary file created in the checked directory.
+- **Folder selection** resolves an existing local folder as the signed-in
+  user, matches the physical disk and strips its mount point. The window
+  matches whole path components from the root, including descendants. It
+  uses the APFS volume name on macOS and checks `FoundItem::volume_offset`
+  against the mounted partition's byte range when the OS supplies it.
+  The helper receives no folder path. Matches without a known folder appear
+  separately under **Found by content**. **Show all files** reveals other
+  folders and **Back to selected folder** restores the filter. Folder
+  selection never limits the physical reads. The window keeps settings
+  changes and logs in memory during startup-drive searches and skips the
+  resume file.
 - **SSDs are imaged first.** The plan recommends `--image-to`, because a copy can't be trimmed.
 - **A blank check runs before carving.** A few hundred 4 KiB samples of the volume's free
   space show whether it's already all zeros (TRIM, full format, never used). If so, the user is

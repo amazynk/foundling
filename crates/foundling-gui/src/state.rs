@@ -255,6 +255,7 @@ pub struct BlankCheck {
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct SearchState {
+    pub system: bool,
     pub phase: Option<Phase>,
     pub protection: Vec<ProtectLine>,
     pub progress: Option<Progress>,
@@ -374,6 +375,12 @@ pub struct AppState {
     pub drives: Vec<DriveInfo>,
     pub drive: Option<DriveId>,
 
+    pub folder: Option<crate::location::Folder>,
+    pub showing_all: bool,
+    pub locating: bool,
+    pub other_items: Vec<FoundItem>,
+    pub live_confirmed: bool,
+    pub deep: bool,
     pub plan: Option<PlanSummary>,
     pub plan_error: Option<Message>,
     pub protect_more: bool,
@@ -497,7 +504,10 @@ impl AppState {
 
     pub fn answers(&self) -> Option<Answers> {
         let used_since = if self.asks_used_since() { self.used_since? } else { UsedSince::NotSure };
-        Some(Answers { what: self.what?, when: self.when?, used_since, matters: self.matters_kinds() })
+        // For a folder the preference picks a tab. All content matches
+        // must be available even if the original directory was erased.
+        let matters = if self.folder.is_some() { vec![] } else { self.matters_kinds() };
+        Some(Answers { what: self.what?, when: self.when?, used_since, matters })
     }
 
     pub fn drive_info(&self) -> Option<&DriveInfo> {
@@ -635,7 +645,7 @@ impl AppState {
     }
 
     pub fn found_count(&self) -> usize {
-        self.items.iter().filter(|i| !i.tiny).count()
+        self.items.iter().filter(|i| !self.hide_tiny || !i.tiny).count()
     }
 
     // ------------------------------------------------------------ intake
@@ -725,6 +735,12 @@ impl AppState {
             return vec![];
         }
         self.error = None;
+        if self.screen == Screen::Drive {
+            self.locating = false;
+        }
+        if matches!(screen, Screen::Happened | Screen::Drive) {
+            self.deep = false;
+        }
         self.screen = screen;
         if screen == Screen::Drive {
             return vec![Effect::Send(Command::ListDrives)];
@@ -738,15 +754,92 @@ impl AppState {
         }
         // Coming back from the drive list lands on the last question.
         self.question = Question::Matters;
+        if !self.can_search_computer() {
+            self.folder = None;
+            if self.drive_info().is_some_and(|d| d.system) {
+                self.drive = None;
+            }
+        }
         self.screen = Screen::Drive;
         self.error = None;
         vec![Effect::Send(Command::ListDrives)]
     }
 
+    pub fn can_search_computer(&self) -> bool {
+        !self.image_only_mode && matches!(self.what, Some(WhatHappened::Deleted | WhatHappened::NotSure))
+    }
+
+    pub fn live_plan(&self) -> bool {
+        self.can_search_computer()
+            && self.drive_info().is_some_and(|d| d.system)
+            && self.drive_health().is_none_or(|h| h.level != HealthLevel::Failing)
+            && self.plan.as_ref().is_some_and(|p| {
+                Some(&p.drive) == self.drive.as_ref() && !p.proceed && p.explanation == Message::SystemDrive
+            })
+    }
+
+    pub fn pick_folder(&mut self, id: &DriveId, folder: crate::location::Folder) -> bool {
+        if !self.can_search_computer() || self.screen != Screen::Drive {
+            return false;
+        }
+        let Some(i) = self.drives.iter().position(|d| &d.id == id) else { return false };
+        self.pick_drive(i);
+        self.folder = Some(folder);
+        true
+    }
+
+    pub fn show_all_folders(&mut self) -> Vec<Effect> {
+        if self.folder.is_none() || self.showing_all {
+            return vec![];
+        }
+        self.showing_all = true;
+        for item in self.other_items.drain(..) {
+            if !self.index.contains_key(&item.id) {
+                self.index.insert(item.id, self.items.len());
+                self.items.push(item);
+            }
+        }
+        self.query.clear();
+        self.collapsed_groups.clear();
+        self.quality = QualityFilter::default();
+        self.ensure_tab();
+        vec![Effect::Regroup]
+    }
+
+    pub fn return_to_folder(&mut self) -> Vec<Effect> {
+        let Some(folder) = self.folder.as_ref().filter(|_| self.showing_all) else { return vec![] };
+        if self.selection.iter().filter_map(|&id| self.item(id)).any(|it| !folder.includes(it)) {
+            return vec![Effect::Toast(tr("Deselect files from other folders first.").into())];
+        }
+        self.showing_all = false;
+        self.index.clear();
+        let mut kept = Vec::new();
+        for item in self.items.drain(..) {
+            if folder.includes(&item) {
+                self.index.insert(item.id, kept.len());
+                kept.push(item);
+            } else {
+                self.other_items.push(item);
+            }
+        }
+        self.items = kept;
+        self.active = self.active.filter(|id| self.index.contains_key(id));
+        self.selection_anchor = None;
+        self.query.clear();
+        self.collapsed_groups.clear();
+        self.quality = QualityFilter::default();
+        self.ensure_tab();
+        vec![Effect::Regroup]
+    }
+
     pub fn pick_drive(&mut self, i: usize) {
         if let Some(d) = self.drives.get(i)
-            && !d.system
+            && (!d.system || self.can_search_computer())
         {
+            self.locating = false;
+            self.folder = None;
+            self.deep = false;
+            self.live_confirmed = false;
             if self.drive.as_ref() != Some(&d.id) {
                 self.custom_copy_target = None;
                 self.custom_targets.clear();
@@ -757,6 +850,10 @@ impl AppState {
 
     pub fn continue_to_plan(&mut self) -> Vec<Effect> {
         let (Some(drive), Some(answers)) = (self.drive.clone(), self.answers()) else { return vec![] };
+        if self.locating || (!self.can_search_computer() && self.drive_info().is_some_and(|d| d.system)) {
+            return vec![];
+        }
+        self.live_confirmed = false;
         self.screen = Screen::Plan;
         self.plan = None;
         self.plan_error = None;
@@ -780,6 +877,20 @@ impl AppState {
 
     fn start_job(&mut self, privileged: bool, search_anyway: bool) -> Vec<Effect> {
         let (Some(drive), Some(answers)) = (self.drive.clone(), self.answers()) else { return vec![] };
+        let system = self.drive_info().is_some_and(|d| d.system);
+        if system || self.plan.as_ref().is_some_and(|p| p.explanation == Message::SystemDrive) {
+            if !self.live_plan()
+                || self.screen != Screen::Plan
+                || !self.live_confirmed
+                || !privileged
+                || self.resuming.is_some()
+                || search_anyway
+                || self.copy_first
+            {
+                return vec![];
+            }
+            self.live_confirmed = false;
+        }
         self.overlay = None;
         self.error = None;
         let image_only = self.image_only_mode;
@@ -817,10 +928,11 @@ impl AppState {
             }
         };
         let resumed = resume.is_some();
-        self.saved = Some(saved.clone());
+        self.saved = (!system).then(|| saved.clone());
         self.image_target_name = image_target_name;
         self.image_copy_result = None;
         self.search = SearchState {
+            system,
             privileged,
             copying: image_to.is_some(),
             anyway: search_anyway,
@@ -829,6 +941,13 @@ impl AppState {
             ..SearchState::default()
         };
         self.items.clear();
+        // Small downloads can be the very picture the person is looking for.
+        if self.folder.is_some() {
+            self.hide_tiny = false;
+            self.group_by = GroupBy::Folder;
+        }
+        self.showing_all = false;
+        self.other_items.clear();
         self.index.clear();
         self.selection.clear();
         self.active = None;
@@ -842,8 +961,10 @@ impl AppState {
         self.query.clear();
         self.save = SaveState::default();
         self.screen = Screen::Search;
-        let mut fx = vec![
-            Effect::Send(Command::Start(StartScan {
+        let command = if system {
+            Command::StartSystem { drive, answers, deep: self.deep }
+        } else {
+            Command::Start(StartScan {
                 drive,
                 answers,
                 protect: true,
@@ -853,13 +974,21 @@ impl AppState {
                 include_live: self.include_live,
                 include_overwritten: self.include_overwritten,
                 image_only,
-            })),
-            Effect::Regroup,
-        ];
-        if !image_only {
+            })
+        };
+        let mut fx = vec![Effect::Send(command), Effect::Regroup];
+        if !image_only && !system {
             fx.insert(1, Effect::StoreResume(Box::new(saved)));
         }
         fx
+    }
+
+    pub fn can_search_deeper(&self) -> bool {
+        self.search.system
+            && !self.deep
+            && !self.running()
+            && (self.screen == Screen::Results
+                || (self.screen == Screen::Search && self.search.error == Some(Message::SystemRecordsUnavailable)))
     }
 
     /// Whether a search is under way (Pause, Resume and Stop are ignored
@@ -894,6 +1023,9 @@ impl AppState {
     /// "Stop and copy it first" on a struggling drive: end this job and go
     /// back to the plan with copying switched on.
     pub fn stop_and_copy(&mut self) -> Vec<Effect> {
+        if self.search.system {
+            return vec![];
+        }
         let mut fx = vec![];
         if self.running() {
             fx.push(Effect::Send(Command::Stop));
@@ -1600,6 +1732,11 @@ impl AppState {
             return Some((frac, false));
         }
         if self.screen == Screen::Search && self.search.finished.is_none() {
+            if self.search.system
+                && self.search.progress.as_ref().is_none_or(|p| p.total == 0 || Some(p.phase) != self.search.phase)
+            {
+                return None;
+            }
             let frac = self.search.progress.as_ref().map_or(0.0, Progress::fraction);
             let paused = self.search.paused || self.search.gone;
             return Some((frac, paused));
@@ -1840,6 +1977,7 @@ impl AppState {
                     && !self.drives.iter().any(|d| &d.id == id)
                 {
                     self.drive = None;
+                    self.folder = None;
                 }
                 if self.resume_waiting {
                     return self.try_resume();
@@ -1862,6 +2000,9 @@ impl AppState {
                         self.custom_copy_target = None;
                         self.custom_targets.clear();
                     }
+                    self.folder = None;
+                    self.locating = false;
+                    self.deep = false;
                     self.drive = Some(drive.id);
                 }
                 if self.screen == Screen::Happened {
@@ -1959,10 +2100,14 @@ impl AppState {
                     if self.index.contains_key(&it.id) {
                         continue;
                     }
-                    if results::preselect(&it, &matters) {
+                    if !self.showing_all && self.folder.as_ref().is_some_and(|f| !f.includes(&it)) {
+                        self.other_items.push(it);
+                        continue;
+                    }
+                    if !self.search.system && self.folder.is_none() && results::preselect(&it, &matters) {
                         self.selection.insert(it.id);
                     }
-                    if !it.tiny {
+                    if !self.hide_tiny || !it.tiny {
                         self.search.recent.push_front(it.id);
                         self.search.recent.truncate(12);
                     }
@@ -2089,6 +2234,10 @@ impl AppState {
                 self.search.confirm_stop = false;
                 self.search.phase = Some(Phase::Done);
                 self.search.log.push(format!("finished (stopped early: {stopped_early})"));
+                if self.screen == Screen::Search && self.search.system {
+                    // The first result may have arrived before the preferred kind.
+                    self.tab = None;
+                }
                 self.ensure_tab();
                 let mut fx = vec![Effect::Regroup];
                 let saved = self.saved.take();
@@ -2125,14 +2274,15 @@ impl AppState {
                     }
                     return fx;
                 }
-                let erased = self.search.blank.is_some_and(|b| b.conclusive && b.mostly_blank)
+                let erased = !self.search.system
+                    && self.search.blank.is_some_and(|b| b.conclusive && b.mostly_blank)
                     && !self.search.anyway
                     && !self.search.searched
                     && !stopped_early;
                 if erased && self.screen == Screen::Search {
                     // The session ended the job: this SSD already erased its free space.
                     self.screen = Screen::Erased;
-                } else if self.search.stopping {
+                } else if self.search.stopping || (self.search.system && self.screen == Screen::Search) {
                     self.search.stopping = false;
                     self.screen = Screen::Results;
                 }
@@ -2140,6 +2290,8 @@ impl AppState {
                     let found = self.found_count();
                     let body = if erased {
                         tr("This SSD's free space is already blank.").into()
+                    } else if found == 0 && self.folder.is_some() {
+                        tr("No matches in this folder").into()
                     } else if found == 0 {
                         tr("No lost files were found.").into()
                     } else {
@@ -2468,6 +2620,7 @@ mod tests {
 
     fn found(id: u32, kind: FileKind, tiny: bool) -> FoundItem {
         FoundItem {
+            volume_offset: None,
             id: ItemId(id),
             kind,
             name: format!("IMG_{id}.JPG"),
@@ -2502,8 +2655,9 @@ mod tests {
                 drive("/dev/nvme0", DriveKind::InternalSsd, true),
             ],
         });
-        s.pick_drive(1); // the system drive can't be picked
-        assert_eq!(s.drive, None);
+        s.pick_drive(1);
+        assert_eq!(s.drive, Some(s.drives[1].id.clone()));
+        assert!(s.begin_search(true).is_empty());
         s.pick_drive(0);
         let fx = s.continue_to_plan();
         assert!(matches!(sends(&fx)[0], Command::Plan { .. }));
@@ -2529,6 +2683,92 @@ mod tests {
         assert!(s.matters_kinds().is_empty());
         s.toggle_matter(2);
         assert_eq!(s.matters_kinds(), [FileKind::Document]);
+    }
+
+    #[test]
+    fn downloads_requires_consent_and_keeps_other_paths_available() {
+        let mut s = ready_to_start();
+        s.goto(Screen::Drive);
+        s.drives = crate::demo::drives().into_iter().filter(|d| d.system).collect();
+        let d = s.drives.iter().find(|d| d.system).unwrap().id.clone();
+        assert!(s.pick_folder(&d, crate::location::Folder::new("Downloads".into(), 0, "Users/Alex/Downloads")));
+        s.continue_to_plan();
+        let plan = crate::demo::plan(&d, &s.answers().unwrap()).unwrap();
+        s.apply(Event::Plan(plan.clone()));
+        assert!(s.live_plan(), "{plan:?}");
+        assert!(s.begin_search(true).is_empty());
+        s.live_confirmed = true;
+        assert!(s.begin_search(false).is_empty());
+        let fx = s.begin_search(true);
+        assert!(matches!(sends(&fx).as_slice(), [Command::StartSystem { deep: false, .. }]));
+        assert!(!fx.iter().any(|f| matches!(f, Effect::StoreResume(_))));
+        assert!(s.saved.is_none());
+        assert!(!s.live_confirmed);
+        let mut file = found(1, FileKind::Document, false);
+        file.folder = Some("Users/Alex/Downloads/Trip".into());
+        let mut other = found(2, FileKind::Photo, false);
+        other.folder = Some("Backup/Users/Alex/Downloads".into());
+        s.apply(Event::Found { items: vec![other, file] });
+        assert_eq!(s.found_count(), 1);
+        assert_eq!(s.tab, Some(FileKind::Document));
+        assert!(s.selection.is_empty());
+        s.apply(Event::BlankCheck { blank_percent: 100, mostly_blank: true, conclusive: true });
+        s.apply(Event::Finished { stopped_early: false });
+        assert_eq!(s.screen, Screen::Results);
+        s.show_all_folders();
+        assert_eq!(s.found_count(), 2);
+        assert_eq!(s.index.get(&ItemId(2)), Some(&1));
+        s.selection.insert(ItemId(2));
+        assert!(matches!(&s.return_to_folder()[..], [Effect::Toast(_)]));
+        assert!(s.showing_all);
+        s.selection.clear();
+        s.return_to_folder();
+        assert!(!s.showing_all);
+        assert_eq!(s.found_count(), 1);
+        assert_eq!(s.item(ItemId(1)).unwrap().kind, FileKind::Document);
+        s.deep = true;
+        s.continue_to_plan();
+        s.apply(Event::Plan(plan));
+        assert!(s.begin_search(true).is_empty());
+        s.live_confirmed = true;
+        assert!(matches!(sends(&s.begin_search(true)).as_slice(), [Command::StartSystem { deep: true, .. }]));
+        let mut pdf = found(3, FileKind::Document, false);
+        pdf.folder = None;
+        s.apply(Event::Found { items: vec![pdf] });
+        assert_eq!(s.found_count(), 1);
+        assert_eq!(s.search.recent.front(), Some(&ItemId(3)));
+        assert!(crate::view::search_view(&s).sub.contains("original folder is unknown"));
+        s.apply(Event::Finished { stopped_early: false });
+        assert_eq!(s.groups()[0].key, results::GroupKey::ByContent);
+        assert!(s.selection.is_empty());
+        assert!(!s.can_search_deeper());
+    }
+
+    #[test]
+    fn unavailable_records_offer_a_new_search_but_locked_data_does_not() {
+        for message in [Message::SystemRecordsUnavailable, Message::StaysLocked] {
+            let mut s = AppState::new();
+            s.screen = Screen::Search;
+            s.search.system = true;
+            s.search.started = true;
+            s.apply(Event::Error { message: message.clone() });
+            assert_eq!(s.screen, Screen::Search);
+            assert_eq!(s.can_search_deeper(), message == Message::SystemRecordsUnavailable);
+            assert_eq!(crate::view::search_view(&s).head, "Search stopped");
+            assert!(s.search.finished.is_none());
+        }
+    }
+
+    #[test]
+    fn a_drive_copy_or_format_never_offers_a_running_disk() {
+        let mut s = ready_to_start();
+        s.image_only_mode = true;
+        s.pick_drive(1);
+        assert_eq!(s.drive, Some(s.drives[0].id.clone()));
+        s.image_only_mode = false;
+        s.what = Some(WhatHappened::Formatted);
+        s.pick_drive(1);
+        assert_eq!(s.drive, Some(s.drives[0].id.clone()));
     }
 
     #[test]

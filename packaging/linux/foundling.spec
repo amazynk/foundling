@@ -1,5 +1,5 @@
 Name:           foundling
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Data recovery app for everyday users (GUI, CLI, and privileged helper)
 
@@ -64,5 +64,9 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/com.amazynk.Foun
 %{_datadir}/fish/vendor_completions.d/foundling.fish
 
 %changelog
+* Tue Dec 15 2026 Foundling Contributors <help@amazynk.com> - 0.2.0-1
+- Add folder selection and guided searches on the running system drive.
+- Check recovery destinations and report exports more carefully.
+
 * Thu Dec 10 2026 Foundling Contributors <help@amazynk.com> - 0.1.0-1
 - Initial 0.1.0 RPM package specification.

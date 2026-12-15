@@ -296,7 +296,20 @@ impl Session {
                     Err(m) => self.error(m),
                 }
             }
-            Command::Start(s) => self.start(s),
+            Command::Start(s) => self.start(s, None),
+            Command::StartSystem { drive, answers, deep } => {
+                if !matches!(answers.what, foundling_api::WhatHappened::Deleted | foundling_api::WhatHappened::NotSure)
+                    || assembled::is_assembled(&drive.0)
+                    || !foundling_sys::is_device(&drive.0)
+                {
+                    self.error(Message::SystemDriveRefused);
+                    return;
+                }
+                self.start(
+                    StartScan::system(drive, answers),
+                    Some(if deep { job::SystemSearch::Deep } else { job::SystemSearch::Quick }),
+                );
+            }
             Command::Pause => {
                 if let Some(j) = self.job.as_ref().filter(|j| j.running()) {
                     log::info!("pausing the search");
@@ -523,7 +536,7 @@ impl Session {
         }
     }
 
-    fn start(&mut self, start: StartScan) {
+    fn start(&mut self, start: StartScan, system: Option<job::SystemSearch>) {
         log::info!(
             "start: drive {:?}, answers {:?}, protect {}, copy first to {:?}, search anyway {}",
             start.drive.0,
@@ -544,7 +557,7 @@ impl Session {
         // Storage made of several disks is checked disk by disk when the
         // job puts it together.
         let assembled = assembled::is_assembled(&start.drive.0);
-        if !assembled && !start.drive.0.exists() {
+        if !assembled && !source_exists(&start.drive.0) {
             log::warn!("{:?} doesn't exist (any more)", start.drive.0);
             self.error(Message::DriveGone);
             return;
@@ -552,6 +565,12 @@ impl Session {
         if let Err(m) = if assembled { Ok(()) } else { self.caller.may_read(&start.drive.0) } {
             log::warn!("reading {:?} refused for {:?}", start.drive.0, self.caller);
             self.error(m);
+            return;
+        }
+        if system.is_some()
+            && self.health_now(&start.drive).is_some_and(|h| h.level == foundling_api::HealthLevel::Failing)
+        {
+            self.error(Message::HealthFailingAdvice);
             return;
         }
         if let Some(dest) = &start.image_to
@@ -573,8 +592,13 @@ impl Session {
 
         let identity = drives::find_device(&start.drive.0).map(|d| drives::DriveIdentity::of(&d));
         let shared = Arc::new(JobShared::new(Events::new(self.events.clone()), identity));
-        let params =
-            JobParams { start: start.clone(), caller: self.caller.clone(), force, results: self.results.clone() };
+        let params = JobParams {
+            start: start.clone(),
+            system,
+            caller: self.caller.clone(),
+            force,
+            results: self.results.clone(),
+        };
         let sh = shared.clone();
         let caller = self.caller.clone();
         let health_cache = self.health.clone();
@@ -869,6 +893,12 @@ fn image_info(path: &std::path::Path, caller: &Caller) -> Result<(DriveInfo, Sha
     ))
 }
 
+// Windows device namespace paths need not support file attribute queries.
+// Device identity and read permission are checked separately.
+fn source_exists(path: &std::path::Path) -> bool {
+    (cfg!(windows) && foundling_sys::is_device(path)) || path.exists()
+}
+
 /// The plan for a drive. Reads only the start of it, to find the file system.
 fn plan_for(
     drive: &DriveId,
@@ -880,7 +910,7 @@ fn plan_for(
     if assembled::is_assembled(path) {
         return plan_for_assembled(drive, answers, health, caller);
     }
-    if !path.exists() {
+    if !source_exists(path) {
         log::warn!("plan: {path:?} doesn't exist (any more): {:?}", std::fs::symlink_metadata(path).map(|_| ()));
         return Err(Message::DriveGone);
     }
@@ -892,7 +922,9 @@ fn plan_for(
         None => DriveKind::Image,
     };
     let facts = device.as_ref().map(drives::media_facts).unwrap_or_default();
-    let opened = drives::open_any(path, caller);
+    // The startup-drive review needs only the operating system's inventory.
+    let opened =
+        if facts.system_disk == Some(true) { Err(Message::NeedsAdminToRead) } else { drives::open_any(path, caller) };
     let size_hint = device.as_ref().map(|d| d.size_bytes);
     plan_with(drive, answers, health, Planned { kind, facts, is_device, size_hint, opened })
 }
@@ -970,6 +1002,7 @@ fn plan_with(
         }
         // Without the rights to read it, go by what the system saw on it
         // (the names `drives::fs_name` gives the file systems Foundling reads).
+        Err(_) if facts.system_disk == Some(true) => None,
         Err(_) => {
             let fs = drives::list_drives().into_iter().find(|d| d.id == *drive).and_then(|d| {
                 d.file_systems.into_iter().find(|f| {

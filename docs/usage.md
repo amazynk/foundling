@@ -26,6 +26,43 @@ The [feature list](features.md) describes supported formats and limits.
 [Inspect the results](screenshots/06-results-light.png) ·
 [Save copies](screenshots/07-save-light.png)
 
+## Deleted files on this computer
+
+This workflow is available in the desktop app starting with version 0.2.0.
+
+1. Check the Trash or Recycle Bin first. If the file is there, use the
+   system’s restore command. You can open it from Foundling’s **Location**
+   screen. Check backups and cloud version history too.
+2. For a permanently deleted photo, PDF or video, tell Foundling you deleted
+   files. Choose **Downloads**, **Desktop**, **Documents**, **Pictures** or
+   **Choose a folder…**. If the folder itself is gone, choose its parent
+   or **This computer**. Choose **Continue**. On a single-drive laptop,
+   **More options** opens the disk image and NAS choices.
+3. Read the warning. The safest option is to shut down and scan from another
+   system. If you continue on this computer, close other apps and avoid downloads.
+   Confirm the risk, choose **Search now** and allow access to the drive.
+4. **Quick search** checks file records on the drive. If Foundling can’t read
+   any records, it tells you. **Show all files** lets you check other folders.
+   Choose **Back to selected folder** to narrow the list again.
+5. **Try a deeper search** looks for file contents across all file types.
+   Your preferred type opens first. Check **Found by content** for files
+   whose original folder is unknown. They may have come from elsewhere.
+   A deeper search takes longer and replaces the current results, so save
+   any files you need first. Check the previews and choose what to keep.
+6. Connect another physical drive when you’re ready to save. A folder or
+   partition on the same drive won’t work.
+
+The running system can overwrite deleted data. SSDs may already have erased
+it, and encryption can prevent access, particularly on newer Macs. A folder
+must exist on an identifiable local drive. A cloud-only file needs the
+cloud provider’s recovery tools.
+
+[Choose Downloads](screenshots/20-downloads-light.png) ·
+[Review the quick search](screenshots/21-quick-search-light.png) ·
+[See folder results](screenshots/23-downloads-results-light.png) ·
+[When the folder has no matches](screenshots/24-downloads-empty-light.png) ·
+[After a deeper search](screenshots/25-downloads-deep-light.png)
+
 ## Share saved copies
 
 After saving files, choose **Share with Zynk…**. Pick **Send to a device or

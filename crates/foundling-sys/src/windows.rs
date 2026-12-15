@@ -33,7 +33,7 @@ $disks = @(Get-Disk | Select-Object Number, FriendlyName, Model, Manufacturer, S
 $physical = @(Get-PhysicalDisk | Select-Object DeviceId, @{n='MediaType';e={[string]$_.MediaType}}, SpindleSpeed, \
   @{n='BusType';e={[string]$_.BusType}}); \
 $drives = @(Get-CimInstance Win32_DiskDrive | Select-Object Index, MediaType, InterfaceType); \
-$partitions = @(Get-Partition | Select-Object DiskNumber, PartitionNumber, Size, AccessPaths, \
+$partitions = @(Get-Partition | Select-Object DiskNumber, PartitionNumber, Offset, Size, AccessPaths, \
   @{n='DriveLetter';e={[string]$_.DriveLetter}}); \
 $volumes = @(Get-Volume | Select-Object Path, UniqueId, FileSystemLabel, FileSystem); \
 [pscustomobject]@{ disks = $disks; physical = $physical; drives = $drives; partitions = $partitions; \
@@ -201,6 +201,7 @@ pub(crate) fn devices_from(v: &Value) -> Vec<Device> {
                 Some((
                     m,
                     DevicePartition {
+                        offset: num(p, "Offset"),
                         path: PathBuf::from(format!(r"\\.\{name}")),
                         name,
                         size_bytes: num(p, "Size").unwrap_or(0),
@@ -393,6 +394,13 @@ pub(crate) fn parse_known_folders(out: &str) -> (Option<PathBuf>, Option<PathBuf
         }
     }
     (desktop, downloads)
+}
+
+#[cfg(windows)]
+pub(crate) fn library_folder(pictures: bool) -> Option<PathBuf> {
+    let name = if pictures { "MyPictures" } else { "MyDocuments" };
+    let script = format!("[Console]::OutputEncoding = [Text.Encoding]::UTF8; [Environment]::GetFolderPath('{name}')");
+    parse_known_folder(&powershell(&script).ok()?)
 }
 
 #[cfg(windows)]

@@ -32,7 +32,8 @@ pub use message::{FactLabel, FsFamily, Message, english_things};
 /// cleanup ([`Command::Unprotect`], [`Event::Unprotected`]), scan toggles on
 /// [`StartScan`] and [`FoundItem::name_only`].
 /// 12 adds [`ItemState::Unverified`] to the results sent by the helper.
-pub const PROTOCOL_VERSION: u32 = 12;
+/// 13: a separate, opt-in command to read the running system drive.
+pub const PROTOCOL_VERSION: u32 = 13;
 
 /// Sentinel item id used in `RepairProgress`, `Repaired`, and `RepairFailed`
 /// for [`Command::RepairVideoFile`].
@@ -85,7 +86,7 @@ pub struct DriveInfo {
     /// File systems seen, by their own names: "exFAT", "NTFS", "ext4",
     /// "APFS", "Mac OS Extended", "BitLocker", "LUKS" (see [`FsFamily`]).
     pub file_systems: Vec<String>,
-    /// The computer is running from this drive. It can't be scanned.
+    /// The computer is running from this drive. Never unmount it or try to lock it.
     pub system: bool,
     /// Open (mounted) in the computer right now.
     pub in_use: bool,
@@ -304,6 +305,23 @@ pub struct StartScan {
     pub image_only: bool,
 }
 
+impl StartScan {
+    /// Only deleted files. No protection, imaging, or saved search on a live disk.
+    pub fn system(drive: DriveId, answers: Answers) -> Self {
+        Self {
+            drive,
+            answers,
+            protect: false,
+            image_to: None,
+            image_only: false,
+            search_anyway: false,
+            resume: None,
+            include_live: false,
+            include_overwritten: false,
+        }
+    }
+}
+
 /// Enough about a drive to tell, later, whether it's the same one and
 /// unchanged: its size, serial number and model as the system reports
 /// them, and a hash of its first 64 KiB (partition table and boot sectors).
@@ -403,6 +421,9 @@ pub enum ItemState {
 /// A recoverable file, as the results screen shows it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FoundItem {
+    /// Start of the file system on its source, when known.
+    #[serde(default)]
+    pub volume_offset: Option<u64>,
     pub id: ItemId,
     pub kind: FileKind,
     pub name: String,
@@ -681,6 +702,9 @@ pub enum Command {
     /// `search_anyway: true`. A second `Start` while one runs is refused
     /// with `Error`.
     Start(StartScan),
+    /// A separate choice after reviewing the risk of ongoing writes. Never
+    /// implied by declining elevation, disabling protection or resuming.
+    StartSystem { drive: DriveId, answers: Answers, deep: bool },
     /// Reply: `Paused`. Ignored when nothing is running.
     Pause,
     /// Reply: `Resumed`. Ignored when nothing is running.

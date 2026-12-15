@@ -314,6 +314,7 @@ mod tests {
 
     fn found(id: u32) -> FoundItem {
         FoundItem {
+            volume_offset: None,
             id: ItemId(id),
             kind: FileKind::Photo,
             name: format!("IMG_{id}.JPG"),

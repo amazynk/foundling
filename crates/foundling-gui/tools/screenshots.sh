@@ -27,8 +27,10 @@ unset WAYLAND_DISPLAY
 # among the person's own.
 export FOUNDLING_LOG_DIR="$(mktemp -d "$root/target/tmp/logs.XXXXXX")"
 for theme in light dark; do
-  for tour in ${FOUNDLING_SHOTS_TOURS:-main decline unplug worn locked phone image resume}; do
+  for tour in ${FOUNDLING_SHOTS_TOURS:-main decline unplug worn locked phone image resume empty downloads}; do
     env SLINT_SCALE_FACTOR=1 FOUNDLING_LANG=$lang FOUNDLING_THEME=$theme FOUNDLING_DEMO_SPEED=6 FOUNDLING_TOUR="$tmp/$theme" FOUNDLING_TOUR_ONLY=$tour \
+      FOUNDLING_DEMO_LAPTOP=$([ "$tour" = downloads ] || [ "$tour" = empty ] && echo 1 || echo 0) \
+      FOUNDLING_DEMO_EMPTY=$([ "$tour" = empty ] && echo 1 || echo 0) \
       FOUNDLING_DEMO_DECLINE=$([ $tour = decline ] && echo 1 || echo 0) \
       FOUNDLING_DEMO_UNPLUG=$([ $tour = unplug ] && echo 1 || echo 0) \
       FOUNDLING_DEMO_LOCKED=$([ $tour = locked ] && echo 1 || echo 0) \

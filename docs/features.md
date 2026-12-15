@@ -5,10 +5,18 @@ The full list, with the details behind each item. The short version is in the
 
 - **Asks what happened first** (deleted? formatted? clicking?) and plans
   the search, or tells you to stop and power off a failing drive.
-- **Protects the drive while it works.** It unmounts the drive (with your OK), keeps the
+- **Looks for deleted files on a laptop with one drive.** Choose
+  Downloads, Desktop, Documents, Pictures, another local folder
+  or This computer. A quick search reads file records. A deeper search also
+  looks for file contents across all file types. Folder results include
+  subfolders. Files with an unknown folder appear under **Found by content**.
+  **Show all files** lets you check other locations and return to the selected
+  folder. Preview before connecting a second drive to save.
+- **Protects other drives while it works.** It unmounts the drive (with your OK), keeps the
   computer from mounting it again, blocks TRIM and makes it read-only, so the computer
   can't erase deleted data mid-scan. All of it is undone afterwards, even after a crash.
-  It won't scan the drive your computer is running from.
+  The startup drive cannot be locked. Searching it requires a separate
+  confirmation because the running computer can still overwrite files.
 - **Copies a drive first** (`foundling image`), gently and resumably, using ddrescue's map
   format. Bad sectors are mapped exactly. Blank areas take no space.
 - **Says up front when free space is already blank** (erased by TRIM or a full format),

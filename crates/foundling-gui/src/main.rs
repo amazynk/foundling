@@ -34,6 +34,7 @@ mod help;
 mod helplog;
 mod instance;
 mod launch;
+mod location;
 #[cfg(test)]
 mod po;
 #[cfg(test)]

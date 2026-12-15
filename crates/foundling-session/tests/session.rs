@@ -81,6 +81,23 @@ fn reused_card(dir: &Path) -> (PathBuf, Vec<Vec<u8>>, Vec<u8>) {
 }
 
 #[test]
+fn a_system_search_never_accepts_a_disk_image() {
+    let dir = tempfile::tempdir().unwrap();
+    let image = dir.path().join("card.img");
+    std::fs::write(&image, [0u8; 512]).unwrap();
+    let (tx, rx) = session();
+    tx.send(Command::Hello { version: PROTOCOL_VERSION }).unwrap();
+    until(&rx, "Hello", |e| matches!(e, Event::Hello { .. }));
+    for deep in [false, true] {
+        let answers = Answers { what: WhatHappened::Deleted, ..everything() };
+        tx.send(Command::StartSystem { drive: DriveId(image.clone()), answers, deep }).unwrap();
+        let events = until(&rx, "refusal", |e| matches!(e, Event::Error { .. } | Event::Phase { .. }));
+        assert!(matches!(events.last(), Some(Event::Error { message: foundling_api::Message::SystemDriveRefused })));
+    }
+    tx.send(Command::Shutdown).unwrap();
+}
+
+#[test]
 fn hello_drives_and_targets() {
     let (tx, rx) = session();
     tx.send(Command::Hello { version: PROTOCOL_VERSION }).unwrap();

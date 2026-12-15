@@ -70,20 +70,15 @@ fn repair_inner(
     caller: &Caller,
     cancel: &AtomicBool,
 ) -> (Result<RepairResult, Message>, Option<std::path::PathBuf>) {
-    let (found, source_drive) = {
+    let (found, source_drive, reading_system) = {
         let r = lock(results);
-        (r.lookup(item), r.source_drives.clone())
+        (r.lookup(item), r.source_drives.clone(), r.reading_system)
     };
     let Some((source, entry)) = found else {
         log::warn!("repair: item {} is unknown (from an earlier job?)", item.0);
         return (Err(Message::SaveFailedOther), None);
     };
-    if let Some((_, same)) = source_drive
-        .iter()
-        .map(|d| (d, foundling_sys::same_device(d, into)))
-        .find(|(_, s)| matches!(s, SameDevice::Yes { .. }))
-    {
-        log::warn!("repair: the save place is on the drive being recovered: {same:?}");
+    if !crate::save::safe_destination(&source_drive, into, reading_system) {
         return (Err(Message::SaveOntoSource), None);
     }
     if foundling_sys::is_device(reference) {

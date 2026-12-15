@@ -41,12 +41,18 @@ Use a separate drive for the download and installation to avoid overwriting lost
 
 ## Recover files
 
-1. Tell Foundling what happened. Select the affected drive or use
-   **Open a disk image…** to scan a copy.
-2. Check the drive name and size. Review the search plan and choose **Start**.
-3. Preview the results and select the files you want to keep.
+1. Tell Foundling what happened. For deleted files, choose **Downloads** or
+   another folder, select a drive, or use **Open a disk image…** to scan a copy.
+2. Check the location and review the plan. On **This computer**, close other
+   apps before choosing **Search now**. The system can still overwrite deleted files.
+3. Preview the results and select the files you want to keep. After a deeper
+   search, check **Found by content** for files that lost their folder.
 4. Choose **Save…**, pick a folder on another physical drive and select **Save files**.
    Open the copies and check them before reusing the original drive.
+
+[Searching a laptop with one drive](docs/usage.md#deleted-files-on-this-computer)
+only requires a second drive when you save. Folder selection and startup-drive
+search are available in the desktop app starting with version 0.2.0.
 
 The [user guide](docs/usage.md) also covers [command-line recovery](docs/usage.md#command-line),
 resumable disk images and video repair.
