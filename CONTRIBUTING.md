@@ -41,6 +41,6 @@ in [vendor/README.md](vendor/README.md).
 ## Other ways to help
 
 Review a translation, try the demo with a screen reader, check a guide on
-a fresh machine or help someone in the [community](https://amazynk.com/discord/).
+a fresh machine or help someone in the [community](https://amazynk.com/discord/?source=foundling).
 When helping someone who has lost data, explain the risks and avoid
 promising that a file will come back.

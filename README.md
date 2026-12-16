@@ -17,7 +17,7 @@
   <a href="docs/usage.md">User guide</a> ·
   <a href="docs/features.md">Formats and limits</a> ·
   <a href="docs/recovery-benchmarks.md">Recovery tests</a> ·
-  <a href="https://amazynk.com/discord/">Discord</a>
+  <a href="https://amazynk.com/discord/?source=foundling">Discord</a>
 </p>
 
 </div>

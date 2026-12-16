@@ -26,7 +26,7 @@ use crate::{
 };
 
 /// The community Discord (a redirect to the current invite).
-pub const DISCORD_INVITE: Option<&str> = Some("https://amazynk.com/discord");
+pub const DISCORD_INVITE: Option<&str> = Some("https://amazynk.com/discord/?source=foundling");
 
 const THUMB_SIDE: u32 = 256;
 const LIGHTBOX_SIDE: u32 = 1600;
@@ -199,9 +199,9 @@ impl Controller {
         ui.set_rp_notes(ModelRc::from(m.repair_notes.clone()));
         ui.set_rf_notes(ModelRc::from(m.standalone_repair_notes.clone()));
         ui.set_has_discord(DISCORD_INVITE.is_some());
+        ui.set_dozed_offered(crate::zynk::website("visit-dozed").is_some());
         ui.set_is_macos(cfg!(target_os = "macos"));
-        // The system menu lives outside the captured window. The offscreen
-        // backend would otherwise draw a second, synthetic menu inside it.
+        // The offscreen backend would draw a second, synthetic menu inside the captured window.
         ui.set_native_menu(cfg!(all(target_os = "macos", not(test))));
         ui.set_is_windows(cfg!(windows));
         ui.set_sound_on(c.sound_on.get());

@@ -26,4 +26,4 @@ issues or community chat until the problem has been addressed.
 ## Supported versions
 
 Security fixes target the latest release and the main branch. For ordinary recovery
-questions, see the [user guide](docs/usage.md) and [community](https://amazynk.com/discord/).
+questions, see the [user guide](docs/usage.md) and [community](https://amazynk.com/discord/?source=foundling).

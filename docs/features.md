@@ -190,7 +190,7 @@ The full list, with the details behind each item. The short version is in the
   This needs a desktop installation of Zynk. The demo, disk images, empty
   saves and cancelled saves cannot pass files to another app.
 - **Community and apps.** The sidebar has a direct Discord invite and
-  a directory of Zynk, Specular, Baler, Pagebara, Haul and Dozed.
+  a directory of Zynk, Specular, Baler, Pagebara and Haul. On Linux it also lists Dozed.
 - **Carries on after a restart.** If Foundling is closed or crashes during a search, it
   offers to carry on next time: it checks it's the same drive and that it hasn't changed,
   protects it again, brings back what was found, and searches the rest.

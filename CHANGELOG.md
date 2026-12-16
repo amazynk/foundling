@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- More from Amazynk lists Dozed only on Linux.
+- The community link identifies Foundling as the source of a Discord visit.
+
 ## 0.2.0 — 2026-12-15
 
 - Start with Downloads, Desktop, Documents, Pictures or another local folder.

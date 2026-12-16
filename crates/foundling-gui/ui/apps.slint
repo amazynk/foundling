@@ -84,7 +84,7 @@ export component Apps inherits VerticalLayout {
         description: @tr("Manage downloads and resume interrupted transfers.");
         clicked => { Ui.act("visit-haul", 0); }
     }
-    Product {
+    if Ui.dozed-offered: Product {
         name: "Dozed";
         icon: @image-url("icons/apps/dozed.png");
         description: @tr("Pause background apps on Linux.");

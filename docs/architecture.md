@@ -257,7 +257,8 @@ entries, the Start menu, the Flatpak's `command` and the macOS bundle's
   desktop launcher or Store app pipe, and Linux desktop executable open a
   recipient picker or link form. Only the separate Zynk app handles transfer.
   The sidebar opens the Discord invite and fixed product URLs via the
-  system browser. It appends no recovery data to those URLs.
+  system browser. The Discord link names Foundling as the source. No recovery
+  data goes into the URL. Only Linux builds offer the Dozed link.
 - **Disk images and NAS folders.** "Open a disk image…" and "Open a NAS image folder…" on the
   drive screen (plus passing a path on the command line / OS "Open With", or dropping an image
   file, `.sparsebundle`/NAS folder, or broken video onto the window) open the system's file

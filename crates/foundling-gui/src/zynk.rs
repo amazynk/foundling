@@ -26,7 +26,7 @@ pub fn website(action: &str) -> Option<&'static str> {
         "visit-baler" => "https://amazynk.com/baler/",
         "visit-pagebara" => "https://amazynk.com/pagebara/",
         "visit-haul" => "https://amazynk.com/haul/",
-        "visit-dozed" => "https://amazynk.com/dozed/",
+        "visit-dozed" if cfg!(target_os = "linux") => "https://amazynk.com/dozed/",
         _ => return None,
     })
 }
@@ -239,12 +239,14 @@ mod tests {
 
     #[test]
     fn product_links_only_open_fixed_public_pages() {
-        for site in ["specular", "baler", "pagebara", "haul", "dozed"] {
+        for site in ["specular", "baler", "pagebara", "haul"] {
             let action = format!("visit-{site}");
             assert_eq!(website(&action), Some(format!("https://amazynk.com/{site}/").as_str()));
         }
+        assert_eq!(website("visit-dozed"), cfg!(target_os = "linux").then_some("https://amazynk.com/dozed/"));
         assert_eq!(website("visit-zynk"), Some("https://zynk.it/"));
         assert_eq!(website("visit-amazynk"), Some("https://amazynk.com/"));
+        assert_eq!(crate::app::DISCORD_INVITE, Some("https://amazynk.com/discord/?source=foundling"));
         assert_eq!(website("visit-zynk?file=private"), None);
     }
 

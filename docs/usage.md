@@ -78,8 +78,9 @@ cancelled saves and saves with no files. Demo mode never opens real files.
 
 If Foundling cannot find Zynk, open the saved folder and choose files
 in Zynk directly. The **Amazynk** button at the bottom of the sidebar
-lists the other apps. **Discord** opens the community invite in your
-browser. It does not attach a report, a log or any files.
+lists the other apps, including Dozed on Linux. **Discord** opens the
+community invite in your browser. The link names Foundling as the source.
+It does not attach a report, a log or any files.
 
 [Sharing choices](screenshots/08-zynk-light.png) ·
 [More from Amazynk](screenshots/09-amazynk-light.png)
