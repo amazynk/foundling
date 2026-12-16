@@ -7,7 +7,9 @@
 <p>
   Free, open-source file recovery for macOS, Windows and Linux.
   <br>
-  Search memory cards, drives and disk images for lost photos, videos and documents.
+  Look for deleted photos, PDFs and videos in Downloads, on a memory card or in a disk image.
+  <br>
+  Search and preview on a laptop with one drive. Save copies to a different physical drive.
 </p>
 
 <p>
@@ -32,7 +34,11 @@
 ## Install
 
 Get the package for your system from [GitHub Releases](https://github.com/amazynk/foundling/releases).
-Use a separate drive for the download and installation to avoid overwriting lost files.
+If the missing file was on this computer, check the Trash or Recycle Bin and your
+backups first. Downloading or installing on the affected drive can overwrite
+deleted data. The safest option is to shut down and scan from another system.
+See [searching a laptop with one drive](docs/usage.md#deleted-files-on-this-computer)
+before continuing.
 
 - **macOS** — Open the universal `.dmg` and drag **Foundling** to **Applications**.
 - **Windows** — The x64 installer is unsigned. Check its SHA-256 hash against
