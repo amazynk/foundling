@@ -44,7 +44,7 @@ clap = { version = "4.6.7", features = ["derive"] }
 crc32fast = "1.5.4"
 getrandom = "0.4.3"
 # Local time (the save folder's date) on every system, without `unsafe` of our own.
-jiff = "0.2.43"
+jiff = "1.1.1"
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "bmp", "webp", "tiff"] }
 libc = "0.2.191"
 log = "0.4.35"
