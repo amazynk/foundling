@@ -22,7 +22,7 @@ blake2 = "0.11.0"
 # docs/THIRD-PARTY.md).
 compcol = { path = "../../vendor/compcol", features = ["brotli"] }
 # RAR archives of every generation, really compressed (encoders, AES).
-rars = { version = "0.10.0", default-features = false, features = ["write", "encryption"] }
+rars = { version = "0.13.6", default-features = false, features = ["write", "encryption"] }
 
 [dev-dependencies]
 tempfile.workspace = true
